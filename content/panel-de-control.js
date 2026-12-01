@@ -23,7 +23,7 @@ export default {
   2: { abierta: true, caso: 'ambos' }, // Limpieza · abrir el 18 nov
   3: { abierta: true, caso: 'ambos' }, // Media, mediana y extremos · abrir el 23 nov
   4: { abierta: true, caso: 'ambos' }, // Tasas con denominador · abrir el 25 nov
-  5: { abierta: false, caso: 'ambos' }, // Filtros y agrupar · abrir el 30 nov
+  5: { abierta: true, caso: 'ambos' }, // Filtros y agrupar · abrir el 30 nov
   6: { abierta: false, caso: 'ambos' }, // Gráficos · abrir el 2 dic
   7: { abierta: false, caso: 'ambos' }, // Tablero · abrir el 7 dic
   8: { abierta: false, caso: 'ambos' }, // Caso integral · abrir el 9 dic

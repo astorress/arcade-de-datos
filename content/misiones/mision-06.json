@@ -629,6 +629,91 @@
               "tema": "escala-honesta"
             },
             {
+              "id": "n2-noticiero",
+              "tipo": "seleccion",
+              "fase": "observar",
+              "titulo": "El gráfico del noticiero",
+              "consigna": "En un noticiero ficticio sale una encuesta de un colegio sobre dos opciones, A y B, para elegir al representante del colegio, con el titular: «**¡La opción B crece el doble que la A!**». A la izquierda, lo que muestra el noticiero; a la derecha, los datos de la encuesta. ¿Qué es cierto?",
+              "apoyo": {
+                "tipo": "comparacion",
+                "items": [
+                  {
+                    "etiqueta": "Lo que muestra el noticiero (crecimiento)",
+                    "grafico": {
+                      "forma": "barras",
+                      "titulo": "Crecimiento de cada opción, enero a julio",
+                      "etiquetas": [
+                        "Opción A",
+                        "Opción B"
+                      ],
+                      "series": [
+                        {
+                          "nombre": "Crecimiento",
+                          "valores": [
+                            50,
+                            100
+                          ]
+                        }
+                      ],
+                      "unidad": "%"
+                    }
+                  },
+                  {
+                    "etiqueta": "Lo que dicen los datos (intención)",
+                    "grafico": {
+                      "forma": "barras",
+                      "titulo": "Intención de voto en la encuesta ficticia",
+                      "etiquetas": [
+                        "Opción A",
+                        "Opción B"
+                      ],
+                      "series": [
+                        {
+                          "nombre": "Enero",
+                          "valores": [
+                            40,
+                            20
+                          ]
+                        },
+                        {
+                          "nombre": "Julio",
+                          "valores": [
+                            60,
+                            40
+                          ]
+                        }
+                      ],
+                      "unidad": "%"
+                    }
+                  }
+                ]
+              },
+              "opciones": [
+                {
+                  "texto": "Las dos opciones subieron 20 puntos porcentuales. B creció más en proporción (100 % frente a 50 %) porque partió de menos, pero A sigue adelante: 60 % frente a 40 %",
+                  "correcta": true
+                },
+                {
+                  "texto": "La opción B va ganando, porque su barra es más alta",
+                  "feedback": "Esa barra muestra cuánto **creció** cada opción, no cuánto tiene. En julio A tiene 60 % y B tiene 40 %."
+                },
+                {
+                  "texto": "El gráfico es falso: los números están inventados",
+                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **qué se dibuja**: el crecimiento en vez del valor, sin decir de dónde parte cada una."
+                },
+                {
+                  "texto": "La opción B creció 20 puntos más que la A",
+                  "feedback": "Las dos subieron 20 puntos porcentuales (de 40 a 60 y de 20 a 40). Lo que cambia es la proporción respecto de su punto de partida."
+                }
+              ],
+              "pistas": [
+                "Mira de dónde parte cada opción: A empezó en 40 % y B en 20 %.",
+                "20 puntos sobre 20 es el doble; 20 puntos sobre 40 es la mitad."
+              ],
+              "explicacion": "Las dos opciones subieron **20 puntos porcentuales**. En proporción, B creció 20 ÷ 20 = **100 %** y A 20 ÷ 40 = **50 %**, porque B partía de menos. Dibujar solo el crecimiento hace que la opción B parezca ir adelante, cuando A sigue arriba (60 % frente a 40 %). Pasa en cualquier tema y con cualquier opinión: revisa **qué mide** el gráfico y **desde dónde** parte cada barra.",
+              "tema": "graficos-de-noticiero"
+            },
+            {
               "id": "n2-variacion",
               "tipo": "completar",
               "fase": "aplicar",
@@ -864,6 +949,41 @@
               "tema": "observacion-vs-causa"
             },
             {
+              "id": "n3-noticiero-tarjetas",
+              "tipo": "tarjetas",
+              "fase": "aplicar",
+              "titulo": "¿Se puede afirmar eso?",
+              "consigna": "Tres titulares ficticios de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
+              "botones": {
+                "si": "Lo respaldan",
+                "no": "Falta algo"
+              },
+              "tarjetas": [
+                {
+                  "texto": "Encuesta ficticia en un colegio: «El 52 % prefiere la opción A; el 48 %, la B». Titular: «¡A arrasa!».",
+                  "respuesta": "no",
+                  "explicacion": "Son 4 puntos de diferencia. Para decir «arrasa» faltan datos: cuántas personas respondieron, de qué cursos y qué tan seguro es el resultado. «Va un poco adelante» sí se podría decir."
+                },
+                {
+                  "texto": "Salarios ficticios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
+                  "respuesta": "no",
+                  "explicacion": "Depende de la medida. En porcentaje, sí: 12 % frente a 8 %. En pesos, el profesional recibe más: $320.000 frente a $168.000. El titular debe decir cuál medida usa."
+                },
+                {
+                  "texto": "Economía ficticia: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
+                  "respuesta": "si",
+                  "explicacion": "Con el eje desde cero y los valores a la vista, la barra mide lo que dice: subió 8 unidades, un 10 % respecto al año anterior. Lo que no se puede decir es por qué."
+                },
+                {
+                  "texto": "Economía ficticia, del país inventado «Villaverde»: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
+                  "respuesta": "no",
+                  "explicacion": "De 2,1 % a 2,4 % hay 0,3 puntos porcentuales (un 14 % en proporción). Con el eje desde 2,0 la barra pasa de 0,1 a 0,4 y parece «cuatro veces». El eje cortado exagera."
+                }
+              ],
+              "explicacion": "Antes de creerle a un gráfico, pregúntate de dónde parte, qué mide y qué le falta. Es el mismo ojo con cualquier medio y con cualquier tema.",
+              "tema": "graficos-de-noticiero"
+            },
+            {
               "id": "n3-reto",
               "tipo": "constructor",
               "fase": "aplicar",
@@ -976,6 +1096,16 @@
           "termino": "Observación vs. causa",
           "definicion": "El gráfico muestra qué cambió; el porqué necesita otros datos. Que dos cosas coincidan en el tiempo no prueba que una cause la otra.",
           "ejemplo": "El consumo subió y también llegaron el calor y la prima. La tabla no permite saber cuál fue la causa."
+        },
+        {
+          "termino": "Puntos porcentuales ≠ por ciento",
+          "definicion": "Los puntos porcentuales restan dos porcentajes; la variación relativa compara el cambio con el punto de partida. Un gráfico de «crecimiento» puede hacer parecer que quien parte de menos va ganando.",
+          "ejemplo": "De 40 % a 60 % son 20 puntos (un 50 % más en proporción); de 20 % a 40 % también son 20 puntos (un 100 % más)."
+        },
+        {
+          "termino": "Gráfico de noticiero",
+          "definicion": "Un gráfico con los números ciertos que, por cómo está dibujado (eje cortado, solo el crecimiento, otro punto de partida), te hace creer algo que no dicen.",
+          "ejemplo": "Antes de creerle: ¿dónde empieza el eje?, ¿qué mide?, ¿desde cuándo?"
         }
       ],
       "fraseClave": "Primero la pregunta, después el gráfico: líneas para el tiempo, barras desde cero para comparar, y lo que el gráfico muestra todavía no es el porqué.",
@@ -994,15 +1124,57 @@
           "¿Se lee solo: qué, de dónde, cuándo, unidad y fuente?",
           "¿Separé lo que se ve de lo que todavía no se explica?"
         ]
-      }
+      },
+      "enClase": [
+        {
+          "tipo": "texto",
+          "texto": "En clase usamos los **24 recibos** de Sofía (de noviembre de 2024 a octubre de 2026), con dos columnas más: **personas en la casa** y **temperatura media**. Esta misión trae solo los **6 últimos meses** (mayo a octubre de 2026) y el reparto de octubre por uso: las mismas cifras del comienzo de la clase."
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Cuatro meses de los 24 recibos de la clase",
+          "columnas": [
+            "Mes",
+            "Personas en la casa",
+            "Temperatura media (°C)",
+            "kWh"
+          ],
+          "filas": [
+            [
+              "oct 2025",
+              "3",
+              "22,5",
+              "151"
+            ],
+            [
+              "may 2026",
+              "3",
+              "22,6",
+              "150"
+            ],
+            [
+              "ago 2026",
+              "4",
+              "22,8",
+              "164"
+            ],
+            [
+              "oct 2026",
+              "4",
+              "25,3",
+              "180"
+            ]
+          ]
+        }
+      ]
     },
     "guia": {
-      "nombre": "Guía oficial: asistencia mensual del programa",
-      "titulo": "Gráficos que responden",
-      "caso": "Asistencia mensual de un programa",
-      "historia": "Un programa ficticio de formación hace **tres encuentros comparables cada mes**. La coordinación quiere contarle a la comunidad cómo le fue: cómo cambió la asistencia de julio a septiembre y qué temas reunieron más asistencias en septiembre. Tiene dos tablas y **ningún dato** que explique por qué cambiaron las cifras. Tu misión: dos gráficos que se lean solos y una conclusión que no diga más de lo que muestran los datos.",
+      "nombre": "Reto: la producción de Confecciones La Ladera",
+      "titulo": "La producción de La Ladera",
+      "caso": "Producción mensual de una empresa de ropa",
+      "historia": "Confecciones La Ladera, una empresa ficticia de ropa, hace sus prendas en cuatro semanas de trabajo comparables cada mes. La gerencia quiere contarle a todo el personal cómo le fue: cómo cambió la producción de julio a septiembre y qué línea hizo más prendas en septiembre. Tiene dos tablas y **ningún dato** que explique por qué cambiaron las cifras. Tu misión: dos gráficos que se lean solos y una conclusión que no diga más de lo que muestran los datos.",
       "datos": {
-        "titulo": "Asistencia a los encuentros del programa",
+        "titulo": "Producción de Confecciones La Ladera (miles de prendas)",
         "unidad": [
           "fila",
           "filas"
@@ -1012,59 +1184,59 @@
           "Tabla",
           "Mes",
           "Detalle",
-          "Asistencias"
+          "Prendas (miles)"
         ],
         "filas": [
           [
             "01",
             "Por mes",
             "Julio",
-            "Todos los temas",
+            "Todas las líneas",
             "40"
           ],
           [
             "02",
             "Por mes",
             "Agosto",
-            "Todos los temas",
+            "Todas las líneas",
             "45"
           ],
           [
             "03",
             "Por mes",
             "Septiembre",
-            "Todos los temas",
+            "Todas las líneas",
             "50"
           ],
           [
             "04",
-            "Por tema",
+            "Por línea",
             "Septiembre",
-            "Datos",
+            "Camisas",
             "22"
           ],
           [
             "05",
-            "Por tema",
+            "Por línea",
             "Septiembre",
-            "Programación",
+            "Pantalones",
             "18"
           ],
           [
             "06",
-            "Por tema",
+            "Por línea",
             "Septiembre",
-            "Seguridad",
+            "Uniformes",
             "10"
           ]
         ],
         "definiciones": [
-          "Aquí hay **dos tablas en una**. Las filas **01 a 03** son la **asistencia mensual**: las asistencias registradas en los tres encuentros de cada mes (julio a septiembre de 2026).",
-          "Las filas **04 a 06** reparten **solo las 50 asistencias de septiembre** por tema. Cada asistencia se clasifica en un solo tema, por eso suman 50, igual que la fila 03.",
-          "Los encuentros de cada mes son **comparables** (mismo número y mismo tipo).",
-          "La tabla **no** dice cuántas personas distintas asistieron ni trae datos sobre por qué cambió la asistencia (campañas, horarios, calidad)."
+          "Aquí hay **dos tablas en una**. Las filas **01 a 03** son la **producción mensual**: las prendas hechas en las cuatro semanas de cada mes, en miles (julio a septiembre de 2026).",
+          "Las filas **04 a 06** reparten **solo las 50 mil prendas de septiembre** por línea. Cada prenda se clasifica en una sola línea, por eso suman 50, igual que la fila 03.",
+          "Los meses son **comparables** (las mismas cuatro semanas de trabajo).",
+          "La tabla **no** dice cuántas personas trabajaron ni trae datos sobre por qué cambió la producción (turnos, contrataciones, pedidos)."
         ],
-        "aviso": "Datos ficticios, solo para practicar."
+        "aviso": "Datos ficticios, de una empresa inventada. Solo para practicar."
       },
       "niveles": [
         {
@@ -1081,14 +1253,14 @@
               "consigna": "Toca filas de la tabla y escucha lo que cuentan. Lee al menos **3 filas**, y procura que una sea de la 04 a la 06.",
               "minimo": 3,
               "lecturas": {
-                "01": "La fila 01 dice que en julio de 2026 se registraron 40 asistencias en los tres encuentros del mes, sumando todos los temas.",
-                "02": "La fila 02 dice que en agosto de 2026 se registraron 45 asistencias en los tres encuentros del mes.",
-                "03": "La fila 03 dice que en septiembre de 2026 se registraron 50 asistencias en los tres encuentros del mes.",
-                "04": "La fila 04 dice que, de las 50 asistencias de septiembre, 22 fueron al tema Datos. Solo habla de septiembre.",
-                "05": "La fila 05 dice que, de las 50 asistencias de septiembre, 18 fueron al tema Programación.",
-                "06": "La fila 06 dice que, de las 50 asistencias de septiembre, 10 fueron al tema Seguridad."
+                "01": "La fila 01 dice que en julio de 2026 se hicieron 40 mil prendas en las cuatro semanas del mes, sumando todas las líneas.",
+                "02": "La fila 02 dice que en agosto de 2026 se hicieron 45 mil prendas en las cuatro semanas del mes.",
+                "03": "La fila 03 dice que en septiembre de 2026 se hicieron 50 mil prendas en las cuatro semanas del mes.",
+                "04": "La fila 04 dice que, de las 50 mil prendas de septiembre, 22 mil fueron de la línea Camisas. Solo habla de septiembre.",
+                "05": "La fila 05 dice que, de las 50 mil prendas de septiembre, 18 mil fueron de la línea Pantalones.",
+                "06": "La fila 06 dice que, de las 50 mil prendas de septiembre, 10 mil fueron de la línea Uniformes."
               },
-              "explicacion": "Las filas 01 a 03 cuentan **cuántas asistencias hubo cada mes**. Las filas 04 a 06 cuentan **cómo se repartieron las de septiembre** por tema. Son dos preguntas distintas.",
+              "explicacion": "Las filas 01 a 03 cuentan **cuántas prendas se hicieron cada mes** (en miles). Las filas 04 a 06 cuentan **cómo se repartieron las de septiembre** por línea. Son dos preguntas distintas.",
               "tema": "pregunta-del-grafico"
             },
             {
@@ -1100,11 +1272,11 @@
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Las 04 a 06 son de encuentros diferentes",
-                  "feedback": "Son los mismos encuentros de septiembre, contados de otra forma: por tema. Mira las columnas Mes y Detalle."
+                  "texto": "Las 04 a 06 son de otras prendas, de otro mes",
+                  "feedback": "Son las mismas prendas de septiembre, contadas de otra forma: por línea. Mira las columnas Mes y Detalle."
                 },
                 {
-                  "texto": "Las 01 a 03 son la asistencia de cada mes; las 04 a 06 reparten solo septiembre por tema",
+                  "texto": "Las 01 a 03 son la producción de cada mes; las 04 a 06 reparten solo septiembre por línea",
                   "correcta": true
                 },
                 {
@@ -1112,15 +1284,15 @@
                   "feedback": "Mira la columna Mes de las filas 04 a 06: todas dicen Septiembre. No son meses nuevos."
                 },
                 {
-                  "texto": "No hay diferencia: todas cuentan asistencias",
-                  "feedback": "Es cierto que todas cuentan asistencias, ¡bien visto! Pero eso no las hace iguales. Mira las columnas Tabla, Mes y Detalle."
+                  "texto": "No hay diferencia: todas cuentan miles de prendas",
+                  "feedback": "Es cierto que todas cuentan miles de prendas, ¡bien visto! Pero eso no las hace iguales. Mira las columnas Tabla, Mes y Detalle."
                 }
               ],
               "pistas": [
                 "Lee la columna Tabla y la columna Mes de las filas 04 a 06.",
                 "Suma las filas 04 a 06 y compáralas con la fila 03."
               ],
-              "explicacion": "Hay **dos tablas**: una mensual (01–03) y otra de un solo mes por tema (04–06). Misma unidad, **distinto significado**. Antes de graficar, cada pregunta elige su tabla.",
+              "explicacion": "Hay **dos tablas**: una mensual (01–03) y otra de un solo mes por línea (04–06). Misma unidad, **distinto significado**. Antes de graficar, cada pregunta elige su tabla.",
               "tema": "pregunta-del-grafico"
             },
             {
@@ -1128,21 +1300,21 @@
               "tipo": "seleccionar-filas",
               "fase": "aplicar",
               "titulo": "Las filas de la pregunta",
-              "consigna": "Pregunta: «¿Cómo cambió la asistencia **entre julio y septiembre**?». **Toca solo las filas** que necesitas para responderla.",
+              "consigna": "Pregunta: «¿Cómo cambió la producción **entre julio y septiembre**?». **Toca solo las filas** que necesitas para responderla.",
               "esperadas": [
                 "01",
                 "02",
                 "03"
               ],
               "feedback": {
-                "sobran": "Las filas 04 a 06 son solo de septiembre y lo reparten por tema. Si las metes, septiembre aparecería dos veces en tu gráfico.",
+                "sobran": "Las filas 04 a 06 son solo de septiembre y lo reparten por línea. Si las metes, septiembre aparecería dos veces en tu gráfico.",
                 "faltan": "Vas bien. La pregunta va de julio a septiembre: revisa que estén los tres meses."
               },
               "pistas": [
                 "Fíjate en la columna Tabla: ¿cuál bloque habla de cada mes?",
                 "Son las filas que dicen «Por mes». Hay tres."
               ],
-              "explicacion": "Para la evolución usas las filas **01 a 03**. Las 04 a 06 responden otra pregunta: «¿qué tema registró más asistencias en septiembre?».",
+              "explicacion": "Para la evolución usas las filas **01 a 03**. Las 04 a 06 responden otra pregunta: «¿qué línea registró más miles de prendas en septiembre?».",
               "tema": "pregunta-del-grafico"
             },
             {
@@ -1150,7 +1322,7 @@
               "tipo": "seleccion",
               "fase": "entender",
               "titulo": "La suma que no cuadra",
-              "consigna": "Alguien del equipo sumó **toda** la columna Asistencias y escribió: «Entre julio y septiembre hubo **185** asistencias». ¿Qué pasó?",
+              "consigna": "Alguien del equipo sumó **toda** la columna Prendas (miles) y escribió: «Entre julio y septiembre se hicieron **185 mil** prendas». ¿Qué pasó?",
               "usaDatos": true,
               "opciones": [
                 {
@@ -1162,7 +1334,7 @@
                   "correcta": true
                 },
                 {
-                  "texto": "Le faltaron los temas de julio y agosto",
+                  "texto": "Le faltaron las líneas de julio y agosto",
                   "feedback": "Esos datos no existen en la tabla, y no hacen falta: las filas 01 y 02 ya traen el total de cada mes."
                 },
                 {
@@ -1174,7 +1346,7 @@
                 "Suma las filas 04 a 06. ¿A qué fila se parece ese resultado?",
                 "40 + 45 + 50 = ?"
               ],
-              "explicacion": "Entre julio y septiembre hubo **135 asistencias** (filas 01 a 03). El 185 suma además las 50 de septiembre repartidas por tema: **septiembre quedó contado dos veces**. Por eso la guía insiste: no unas las tablas como si sus filas significaran lo mismo.",
+              "explicacion": "Entre julio y septiembre hubo **135 mil prendas** (filas 01 a 03). El 185 suma además las 50 de septiembre repartidas por línea: **septiembre quedó contado dos veces**. Por eso la guía insiste: no unas las tablas como si sus filas significaran lo mismo.",
               "tema": "pregunta-del-grafico"
             },
             {
@@ -1202,34 +1374,34 @@
               ],
               "pares": [
                 {
-                  "item": "¿Cómo cambió la asistencia entre meses?",
+                  "item": "¿Cómo cambió la producción entre meses?",
                   "correcto": "lineas",
                   "feedback": "Es una pregunta de cambio en el tiempo: los meses en orden y una línea que suba o baje."
                 },
                 {
-                  "item": "¿Qué tema registró más asistencias en septiembre?",
+                  "item": "¿Qué línea registró más miles de prendas en septiembre?",
                   "correcto": "barras",
-                  "feedback": "Compara categorías (Datos, Programación, Seguridad) de un solo mes: barras lado a lado."
+                  "feedback": "Compara categorías (Camisas, Pantalones, Uniformes) de un solo mes: barras lado a lado."
                 },
                 {
-                  "item": "¿La asistencia subió todos los meses o hubo alguna bajada?",
+                  "item": "¿La producción subió todos los meses o hubo alguna bajada?",
                   "correcto": "lineas",
                   "feedback": "Para ver la dirección de la serie necesitas los meses en orden: una línea lo muestra de un vistazo."
                 },
                 {
-                  "item": "¿Seguridad tuvo menos asistencias que Programación en septiembre?",
+                  "item": "¿Uniformes tuvo menos miles de prendas que Pantalones en septiembre?",
                   "correcto": "barras",
-                  "feedback": "Otra comparación de temas en un mismo mes: barras."
+                  "feedback": "Otra comparación de líneas en un mismo mes: barras."
                 },
                 {
-                  "item": "¿Qué tema prefirió la gente en julio?",
+                  "item": "¿Qué línea prefirió la gente en julio?",
                   "correcto": "ninguno",
-                  "feedback": "Solo tenemos los temas de septiembre. Para julio no hay reparto por tema: ningún gráfico arregla un dato que no está."
+                  "feedback": "Solo tenemos las líneas de septiembre. Para julio no hay reparto por línea: ningún gráfico arregla un dato que no está."
                 }
               ],
               "pistas": [
                 "Pregúntate primero: ¿esta pregunta habla de meses en orden o de nombres de categorías?",
-                "Si la pregunta pide algo que no está en la tabla (temas de julio, por ejemplo), ningún gráfico la responde."
+                "Si la pregunta pide algo que no está en la tabla (líneas de julio, por ejemplo), ningún gráfico la responde."
               ],
               "explicacion": "**Tiempo en orden → líneas. Categorías lado a lado → barras.** Son buenas opciones, no reglas únicas: lo que manda es que el gráfico responda la pregunta sin confundir. Y si faltan datos, primero hay que conseguirlos.",
               "tema": "lineas-tiempo"
@@ -1251,7 +1423,7 @@
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "lineas",
-                "titulo": "Asistencia mensual del programa, julio a septiembre de 2026",
+                "titulo": "Producción mensual de La Ladera, julio a septiembre de 2026",
                 "etiquetas": [
                   "Ago",
                   "Jul",
@@ -1259,7 +1431,7 @@
                 ],
                 "series": [
                   {
-                    "nombre": "Asistencias",
+                    "nombre": "Prendas (miles)",
                     "valores": [
                       45,
                       40,
@@ -1267,12 +1439,12 @@
                     ]
                   }
                 ],
-                "unidad": "asistencias",
-                "nota": "Fuente: registros del programa (datos ficticios del ejercicio)."
+                "unidad": "miles de prendas",
+                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
               },
               "opciones": [
                 {
-                  "texto": "Nada: la asistencia bajó en julio y luego se recuperó",
+                  "texto": "Nada: la producción bajó en julio y luego se recuperó",
                   "feedback": "Lee las etiquetas de abajo una por una. ¿Están los meses en el orden del calendario?"
                 },
                 {
@@ -1300,11 +1472,11 @@
               "tipo": "seleccion",
               "fase": "aplicar",
               "titulo": "La línea en orden",
-              "consigna": "Ahora con los meses en orden. Lee el gráfico: ¿cómo cambió la asistencia mes a mes?",
+              "consigna": "Ahora con los meses en orden. Lee el gráfico: ¿cómo cambió la producción mes a mes?",
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "lineas",
-                "titulo": "Asistencia mensual del programa, julio a septiembre de 2026",
+                "titulo": "Producción mensual de La Ladera, julio a septiembre de 2026",
                 "etiquetas": [
                   "Jul",
                   "Ago",
@@ -1312,7 +1484,7 @@
                 ],
                 "series": [
                   {
-                    "nombre": "Asistencias",
+                    "nombre": "Prendas (miles)",
                     "valores": [
                       40,
                       45,
@@ -1320,8 +1492,8 @@
                     ]
                   }
                 ],
-                "unidad": "asistencias",
-                "nota": "Fuente: registros del programa (datos ficticios del ejercicio)."
+                "unidad": "miles de prendas",
+                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
               },
               "opciones": [
                 {
@@ -1329,11 +1501,11 @@
                   "feedback": "Eso parecía en el gráfico desordenado. Lee ahora de izquierda a derecha: Jul, Ago, Sep."
                 },
                 {
-                  "texto": "Subió 5 asistencias cada mes: 40, 45 y 50",
+                  "texto": "Subió 5 mil prendas cada mes: 40, 45 y 50",
                   "correcta": true
                 },
                 {
-                  "texto": "Subió 10 asistencias cada mes",
+                  "texto": "Subió 10 mil prendas cada mes",
                   "feedback": "10 es el aumento de julio a septiembre, en dos pasos. Mira cuánto sube de un mes al siguiente."
                 },
                 {
@@ -1352,8 +1524,8 @@
               "id": "n2-linea-categorias",
               "tipo": "seleccion",
               "fase": "entender",
-              "titulo": "¿Línea o barras para los temas?",
-              "consigna": "Probaron dos gráficos para los temas de septiembre. ¿Cuál comunica mejor la comparación y por qué?",
+              "titulo": "¿Línea o barras para las líneas?",
+              "consigna": "Probaron dos gráficos para las líneas de septiembre. ¿Cuál comunica mejor la comparación y por qué?",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
@@ -1362,11 +1534,11 @@
                     "grafico": {
                       "tipo": "grafico",
                       "forma": "lineas",
-                      "titulo": "Asistencias por tema en septiembre de 2026",
+                      "titulo": "Prendas (miles) por línea en septiembre de 2026",
                       "etiquetas": [
-                        "Datos",
-                        "Programación",
-                        "Seguridad"
+                        "Camisas",
+                        "Pantalones",
+                        "Uniformes"
                       ],
                       "series": [
                         {
@@ -1378,7 +1550,7 @@
                           ]
                         }
                       ],
-                      "unidad": "asistencias"
+                      "unidad": "miles de prendas"
                     }
                   },
                   {
@@ -1386,11 +1558,11 @@
                     "grafico": {
                       "tipo": "grafico",
                       "forma": "barras",
-                      "titulo": "Asistencias por tema en septiembre de 2026",
+                      "titulo": "Prendas (miles) por línea en septiembre de 2026",
                       "etiquetas": [
-                        "Datos",
-                        "Programación",
-                        "Seguridad"
+                        "Camisas",
+                        "Pantalones",
+                        "Uniformes"
                       ],
                       "series": [
                         {
@@ -1402,15 +1574,15 @@
                           ]
                         }
                       ],
-                      "unidad": "asistencias"
+                      "unidad": "miles de prendas"
                     }
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "A, porque la línea muestra que el interés va bajando",
-                  "feedback": "La línea baja porque los temas quedaron en ese orden, no porque algo «baje» con el tiempo. Si cambias el orden, la línea cambia. ¿Hay un camino entre Datos y Programación?"
+                  "texto": "A, porque la línea muestra que el producción va bajando",
+                  "feedback": "La línea baja porque las líneas quedaron en ese orden, no porque algo «baje» con el tiempo. Si cambias el orden, la línea cambia. ¿Hay un camino entre Camisas y Pantalones?"
                 },
                 {
                   "texto": "B, porque son categorías sueltas y las barras las ponen lado a lado",
@@ -1418,10 +1590,10 @@
                 },
                 {
                   "texto": "Los dos son igual de buenos",
-                  "feedback": "Los números son los mismos, ¡bien visto! Pero la línea sugiere una continuidad que no existe entre temas. ¿Cuál se lee sin malentendidos?"
+                  "feedback": "Los números son los mismos, ¡bien visto! Pero la línea sugiere una continuidad que no existe entre líneas. ¿Cuál se lee sin malentendidos?"
                 }
               ],
-              "explicacion": "Entre «Datos» y «Programación» no hay un antes y un después: son **categorías**. La línea inventa un recorrido; las **barras** dejan comparar longitudes. Pregúntate siempre: **¿qué continuidad hay entre estos puntos?**",
+              "explicacion": "Entre «Camisas» y «Pantalones» no hay un antes y un después: son **categorías**. La línea inventa un recorrido; las **barras** dejan comparar longitudes. Pregúntate siempre: **¿qué continuidad hay entre estos puntos?**",
               "tema": "barras-categorias"
             },
             {
@@ -1429,15 +1601,15 @@
               "tipo": "seleccion",
               "fase": "aplicar",
               "titulo": "Lee una barra",
-              "consigna": "Lee la barra de **Datos**. ¿Qué dice exactamente?",
+              "consigna": "Lee la barra de **Camisas**. ¿Qué dice exactamente?",
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "barras",
-                "titulo": "Asistencias por tema en septiembre de 2026",
+                "titulo": "Prendas (miles) por línea en septiembre de 2026",
                 "etiquetas": [
-                  "Datos",
-                  "Programación",
-                  "Seguridad"
+                  "Camisas",
+                  "Pantalones",
+                  "Uniformes"
                 ],
                 "series": [
                   {
@@ -1449,32 +1621,32 @@
                     ]
                   }
                 ],
-                "unidad": "asistencias",
-                "nota": "Fuente: registros del programa (datos ficticios del ejercicio)."
+                "unidad": "miles de prendas",
+                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
               },
               "opciones": [
                 {
-                  "texto": "22 asistencias al tema Datos en septiembre de 2026",
+                  "texto": "22 mil prendas de la línea Camisas en septiembre de 2026",
                   "correcta": true
                 },
                 {
-                  "texto": "22 asistencias al tema Datos en julio",
-                  "feedback": "Mira el título: el gráfico es solo de septiembre. Para julio no hay reparto por tema."
+                  "texto": "22 mil prendas de la línea Camisas en julio",
+                  "feedback": "Mira el título: el gráfico es solo de septiembre. Para julio no hay reparto por línea."
                 },
                 {
-                  "texto": "22 asistencias a Datos entre julio y septiembre",
-                  "feedback": "Las filas por tema (04 a 06) son solo de septiembre. No dicen nada de julio ni de agosto."
+                  "texto": "22 mil prendas de Camisas entre julio y septiembre",
+                  "feedback": "Las filas por línea (04 a 06) son solo de septiembre. No dicen nada de julio ni de agosto."
                 },
                 {
-                  "texto": "22 personas distintas fueron a Datos",
-                  "feedback": "La tabla cuenta asistencias, no personas distintas: una persona que fue a dos encuentros cuenta dos veces."
+                  "texto": "22 mil personas trabajaron en Camisas",
+                  "feedback": "La tabla cuenta prendas, no personas: no dice cuántas personas las hicieron."
                 }
               ],
               "pistas": [
                 "Lee el título del gráfico: ¿de qué mes habla?",
                 "Busca la fila 04 en la tabla."
               ],
-              "explicacion": "**22 asistencias en septiembre**, igual que la fila 04. Esta barra **no representa julio**: por eso el título debe decir el mes, para que no se confunda con toda la serie.",
+              "explicacion": "**22 mil prendas en septiembre**, igual que la fila 04. Esta barra **no representa julio**: por eso el título debe decir el mes, para que no se confunda con toda la serie.",
               "tema": "elementos-del-grafico"
             },
             {
@@ -1482,7 +1654,7 @@
               "tipo": "seleccion",
               "fase": "observar",
               "titulo": "La trampa del eje",
-              "consigna": "Mismos datos, dos gráficos. En el **B**, la barra de septiembre se ve unas **11 veces** más alta que la de julio. ¿Cuánto creció de verdad la asistencia?",
+              "consigna": "Mismos datos, dos gráficos. En el **B**, la barra de septiembre se ve unas **11 veces** más alta que la de julio. ¿Cuánto creció de verdad la producción?",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
@@ -1490,42 +1662,42 @@
                     "etiqueta": "A · Eje desde 0",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Asistencia mensual, julio y septiembre de 2026",
+                      "titulo": "Producción mensual, julio y septiembre de 2026",
                       "etiquetas": [
                         "Julio",
                         "Septiembre"
                       ],
                       "series": [
                         {
-                          "nombre": "Asistencias",
+                          "nombre": "Prendas (miles)",
                           "valores": [
                             40,
                             50
                           ]
                         }
                       ],
-                      "unidad": "asistencias"
+                      "unidad": "miles de prendas"
                     }
                   },
                   {
                     "etiqueta": "B · Eje desde 39",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Asistencia mensual, julio y septiembre de 2026",
+                      "titulo": "Producción mensual, julio y septiembre de 2026",
                       "etiquetas": [
                         "Julio",
                         "Septiembre"
                       ],
                       "series": [
                         {
-                          "nombre": "Asistencias",
+                          "nombre": "Prendas (miles)",
                           "valores": [
                             40,
                             50
                           ]
                         }
                       ],
-                      "unidad": "asistencias",
+                      "unidad": "miles de prendas",
                       "ejeDesde": 39,
                       "nota": "El eje empieza en 39 (≈ marca el corte)."
                     }
@@ -1542,28 +1714,113 @@
                   "feedback": "El doble de 40 sería 80. Septiembre tuvo 50."
                 },
                 {
-                  "texto": "10 asistencias más, o sea, un 25 % más que julio",
+                  "texto": "10 mil prendas más, o sea, un 25 % más que julio",
                   "correcta": true
                 },
                 {
-                  "texto": "50 asistencias más",
-                  "feedback": "50 es toda la asistencia de septiembre, no la diferencia. Resta: 50 − 40."
+                  "texto": "50 mil prendas más",
+                  "feedback": "50 es toda la producción de septiembre, no la diferencia. Resta: 50 − 40."
                 }
               ],
               "pistas": [
                 "Los números son iguales en los dos gráficos. Solo cambia dónde empieza el eje.",
                 "50 − 40 = 10. ¿Cuánto es 10 frente a 40?"
               ],
-              "explicacion": "En B, las barras solo muestran lo que pasa de 39: 1 para julio y 11 para septiembre, por eso una parece **11 veces** la otra. La diferencia real es **10 asistencias (25 %)**: no se multiplicó varias veces. En barras, la longitud representa la cantidad: **el eje empieza en cero**.",
+              "explicacion": "En B, las barras solo muestran lo que pasa de 39: 1 para julio y 11 para septiembre, por eso una parece **11 veces** la otra. La diferencia real es **10 mil prendas (25 %)**: no se multiplicó varias veces. En barras, la longitud representa la cantidad: **el eje empieza en cero**.",
               "tema": "escala-honesta"
+            },
+            {
+              "id": "n2-noticiero",
+              "tipo": "seleccion",
+              "fase": "observar",
+              "titulo": "El gráfico del noticiero",
+              "consigna": "En un noticiero ficticio sale una encuesta de un colegio sobre dos opciones, A y B, para elegir al representante del colegio, con el titular: «**¡La opción B crece el doble que la A!**». A la izquierda, lo que muestra el noticiero; a la derecha, los datos de la encuesta. ¿Qué es cierto?",
+              "apoyo": {
+                "tipo": "comparacion",
+                "items": [
+                  {
+                    "etiqueta": "Lo que muestra el noticiero (crecimiento)",
+                    "grafico": {
+                      "forma": "barras",
+                      "titulo": "Crecimiento de cada opción, enero a julio",
+                      "etiquetas": [
+                        "Opción A",
+                        "Opción B"
+                      ],
+                      "series": [
+                        {
+                          "nombre": "Crecimiento",
+                          "valores": [
+                            50,
+                            100
+                          ]
+                        }
+                      ],
+                      "unidad": "%"
+                    }
+                  },
+                  {
+                    "etiqueta": "Lo que dicen los datos (intención)",
+                    "grafico": {
+                      "forma": "barras",
+                      "titulo": "Intención de voto en la encuesta ficticia",
+                      "etiquetas": [
+                        "Opción A",
+                        "Opción B"
+                      ],
+                      "series": [
+                        {
+                          "nombre": "Enero",
+                          "valores": [
+                            40,
+                            20
+                          ]
+                        },
+                        {
+                          "nombre": "Julio",
+                          "valores": [
+                            60,
+                            40
+                          ]
+                        }
+                      ],
+                      "unidad": "%"
+                    }
+                  }
+                ]
+              },
+              "opciones": [
+                {
+                  "texto": "Las dos opciones subieron 20 puntos porcentuales. B creció más en proporción (100 % frente a 50 %) porque partió de menos, pero A sigue adelante: 60 % frente a 40 %",
+                  "correcta": true
+                },
+                {
+                  "texto": "La opción B va ganando, porque su barra es más alta",
+                  "feedback": "Esa barra muestra cuánto **creció** cada opción, no cuánto tiene. En julio A tiene 60 % y B tiene 40 %."
+                },
+                {
+                  "texto": "El gráfico es falso: los números están inventados",
+                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **qué se dibuja**: el crecimiento en vez del valor, sin decir de dónde parte cada una."
+                },
+                {
+                  "texto": "La opción B creció 20 puntos más que la A",
+                  "feedback": "Las dos subieron 20 puntos porcentuales (de 40 a 60 y de 20 a 40). Lo que cambia es la proporción respecto de su punto de partida."
+                }
+              ],
+              "pistas": [
+                "Mira de dónde parte cada opción: A empezó en 40 % y B en 20 %.",
+                "20 puntos sobre 20 es el doble; 20 puntos sobre 40 es la mitad."
+              ],
+              "explicacion": "Las dos opciones subieron **20 puntos porcentuales**. En proporción, B creció 20 ÷ 20 = **100 %** y A 20 ÷ 40 = **50 %**, porque B partía de menos. Dibujar solo el crecimiento hace que la opción B parezca ir adelante, cuando A sigue arriba (60 % frente a 40 %). Pasa en cualquier tema y con cualquier opinión: revisa **qué mide** el gráfico y **desde dónde** parte cada barra.",
+              "tema": "graficos-de-noticiero"
             },
             {
               "id": "n2-variacion",
               "tipo": "completar",
               "fase": "aplicar",
               "titulo": "¿Cuánto creció?",
-              "consigna": "Calcula la variación relativa de la asistencia entre **julio** (la base) y **septiembre**.",
-              "frase": "La base es {0}. De julio a septiembre hay {1} más. 10 ÷ 40 = 0,25, es decir, la asistencia creció {2} respecto a julio.",
+              "consigna": "Calcula la variación relativa de la producción entre **julio** (la base) y **septiembre**.",
+              "frase": "La base es {0}. De julio a septiembre hay {1} más. 10 ÷ 40 = 0,25, es decir, la producción creció {2} respecto a julio.",
               "huecos": [
                 {
                   "opciones": [
@@ -1584,16 +1841,16 @@
                 {
                   "opciones": [
                     {
-                      "texto": "10 asistencias",
+                      "texto": "10 mil prendas",
                       "correcta": true
                     },
                     {
                       "texto": "10 %",
-                      "feedback": "50 − 40 = 10, pero son **asistencias**, no porcentaje. El porcentaje sale de dividir por la base."
+                      "feedback": "50 − 40 = 10, pero son **miles de prendas**, no porcentaje. El porcentaje sale de dividir por la base."
                     },
                     {
-                      "texto": "50 asistencias",
-                      "feedback": "50 es la asistencia de septiembre. La diferencia es 50 − 40."
+                      "texto": "50 mil prendas",
+                      "feedback": "50 es la producción de septiembre. La diferencia es 50 − 40."
                     }
                   ]
                 },
@@ -1605,7 +1862,7 @@
                     },
                     {
                       "texto": "25 puntos porcentuales",
-                      "feedback": "Los puntos porcentuales sirven para restar dos porcentajes. Aquí lo que cambió fue una cantidad (asistencias), así que se dice «creció un 25 %»."
+                      "feedback": "Los puntos porcentuales sirven para restar dos porcentajes. Aquí lo que cambió fue una cantidad (miles de prendas), así que se dice «creció un 25 %»."
                     },
                     {
                       "texto": "un 20 %",
@@ -1622,7 +1879,7 @@
                 "(valor final − valor inicial) ÷ valor inicial.",
                 "(50 − 40) ÷ 40."
               ],
-              "explicacion": "De 40 a 50: **10 asistencias más, un 25 % respecto a julio**. Se dice «creció un 25 %», no «25 puntos porcentuales», porque la asistencia es una cantidad, no una tasa.",
+              "explicacion": "De 40 a 50: **10 mil prendas más, un 25 % respecto a julio**. Se dice «creció un 25 %», no «25 puntos porcentuales», porque la producción es una cantidad, no una tasa.",
               "tema": "variacion-relativa"
             }
           ]
@@ -1639,15 +1896,15 @@
               "multiple": true,
               "fase": "observar",
               "titulo": "«Resultados» no es un título",
-              "consigna": "Este gráfico se compartió en el grupo del programa, sin explicación. **Marca todo lo que le falta** para leerse solo.",
+              "consigna": "Este gráfico se compartió en el grupo del personal, sin explicación. **Marca todo lo que le falta** para leerse solo.",
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "barras",
                 "titulo": "Resultados",
                 "etiquetas": [
-                  "Datos",
-                  "Programación",
-                  "Seguridad"
+                  "Camisas",
+                  "Pantalones",
+                  "Uniformes"
                 ],
                 "series": [
                   {
@@ -1662,19 +1919,19 @@
               },
               "opciones": [
                 {
-                  "texto": "Decir qué se mide y de qué programa",
+                  "texto": "Decir qué se mide y de qué empresa",
                   "correcta": true,
-                  "siFalta": "«Resultados» de qué: ¿asistencias? ¿inscripciones? ¿de qué programa?"
+                  "siFalta": "«Resultados» de qué: ¿prendas? ¿pedidos? ¿de qué empresa?"
                 },
                 {
                   "texto": "Decir a qué periodo corresponde",
                   "correcta": true,
-                  "siFalta": "¿Es de septiembre o de los tres meses? Sin el mes, alguien puede leer la barra de Datos como si fuera de julio."
+                  "siFalta": "¿Es de septiembre o de los tres meses? Sin el mes, alguien puede leer la barra de Camisas como si fuera de julio."
                 },
                 {
-                  "texto": "La unidad (asistencias)",
+                  "texto": "La unidad (miles de prendas)",
                   "correcta": true,
-                  "siFalta": "22 ¿qué? ¿personas, asistencias, horas?"
+                  "siFalta": "22 ¿qué? ¿prendas, pedidos, horas?"
                 },
                 {
                   "texto": "La fuente (datos ficticios del ejercicio)",
@@ -1686,7 +1943,7 @@
                   "feedback": "El adorno no ayuda a leer. Primero claridad: título, unidad, periodo y fuente."
                 }
               ],
-              "explicacion": "Un buen título dice **qué, de dónde y cuándo**: «Asistencias por tema del programa, septiembre de 2026 · Fuente: datos ficticios del ejercicio». Si alguien necesita que estés al lado explicando, al gráfico le falta algo.",
+              "explicacion": "Un buen título dice **qué, de dónde y cuándo**: «Prendas por línea, La Ladera, septiembre de 2026 (miles) · Fuente: datos ficticios del ejercicio». Si alguien necesita que estés al lado explicando, al gráfico le falta algo.",
               "tema": "elementos-del-grafico"
             },
             {
@@ -1702,34 +1959,34 @@
               },
               "tarjetas": [
                 {
-                  "texto": "La asistencia pasó de 40 en julio a 50 en septiembre.",
+                  "texto": "La producción pasó de 40 en julio a 50 en septiembre.",
                   "respuesta": "si",
                   "explicacion": "Está en las filas 01 y 03. Es una observación que cualquiera puede comprobar."
                 },
                 {
-                  "texto": "Entre julio y septiembre la asistencia creció un 25 %.",
+                  "texto": "Entre julio y septiembre la producción creció un 25 %.",
                   "respuesta": "si",
                   "explicacion": "(50 − 40) ÷ 40 = 0,25. Se calcula solo con la tabla."
                 },
                 {
-                  "texto": "La campaña de difusión hizo crecer la asistencia.",
+                  "texto": "El nuevo turno de noche hizo crecer la producción.",
                   "respuesta": "no",
-                  "explicacion": "La tabla no tiene ningún dato sobre campañas. El crecimiento está en la tabla; su causa, no."
+                  "explicacion": "La tabla no tiene ningún dato sobre turnos nuevos. El crecimiento está en la tabla; su causa, no."
                 },
                 {
-                  "texto": "En septiembre, Datos fue el tema con más asistencias.",
+                  "texto": "En septiembre, Camisas fue la línea con más miles de prendas.",
                   "respuesta": "si",
                   "explicacion": "Fila 04: 22 de 50. Y la frase dice bien el mes."
                 },
                 {
-                  "texto": "Datos es el tema que más le interesa a la gente de Medellín.",
+                  "texto": "Camisas es lo que más compra la gente en Medellín.",
                   "respuesta": "no",
-                  "explicacion": "Son 50 asistencias de un programa en un mes. No hablan por toda la ciudad."
+                  "explicacion": "Son prendas que una empresa hizo en un mes. No dicen qué compra la ciudad: faltan datos de ventas."
                 },
                 {
-                  "texto": "La asistencia subió 25 puntos porcentuales.",
+                  "texto": "La producción subió 25 puntos porcentuales.",
                   "respuesta": "no",
-                  "explicacion": "La asistencia es una cantidad, no una tasa: se dice «creció un 25 %». Los puntos porcentuales sirven para restar dos porcentajes."
+                  "explicacion": "La producción es una cantidad, no una tasa: se dice «creció un 25 %». Los puntos porcentuales sirven para restar dos porcentajes."
                 }
               ],
               "explicacion": "Separa dos tipos de frase: **lo que viste** (comprobable en la tabla) y **por qué pasó** (una explicación que necesita más información). Ojo también con cómo lo dices: «25 %» y «25 puntos porcentuales» no son lo mismo.",
@@ -1740,11 +1997,11 @@
               "tipo": "seleccion",
               "fase": "aplicar",
               "titulo": "La prueba de contraste",
-              "consigna": "Alguien propone esta frase para el informe: «**La campaña hizo crecer la asistencia 25 %**». ¿Qué parte puedes sostener con la tabla?",
+              "consigna": "Alguien propone esta frase para el informe: «**El nuevo turno hizo crecer la producción 25 %**». ¿Qué parte puedes sostener con la tabla?",
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "lineas",
-                "titulo": "Asistencia mensual del programa, julio a septiembre de 2026",
+                "titulo": "Producción mensual de La Ladera, julio a septiembre de 2026",
                 "etiquetas": [
                   "Jul",
                   "Ago",
@@ -1752,7 +2009,7 @@
                 ],
                 "series": [
                   {
-                    "nombre": "Asistencias",
+                    "nombre": "Prendas (miles)",
                     "valores": [
                       40,
                       45,
@@ -1760,36 +2017,71 @@
                     ]
                   }
                 ],
-                "unidad": "asistencias",
-                "nota": "Fuente: registros del programa (datos ficticios del ejercicio)."
+                "unidad": "miles de prendas",
+                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
               },
               "opciones": [
                 {
-                  "texto": "Toda la frase: la asistencia sí creció 25 %",
-                  "feedback": "El 25 % sí está en la tabla, ¡bien calculado! Pero la frase también dice **por qué** creció. ¿Hay algún dato sobre la campaña?"
+                  "texto": "Toda la frase: la producción sí creció 25 %",
+                  "feedback": "El 25 % sí está en la tabla, ¡bien calculado! Pero la frase también dice **por qué** creció. ¿Hay algún dato sobre el nuevo turno?"
                 },
                 {
                   "texto": "Ninguna parte: no se puede decir nada",
                   "feedback": "Sí se puede decir algo: el crecimiento de 40 a 50 está en la tabla. Lo que no está es la causa."
                 },
                 {
-                  "texto": "Solo el crecimiento del 25 %; que lo causó la campaña necesita otros datos",
+                  "texto": "Solo el crecimiento del 25 %; que lo causó el nuevo turno necesita otros datos",
                   "correcta": true
                 },
                 {
-                  "texto": "Solo que hubo una campaña",
-                  "feedback": "La tabla no menciona ninguna campaña. Lo que sí muestra es el paso de 40 a 50 asistencias."
+                  "texto": "Solo que hubo un turno nuevo",
+                  "feedback": "La tabla no menciona ningún turno nuevo. Lo que sí muestra es el paso de 40 a 50 mil prendas."
                 }
               ],
-              "explicacion": "El crecimiento es una **observación**; la campaña es una **hipótesis**. Para sostenerla harían falta otros datos: por ejemplo, cómo se enteró cada asistente, o qué pasó en meses sin campaña. La frase honesta: «La asistencia creció 25 % entre julio y septiembre; **estas tablas no muestran por qué**».",
+              "explicacion": "El crecimiento es una **observación**; el nuevo turno es una **hipótesis**. Para sostenerla harían falta otros datos: por ejemplo, cuántos pedidos nuevos entraron, o qué pasó en meses sin turno nuevo. La frase honesta: «La producción creció 25 % entre julio y septiembre; **estas tablas no muestran por qué**».",
               "tema": "observacion-vs-causa"
+            },
+            {
+              "id": "n3-noticiero-tarjetas",
+              "tipo": "tarjetas",
+              "fase": "aplicar",
+              "titulo": "¿Se puede afirmar eso?",
+              "consigna": "Tres titulares ficticios de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
+              "botones": {
+                "si": "Lo respaldan",
+                "no": "Falta algo"
+              },
+              "tarjetas": [
+                {
+                  "texto": "Encuesta ficticia en un colegio: «El 52 % prefiere la opción A; el 48 %, la B». Titular: «¡A arrasa!».",
+                  "respuesta": "no",
+                  "explicacion": "Son 4 puntos de diferencia. Para decir «arrasa» faltan datos: cuántas personas respondieron, de qué cursos y qué tan seguro es el resultado. «Va un poco adelante» sí se podría decir."
+                },
+                {
+                  "texto": "Salarios ficticios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
+                  "respuesta": "no",
+                  "explicacion": "Depende de la medida. En porcentaje, sí: 12 % frente a 8 %. En pesos, el profesional recibe más: $320.000 frente a $168.000. El titular debe decir cuál medida usa."
+                },
+                {
+                  "texto": "Economía ficticia: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
+                  "respuesta": "si",
+                  "explicacion": "Con el eje desde cero y los valores a la vista, la barra mide lo que dice: subió 8 unidades, un 10 % respecto al año anterior. Lo que no se puede decir es por qué."
+                },
+                {
+                  "texto": "Economía ficticia, del país inventado «Villaverde»: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
+                  "respuesta": "no",
+                  "explicacion": "De 2,1 % a 2,4 % hay 0,3 puntos porcentuales (un 14 % en proporción). Con el eje desde 2,0 la barra pasa de 0,1 a 0,4 y parece «cuatro veces». El eje cortado exagera."
+                }
+              ],
+              "explicacion": "Antes de creerle a un gráfico, pregúntate de dónde parte, qué mide y qué le falta. Es el mismo ojo con cualquier medio y con cualquier tema.",
+              "tema": "graficos-de-noticiero"
             },
             {
               "id": "n3-reto",
               "tipo": "constructor",
               "fase": "aplicar",
               "titulo": "El reto: dos gráficos que se leen solos",
-              "consigna": "Prepara dos gráficos para el programa: uno que permita seguir la asistencia mensual y otro que compare los temas de septiembre. Dibújalos en tu cuaderno o en la hoja de cálculo. Deben poder leerse sin una explicación oral extensa. Acompáñalos con una conclusión respaldada y una afirmación causal que todavía no podrías sostener.",
+              "consigna": "Prepara dos gráficos para la gerencia de La Ladera: uno que permita seguir la producción mensual y otro que compare las líneas de septiembre. Dibújalos en tu cuaderno o en la hoja de cálculo. Deben poder leerse sin una explicación oral extensa. Acompáñalos con una conclusión respaldada y una afirmación causal que todavía no podrías sostener.",
               "pasos": [
                 {
                   "clave": "preguntas",
@@ -1826,7 +2118,7 @@
                   "ayuda": "«Los datos muestran que… Todavía no puedo afirmar que… porque…»",
                   "pistas": [
                     "La conclusión usa números de la tabla (por ejemplo, de 40 a 50).",
-                    "Piensa en la frase de la campaña: ¿qué parte está en la tabla y cuál no?"
+                    "Piensa en la frase del nuevo turno: ¿qué parte está en la tabla y cuál no?"
                   ]
                 }
               ],
@@ -1837,7 +2129,7 @@
                 "¿Leí un valor del gráfico y coincidió con la tabla?",
                 "¿Separé lo que muestran los datos de la causa que no puedo afirmar?"
               ],
-              "ejemplo": "«Gráfico 1 (líneas): “Asistencia mensual del programa, julio a septiembre de 2026 (asistencias)”, filas 01 a 03, meses en orden. Gráfico 2 (barras desde cero): “Asistencias por tema, septiembre de 2026”, filas 04 a 06. Fuente: datos ficticios del ejercicio. Leí la barra de Datos: 22, igual que la fila 04. Conclusión: la asistencia pasó de 40 a 45 y a 50; aumentó 10, es decir, 25 % respecto a julio. En septiembre, Datos registró 22, Programación 18 y Seguridad 10. Todavía no puedo afirmar que el aumento se deba a una campaña: estas tablas no tienen datos sobre sus causas.»",
+              "ejemplo": "«Gráfico 1 (líneas): “Producción mensual de La Ladera, julio a septiembre de 2026 (miles de prendas)”, filas 01 a 03, meses en orden. Gráfico 2 (barras desde cero): “Prendas (miles) por línea, septiembre de 2026”, filas 04 a 06. Fuente: datos ficticios del ejercicio. Leí la barra de Camisas: 22, igual que la fila 04. Conclusión: la producción pasó de 40 a 45 y a 50; aumentó 10, es decir, 25 % respecto a julio. En septiembre, Camisas registró 22, Pantalones 18 y Uniformes 10. Todavía no puedo afirmar que el aumento se deba a un turno nuevo: estas tablas no tienen datos sobre sus causas.»",
               "explicacion": "No se busca un gráfico perfecto ni bonito: se busca uno que **responda su pregunta** y **no exagere**. Lo demás se pule.",
               "tema": "pregunta-del-grafico"
             },
@@ -1866,12 +2158,12 @@
         {
           "termino": "Gráfico de líneas",
           "definicion": "Une momentos ordenados para ver si algo sube, baja o se mantiene.",
-          "ejemplo": "La asistencia de julio a septiembre: 40, 45 y 50, con los meses en orden."
+          "ejemplo": "La producción de julio a septiembre: 40, 45 y 50, con los meses en orden."
         },
         {
           "termino": "Gráfico de barras",
           "definicion": "Pone categorías lado a lado; la longitud de cada barra es la cantidad.",
-          "ejemplo": "Los temas de septiembre: Datos 22, Programación 18, Seguridad 10."
+          "ejemplo": "Las líneas de septiembre: Camisas 22, Pantalones 18, Uniformes 10."
         },
         {
           "termino": "Una pregunta, una tabla",
@@ -1886,7 +2178,7 @@
         {
           "termino": "Elementos del gráfico",
           "definicion": "Título específico (qué, de dónde, cuándo), ejes, unidad, escala y fuente.",
-          "ejemplo": "«Resultados» no es un título; «Asistencias por tema, septiembre de 2026» sí."
+          "ejemplo": "«Resultados» no es un título; «Prendas (miles) por línea, septiembre de 2026» sí."
         },
         {
           "termino": "Variación relativa",
@@ -1896,16 +2188,26 @@
         {
           "termino": "Observación vs. causa",
           "definicion": "El gráfico muestra qué cambió; el porqué necesita otros datos.",
-          "ejemplo": "«Creció 25 %» se comprueba; «por la campaña» necesita información adicional."
+          "ejemplo": "«Creció 25 %» se comprueba; «por el nuevo turno» necesita información adicional."
+        },
+        {
+          "termino": "Puntos porcentuales ≠ por ciento",
+          "definicion": "Los puntos porcentuales restan dos porcentajes; la variación relativa compara el cambio con el punto de partida. Un gráfico de «crecimiento» puede hacer parecer que quien parte de menos va ganando.",
+          "ejemplo": "De 40 % a 60 % son 20 puntos (un 50 % más en proporción); de 20 % a 40 % también son 20 puntos (un 100 % más)."
+        },
+        {
+          "termino": "Gráfico de noticiero",
+          "definicion": "Un gráfico con los números ciertos que, por cómo está dibujado (eje cortado, solo el crecimiento, otro punto de partida), te hace creer algo que no dicen.",
+          "ejemplo": "Antes de creerle: ¿dónde empieza el eje?, ¿qué mide?, ¿desde cuándo?"
         }
       ],
       "fraseClave": "Primero la pregunta, después el gráfico: líneas para el tiempo, barras desde cero para comparar, y lo que el gráfico muestra todavía no es el porqué.",
       "paraLlevar": {
-        "consigna": "Prepara dos gráficos para el programa: uno que permita seguir la asistencia mensual y otro que compare los temas de septiembre. Deben poder leerse sin una explicación oral extensa. Acompáñalos con una conclusión respaldada y una afirmación causal que todavía no podrías sostener.",
+        "consigna": "Prepara dos gráficos para la gerencia: uno que permita seguir la producción mensual y otro que compare las líneas de septiembre. Deben poder leerse sin una explicación oral extensa. Acompáñalos con una conclusión respaldada y una afirmación causal que todavía no podrías sostener.",
         "pasos": [
           "Escribe la pregunta de cada gráfico y elige su tabla (filas 01–03 o 04–06).",
           "Gráfico 1: líneas, con julio, agosto y septiembre en orden.",
-          "Gráfico 2: barras por tema con el eje desde cero.",
+          "Gráfico 2: barras por línea con el eje desde cero.",
           "Revisa título, ejes, unidad, escala y fuente; lee un valor y compáralo con la tabla.",
           "Escribe una conclusión respaldada y una causa que aún no puedes afirmar."
         ],
@@ -1915,11 +2217,75 @@
           "¿Se lee solo: qué, de dónde, cuándo, unidad y fuente?",
           "¿Separé lo que se ve de lo que todavía no se explica?"
         ]
-      }
+      },
+      "enClase": [
+        {
+          "tipo": "texto",
+          "texto": "En clase el reto trae **12 meses** de producción de La Ladera (de octubre de 2025 a septiembre de 2026) por planta y por línea, con un mes de vacaciones colectivas (diciembre, solo 2 semanas de trabajo) y una línea nueva (Uniformes, desde enero). Esta misión trae solo lo de la guía: julio, agosto y septiembre, y las líneas de septiembre."
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Producción mensual de La Ladera en la tabla grande de la clase (miles de prendas)",
+          "columnas": [
+            "Mes",
+            "Prendas (miles)"
+          ],
+          "filas": [
+            [
+              "oct 2025",
+              "34"
+            ],
+            [
+              "nov 2025",
+              "36"
+            ],
+            [
+              "dic 2025",
+              "18"
+            ],
+            [
+              "ene 2026",
+              "33"
+            ],
+            [
+              "feb 2026",
+              "35"
+            ],
+            [
+              "mar 2026",
+              "37"
+            ],
+            [
+              "abr 2026",
+              "38"
+            ],
+            [
+              "may 2026",
+              "36"
+            ],
+            [
+              "jun 2026",
+              "38"
+            ],
+            [
+              "jul 2026",
+              "40"
+            ],
+            [
+              "ago 2026",
+              "45"
+            ],
+            [
+              "sep 2026",
+              "50"
+            ]
+          ]
+        }
+      ]
     }
   },
   "teoria": {
-    "intro": "Un buen gráfico responde una pregunta de un vistazo, sin exagerar ni esconder nada. Lo ves todos los días en noticias y redes; hoy aprendes a elegirlo, construirlo y leerlo con ojo crítico.",
+    "intro": "Un buen gráfico responde una pregunta de un vistazo, sin exagerar ni esconder nada. Lo ves todos los días en noticieros y redes; hoy aprendes a elegirlo, construirlo y leerlo con ojo crítico, y conoces páginas para decidir qué gráfico usar.",
     "platzi": [
       {
         "curso": "Data1 · Fundamentos del análisis de datos",
@@ -1971,7 +2337,8 @@
     ],
     "ampliacion": [
       "Variación relativa (cuánto creció respecto al punto de partida)",
-      "Cautela causal: separar un aumento observado de su explicación"
+      "Cautela causal: separar un aumento observado de su explicación",
+      "Gráficos de noticiero: puntos porcentuales frente a variación relativa, eje cortado y punto de partida (casos ficticios)."
     ],
     "temas": [
       {
@@ -2036,6 +2403,56 @@
         "cotidiano": "Si un domingo el parque estuvo más lleno, puede ser por el sol, por un evento o porque era puente festivo. Sin más datos, no sabes cuál.",
         "ejemplo": "Huerta ficticia: «La cosecha creció 30 % entre enero y marzo» (comprobable). «Creció por el abono nuevo» (necesitaría más datos).",
         "enElReto": "Escribe una conclusión que sí respalden tus tablas y una afirmación causal que todavía no podrías sostener."
+      },
+      {
+        "id": "graficos-de-noticiero",
+        "titulo": "Gráficos de noticiero: los datos pueden ser ciertos y el gráfico engañar",
+        "idea": "Un gráfico puede tener todos los números bien y aun así hacerte creer algo que los números no dicen.",
+        "explicacion": "En noticieros, redes y campañas de todo tipo se ven gráficos sobre **encuestas, salarios o crecimiento de la economía**, y a veces el dibujo cuenta más de lo que dicen las cifras. Los trucos más comunes son cuatro. **1) El eje cortado:** una diferencia pequeña parece enorme. **2) Dibujar el crecimiento en vez del valor:** si algo pasó de 40 % a 60 % y otra cosa de 20 % a 40 %, las dos subieron **20 puntos porcentuales**; pero en proporción la segunda creció **100 %** y la primera **50 %**, y una barra de «crecimiento» hace parecer que la segunda va ganando, cuando la primera sigue adelante (60 % frente a 40 %). **3) Cambiar de medida a mitad del gráfico:** barras en pesos para unos y en porcentaje para otros. **4) Escoger el punto de partida o el periodo** que más conviene. Esto pasa con cualquier tema y desde cualquier opinión: no se trata de creer que alguien es bueno o malo, sino de **mirar el gráfico con ojo crítico**, sea quien sea el que lo muestre.",
+        "cotidiano": "Es como cuando alguien dice «¡el pasaje subió un 100 %!» porque pasó de $100 a $200 en una ruta que casi nadie usa, y no dice cuánto cuesta el pasaje normal.",
+        "ejemplo": "Encuesta ficticia en un colegio sobre dos opciones, A y B, para elegir al representante. Enero: A 40 %, B 20 %. Julio: A 60 %, B 40 %. Un gráfico que solo dibuja el crecimiento muestra A en 50 % y B en 100 %: «¡La opción B crece el doble!». Los datos dicen otra cosa: las dos subieron 20 puntos y A sigue adelante.",
+        "enElReto": "Antes de interpretar tus gráficos, pasa la lista «Antes de creerle a un gráfico» y escribe cuál de las preguntas fue la más útil para tu caso.",
+        "listaTitulo": "Antes de creerle a un gráfico",
+        "lista": [
+          "¿Quién lo hizo y de dónde salen los datos?",
+          "¿Qué mide: una cantidad, un porcentaje o un cambio?",
+          "¿Dónde empieza el eje? ¿Las barras parten de cero?",
+          "¿Desde cuándo y hasta cuándo? ¿Habría otra historia con otro periodo?",
+          "¿Compara cosas comparables, con la misma medida y la misma base?",
+          "¿Dice «puntos» o «por ciento»? ¿Son lo mismo?",
+          "¿Sugiere una causa sin datos que la respalden?",
+          "¿Podría dibujarse distinto con los mismos números? ¿Cómo se vería?"
+        ]
+      },
+      {
+        "id": "recursos-para-elegir",
+        "titulo": "¿Qué gráfico uso? Cuatro catálogos para explorar",
+        "idea": "Hay páginas que te ayudan a elegir el gráfico según lo que quieres mostrar. Son consulta: no hay que memorizarlas.",
+        "explicacion": "Cuando no sabes qué gráfico necesitas, pregúntate primero **qué quieres mostrar** (una evolución, una comparación, una proporción, una relación entre dos medidas) y luego mira cuál se usa para eso. Estas páginas están pensadas justo para eso: eliges lo que quieres mostrar y te sugieren gráficos, con ejemplos. Guárdalas para cuando hagas tu propio tablero. Son páginas externas, no son nuestras: léelas con el mismo ojo crítico de siempre.",
+        "cotidiano": "Es como un recetario: no te lo aprendes de memoria, lo abres cuando tienes un ingrediente y no sabes qué cocinar.",
+        "enElReto": "Si dudas entre línea y barras, abre uno de estos catálogos y busca «evolución en el tiempo» o «comparar categorías».",
+        "enlaces": [
+          {
+            "texto": "Catálogo de visualización de datos (en español)",
+            "url": "https://datavizcatalogue.com/ES/index.html",
+            "descripcion": "cada gráfico con para qué sirve y cómo se lee"
+          },
+          {
+            "texto": "Data Viz Project",
+            "url": "https://datavizproject.com/",
+            "descripcion": "buscas por la forma de tus datos y te propone gráficos"
+          },
+          {
+            "texto": "From Data to Viz",
+            "url": "https://www.data-to-viz.com/",
+            "descripcion": "un árbol de decisión: según el tipo de datos, qué gráfico y qué errores evitar"
+          },
+          {
+            "texto": "100 Data Viz",
+            "url": "https://100.datavizproject.com/",
+            "descripcion": "cien ejemplos de gráficos para inspirarte"
+          }
+        ]
       }
     ],
     "pasos": [
@@ -2044,7 +2461,8 @@
       "Para comparar temas, construye barras con el eje desde cero.",
       "Revisa título, ejes, unidad, escala, colores y fuente.",
       "Lee un valor del gráfico y compáralo con la tabla.",
-      "Escribe una conclusión respaldada y una causa que aún no puedes afirmar."
+      "Escribe una conclusión respaldada y una causa que aún no puedes afirmar.",
+      "Antes de creerle a un gráfico (el tuyo o el de otro), pasa la lista de verificación: eje, medida, periodo, punto de partida y causa."
     ],
     "errores": [
       {

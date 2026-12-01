@@ -38,13 +38,19 @@ export function vistaTeoria(c, m) {
     h('p', { html: md(tema.explicacion) }),
     tema.cotidiano ? h('div', { class: 'tema__caja tema__caja--vida' }, h('p', { class: 'tema__etiqueta' }, '🏠 En tu vida diaria'), h('p', { html: md(tema.cotidiano) })) : null,
     tema.ejemplo ? h('div', { class: 'tema__caja' }, h('p', { class: 'tema__etiqueta' }, '🧪 Ejemplo (datos ficticios)'), h('p', { html: md(tema.ejemplo) })) : null,
-    tema.enElReto ? h('div', { class: 'tema__caja tema__caja--reto' }, h('p', { class: 'tema__etiqueta' }, '🎯 Para el reto'), h('p', { html: md(tema.enElReto) })) : null));
+    tema.enElReto ? h('div', { class: 'tema__caja tema__caja--reto' }, h('p', { class: 'tema__etiqueta' }, '🎯 Para el reto'), h('p', { html: md(tema.enElReto) })) : null,
+    tema.lista?.length ? h('div', { class: 'tema__caja tema__caja--reto' }, h('p', { class: 'tema__etiqueta' }, `✅ ${tema.listaTitulo || 'Lista de verificación'}`),
+      h('ul', { class: 'lista-check' }, tema.lista.map((x) => h('li', {}, x)))) : null,
+    tema.enlaces?.length ? h('div', { class: 'tema__caja' }, h('p', { class: 'tema__etiqueta' }, '🔗 Para explorar (páginas externas)'),
+      h('ul', {}, tema.enlaces.map((l) => h('li', {}, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.texto), l.descripcion ? ` · ${l.descripcion}` : null)))) : null));
 
   const hojaImprimible = () => h('div', { class: 'hoja' },
     h('h1', {}, `Guía de teoría · Misión ${m.numero}: ${m.titulo}`),
     h('p', {}, plano(t.intro)),
     temas.map((tema) => h('section', {}, h('h2', {}, tema.titulo), h('p', {}, plano(tema.idea)), h('p', {}, plano(tema.explicacion)),
-      tema.cotidiano ? h('p', {}, `En tu vida diaria: ${plano(tema.cotidiano)}`) : null)),
+      tema.cotidiano ? h('p', {}, `En tu vida diaria: ${plano(tema.cotidiano)}`) : null,
+      tema.lista?.length ? h('ul', {}, tema.lista.map((x) => h('li', {}, x))) : null,
+      tema.enlaces?.length ? h('ul', {}, tema.enlaces.map((l) => h('li', {}, `${l.texto}: ${l.url}`))) : null)),
     t.pasos?.length ? [h('h2', {}, 'Cómo abordar el reto'), h('ol', {}, t.pasos.map((x) => h('li', {}, plano(x))))] : null);
 
   return h('div', { class: 'vista vista-teoria' }, migas(m, 'Guía de teoría'),

@@ -17,7 +17,7 @@
       "nombre": "Cotidiano: las compras de la familia de Camilo",
       "titulo": "Las cuentas de la casa",
       "caso": "Compras de un hogar por categoría y mes",
-      "historia": "Camilo vive con su familia en un barrio de Medellín (una familia inventada). En septiembre y octubre de 2026 anotaron en un cuaderno las compras de la casa: mercado, aseo y antojos, y dónde las hicieron. Ahora quieren saber cuánto se les fue en mercado en octubre y dónde lo compraron, para planear mejor. Camilo te pide ayuda con una condición: que cualquiera de la casa pueda repetir las cuentas y llegar a la misma cifra.",
+      "historia": "Camilo vive con Valeria, su pareja, en un barrio de Medellín (una pareja inventada). En septiembre y octubre de 2026 anotaron en un cuaderno las compras de la casa: mercado, aseo y antojos, y dónde las hicieron. Quieren organizar mejor su plata y empezar por una pregunta: ¿cuánto se les fue en mercado en octubre y dónde lo compraron? Valeria les pone una condición: que cualquiera de los dos pueda repetir las cuentas y llegar a la misma cifra.",
       "datos": {
         "titulo": "Compras anotadas por la familia de Camilo",
         "unidad": [
@@ -109,7 +109,7 @@
           "**Mes**: sep = septiembre y oct = octubre de 2026.",
           "**Lugar**: Tienda (la tienda del barrio), Plaza (la plaza de mercado) o Súper (un supermercado).",
           "**Monto**: lo que costó esa compra, en pesos. Es la columna que se suma.",
-          "La tabla trae **solo** lo que anotaron de estas tres categorías: no incluye recibos, pasajes ni otros gastos de la casa."
+          "En esta versión pequeña solo hay lo anotado de estas tres categorías. En clase el cuaderno es más grande: trae también servicios públicos, transporte y salud."
         ],
         "aviso": "Datos ficticios, solo para practicar. Es una familia inventada: nadie te va a preguntar por tus gastos."
       },
@@ -359,6 +359,37 @@
               "tema": "agrupar-y-sumar"
             },
             {
+              "id": "n2-tabla-dinamica",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "Arma la tabla dinámica",
+              "consigna": "En Excel haces esta pregunta con una **tabla dinámica**: «¿cuánto se gastó en Mercado durante octubre y cómo se reparte por lugar?». ¿En qué zonas del panel de campos van los campos?",
+              "opciones": [
+                {
+                  "texto": "Filtros: Categoría y Mes · Filas: Lugar · Valores: Suma de Monto",
+                  "correcta": true
+                },
+                {
+                  "texto": "Filtros: Lugar · Filas: Categoría · Valores: Cuenta de Código",
+                  "feedback": "Ahí las condiciones quedaron en Filas y el reparto en Filtros, al revés. Lo que deja filas por fuera va en **Filtros**; lo que reparte el resultado va en **Filas**."
+                },
+                {
+                  "texto": "Filas: Categoría y Mes y Lugar · Valores: Cuenta de Código",
+                  "feedback": "Con «Cuenta de» obtienes **cuántas filas** hay, no cuánta plata suman. Y sin filtros, las filas de otros meses y otras categorías también entran."
+                },
+                {
+                  "texto": "Filtros: Categoría y Mes · Filas: Lugar · Valores: Cuenta de Código",
+                  "feedback": "Casi: los Filtros y las Filas están bien. Pero «Cuenta de» dice cuántos hay; para sumar la plata el valor es **Suma de Monto**."
+                }
+              ],
+              "pistas": [
+                "Hay dos cosas que dejan filas por fuera (las condiciones) y una que reparte el resultado.",
+                "Lo que se suma va en Valores, y debe decir «Suma de», no «Cuenta de»."
+              ],
+              "explicacion": "Condiciones en **Filtros**, reparto en **Filas** y la medida en **Valores** (Suma de Monto). Resultado: Súper $61.000 · Plaza $45.000 · Tienda $40.000. Si cambias «Suma de» por «Cuenta de» tienes cuántas filas, no cuánto suman. Es lo mismo que WHERE, GROUP BY y SUM en SQL.",
+              "tema": "tabla-dinamica-filtros"
+            },
+            {
               "id": "n2-contar-o-sumar",
               "tipo": "seleccion",
               "fase": "observar",
@@ -523,7 +554,7 @@
                     },
                     {
                       "texto": "todos los gastos de la casa",
-                      "feedback": "La tabla solo trae lo anotado de mercado, aseo y antojos: no tiene recibos ni pasajes. No digas «todos los gastos»."
+                      "feedback": "La tabla solo trae lo anotado de mercado, aseo y antojos: faltan otros gastos de la casa (servicios, transporte…). No digas «todos los gastos»."
                     },
                     {
                       "texto": "Mercado y Aseo",
@@ -598,7 +629,7 @@
               "consigna": "**Opcional, sin instalar nada.** SQL es un lenguaje para pedirle datos a una tabla. Esta consulta hace lo mismo que hiciste a mano. Empareja cada parte con lo que hace. Si nunca lo has visto, no pasa nada: lee cada parte como un paso de la receta.",
               "apoyo": {
                 "tipo": "texto",
-                "texto": "**SELECT** lugar, SUM(monto) AS total **FROM** gastos **WHERE** categoria = 'Mercado' **AND** mes = 'oct' **GROUP BY** lugar **ORDER BY** total DESC;"
+                "texto": "**SELECT** lugar, SUM(monto) AS total **FROM** compras **WHERE** categoria = 'Mercado' **AND** mes = 'oct' **GROUP BY** lugar **ORDER BY** total DESC;"
               },
               "tipos": [
                 {
@@ -634,9 +665,9 @@
                   "feedback": "SELECT dice qué se muestra: el lugar y la suma del monto, con el nombre «total»."
                 },
                 {
-                  "item": "FROM gastos",
+                  "item": "FROM compras",
                   "correcto": "tabla",
-                  "feedback": "FROM dice de qué tabla salen los datos: la tabla «gastos»."
+                  "feedback": "FROM dice de qué tabla salen los datos: la tabla «compras»."
                 },
                 {
                   "item": "WHERE categoria = 'Mercado' AND mes = 'oct'",
@@ -654,7 +685,7 @@
                   "feedback": "ORDER BY ordena el resultado; DESC significa de mayor a menor."
                 }
               ],
-              "explicacion": "**SELECT** es la salida, **WHERE** la selección (AND = Y, OR = O), **GROUP BY** la agrupación y **SUM** la medida. Resultado: Súper $61.000, Plaza $45.000, Tienda $40.000. Ojo: si en el WHERE escribes OR en lugar de AND, la consulta corre sin error… y responde otra pregunta.",
+              "explicacion": "**SELECT** es la salida, **WHERE** la selección (AND = Y, OR = O), **GROUP BY** la agrupación y **SUM** la medida. En la tabla dinámica es lo mismo: Categoría y Mes en **Filtros**, Lugar en **Filas** y Suma de Monto en **Valores**. Resultado: Súper $61.000, Plaza $45.000, Tienda $40.000. Ojo: si en el WHERE escribes OR en lugar de AND, la consulta corre sin error… y responde otra pregunta.",
               "tema": "sql-opcional"
             },
             {
@@ -785,7 +816,7 @@
                   "ayuda": "Adapta tu procedimiento a «En octubre, ¿cuánto se gastó en la Tienda, por categoría?». Di qué condición quitaste y cuál agregaste, y una cosa que la tabla no permite afirmar.",
                   "pistas": [
                     "Quitas una condición de la pregunta original y agregas la del lugar. El mes se queda.",
-                    "Límites posibles: la tabla solo tiene lo que anotaron; no trae recibos ni pasajes; dos meses no dicen cómo será noviembre."
+                    "Límites posibles: la tabla solo tiene lo que anotaron; faltan otros gastos de la casa; dos meses no dicen cómo será noviembre."
                   ]
                 }
               ],
@@ -859,7 +890,7 @@
         },
         {
           "termino": "SQL (opcional)",
-          "definicion": "Un lenguaje para pedirle datos a una tabla: SELECT (salida), FROM (tabla), WHERE (filtro), GROUP BY (agrupación).",
+          "definicion": "La misma pregunta escrita en otro idioma: SELECT (salida), FROM (tabla), WHERE (filtro), GROUP BY (agrupación). Se puede probar en SQLiteOnline, sin cuenta.",
           "ejemplo": "WHERE categoria = 'Mercado' AND mes = 'oct'"
         }
       ],
@@ -882,11 +913,11 @@
       "enClase": [
         {
           "tipo": "texto",
-          "texto": "En clase usamos el **cuaderno completo** de Camilo: 84 compras de septiembre y octubre, con dos categorías más (**Transporte** y **Servicios**). Esta misión trae solo 10 de esas compras (G01 a G10, las mismas de la clase), de tres categorías: por eso aquí no hay pasajes ni recibos."
+          "texto": "En clase usamos las **compras completas** de Camilo y Valeria: 120 compras de septiembre y octubre, con más columnas (fecha, detalle, medio de pago y quién pagó) y más categorías: **Servicios públicos**, **Transporte**, **Salud**, **Vivienda**, **Pareja** y **Amigos**. Esta misión trae solo 10 de esas compras (con códigos propios, G01 a G10) y tres categorías. Las ideas son las mismas; las cifras de la tabla grande cambian."
         },
         {
           "tipo": "tabla",
-          "titulo": "Resumen del cuaderno completo de la clase (84 compras)",
+          "titulo": "Resumen de las compras completas de la clase (120 compras)",
           "columnas": [
             "Categoría",
             "Septiembre",
@@ -895,115 +926,170 @@
           ],
           "filas": [
             [
-              "Mercado",
-              "$499.000",
-              "$516.000",
-              "$1.015.000"
-            ],
-            [
-              "Aseo",
-              "$111.500",
-              "$113.500",
-              "$225.000"
+              "Amigos",
+              "$180.000",
+              "$197.000",
+              "$377.000"
             ],
             [
               "Antojos",
-              "$51.500",
-              "$80.000",
-              "$131.500"
+              "$87.000",
+              "$84.500",
+              "$171.500"
+            ],
+            [
+              "Aseo",
+              "$76.500",
+              "$82.000",
+              "$158.500"
+            ],
+            [
+              "Mercado",
+              "$602.500",
+              "$516.000",
+              "$1.118.500"
+            ],
+            [
+              "Pareja",
+              "$373.000",
+              "$657.000",
+              "$1.030.000"
+            ],
+            [
+              "Salud",
+              "$116.000",
+              "$127.000",
+              "$243.000"
+            ],
+            [
+              "Servicios públicos",
+              "$410.000",
+              "$427.700",
+              "$837.700"
             ],
             [
               "Transporte",
-              "$85.500",
-              "$109.500",
-              "$195.000"
+              "$145.000",
+              "$215.000",
+              "$360.000"
             ],
             [
-              "Servicios",
-              "$342.500",
-              "$334.000",
-              "$676.500"
+              "Vivienda",
+              "$1.900.000",
+              "$1.900.000",
+              "$3.800.000"
             ],
             [
               "Total",
-              "$1.090.000",
-              "$1.153.000",
-              "$2.243.000"
+              "$3.890.000",
+              "$4.206.200",
+              "$8.096.200"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Mercado en octubre, por lugar (tabla grande: 12 compras)",
+          "columnas": [
+            "Lugar",
+            "Compras",
+            "Pesos"
+          ],
+          "filas": [
+            [
+              "Súper",
+              "4",
+              "$308.000"
+            ],
+            [
+              "Plaza",
+              "3",
+              "$117.000"
+            ],
+            [
+              "Tienda",
+              "5",
+              "$91.000"
+            ],
+            [
+              "Total",
+              "12",
+              "$516.000"
             ]
           ]
         }
       ]
     },
     "guia": {
-      "nombre": "Guía: talleres por tema y mes",
-      "titulo": "Talleres por tema y mes",
-      "caso": "Talleres por sede, tema y mes",
-      "historia": "Una organización ficticia hace talleres de Tecnología y de Arte en tres sedes: Norte, Centro y Sur. Reunió seis registros de talleres del mismo año y necesita responder: ¿cuántas asistencias hubo en los talleres de Tecnología durante octubre y cómo se reparten por sede? Tu tarea es responder con un procedimiento que otra persona pueda repetir y comprobar, y después adaptarlo a una pregunta nueva.",
+      "nombre": "Reto: gastos de Confecciones La Ladera",
+      "titulo": "Los gastos de la empresa",
+      "caso": "Gastos de una empresa por planta, categoría y mes",
+      "historia": "Confecciones La Ladera es una empresa ficticia de ropa con tres plantas: Norte, Centro y Sur. La contadora reunió seis gastos anotados de un mismo año y necesita responder: ¿cuántos millones de pesos se gastaron en Telas e insumos durante octubre y cómo se reparten por planta? Tu tarea es responder con un procedimiento que otra persona pueda repetir y comprobar, y después adaptarlo a una pregunta nueva.",
       "datos": {
-        "titulo": "Talleres realizados (mismo año)",
+        "titulo": "Gastos anotados por La Ladera (mismo año)",
         "unidad": [
-          "taller",
-          "talleres"
+          "gasto",
+          "gastos"
         ],
         "columnas": [
           "Código",
-          "Sede",
-          "Tema",
+          "Planta",
+          "Categoría",
           "Mes",
-          "Asistentes"
+          "Monto (millones $)"
         ],
         "filas": [
           [
-            "T01",
+            "R01",
             "Norte",
-            "Tecnología",
+            "Telas e insumos",
             "oct",
             "12"
           ],
           [
-            "T02",
+            "R02",
             "Centro",
-            "Tecnología",
+            "Telas e insumos",
             "oct",
             "18"
           ],
           [
-            "T03",
+            "R03",
             "Norte",
-            "Arte",
+            "Mantenimiento",
             "oct",
             "9"
           ],
           [
-            "T04",
+            "R04",
             "Sur",
-            "Tecnología",
+            "Telas e insumos",
             "sep",
             "20"
           ],
           [
-            "T05",
+            "R05",
             "Sur",
-            "Tecnología",
+            "Telas e insumos",
             "oct",
             "15"
           ],
           [
-            "T06",
+            "R06",
             "Centro",
-            "Arte",
+            "Mantenimiento",
             "oct",
             "11"
           ]
         ],
         "definiciones": [
-          "Cada **código** identifica un **taller realizado**.",
-          "**Sede**: Norte, Centro o Sur. **Tema**: Tecnología o Arte.",
+          "Cada **código** identifica un **gasto anotado** por la empresa.",
+          "**Planta**: Norte, Centro o Sur. **Categoría**: Telas e insumos (lo que se compra para fabricar) o Mantenimiento (arreglos de máquinas y plantas).",
           "**Mes**: sep = septiembre y oct = octubre, del mismo año (2026).",
-          "**Asistentes**: cuántas asistencias se registraron en ese taller. Es la columna que se suma.",
-          "Una misma persona pudo ir a varios talleres: al sumar obtienes **asistencias registradas**, no personas distintas."
+          "**Monto (millones $)**: cuánto costó ese gasto, en millones de pesos. Es la columna que se suma.",
+          "La tabla trae **solo los gastos que alguien anotó**: no es todo lo que gasta la empresa. Y una fila es un gasto, no un millón ni una persona: contar filas y sumar millones son dos medidas distintas."
         ],
-        "aviso": "Datos ficticios de la guía de la sesión, solo para practicar."
+        "aviso": "Datos ficticios de la guía de la sesión, en una empresa inventada. Solo para practicar."
       },
       "niveles": [
         {
@@ -1020,14 +1106,14 @@
               "consigna": "Toca una fila de la tabla y lee lo que cuenta. Lee al menos **2 filas** para continuar.",
               "minimo": 2,
               "lecturas": {
-                "T01": "La fila T01 es un taller de Tecnología en la sede Norte, en octubre, con 12 asistencias registradas.",
-                "T02": "La fila T02 es un taller de Tecnología en la sede Centro, en octubre, con 18 asistencias registradas.",
-                "T03": "La fila T03 es un taller de Arte en la sede Norte, en octubre, con 9 asistencias registradas.",
-                "T04": "La fila T04 es un taller de Tecnología en la sede Sur, en septiembre, con 20 asistencias registradas.",
-                "T05": "La fila T05 es un taller de Tecnología en la sede Sur, en octubre, con 15 asistencias registradas.",
-                "T06": "La fila T06 es un taller de Arte en la sede Centro, en octubre, con 11 asistencias registradas."
+                "R01": "La fila R01 es un gasto de Telas e insumos en la planta Norte, en octubre, con 12 millones de pesos.",
+                "R02": "La fila R02 es un gasto de Telas e insumos en la planta Centro, en octubre, con 18 millones de pesos.",
+                "R03": "La fila R03 es un gasto de Mantenimiento en la planta Norte, en octubre, con 9 millones de pesos.",
+                "R04": "La fila R04 es un gasto de Telas e insumos en la planta Sur, en septiembre, con 20 millones de pesos.",
+                "R05": "La fila R05 es un gasto de Telas e insumos en la planta Sur, en octubre, con 15 millones de pesos.",
+                "R06": "La fila R06 es un gasto de Mantenimiento en la planta Centro, en octubre, con 11 millones de pesos."
               },
-              "explicacion": "Todas las lecturas empiezan igual: **«es un taller de…»**. Cada fila es un taller realizado. El **código** sirve para reconocerlo; los **Asistentes** son lo que se suma.",
+              "explicacion": "Todas las lecturas empiezan igual: **«es un gasto de…»**. Cada fila es un gasto anotado. El **código** sirve para reconocerlo; el **Monto** es lo que se suma.",
               "tema": "unidad-y-codigos"
             },
             {
@@ -1039,27 +1125,27 @@
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Un taller realizado; se suman los Asistentes",
+                  "texto": "Un gasto anotado; se suma el Monto",
                   "correcta": true
                 },
                 {
                   "texto": "Una persona; se suma el Código",
-                  "feedback": "Ninguna columna identifica personas: cada fila es un taller. Y el código (T01, T02…) es una etiqueta para rastrear el taller: no se suma."
+                  "feedback": "Ninguna columna identifica personas: cada fila es un gasto. Y el código (R01, R02…) es una etiqueta para rastrear el gasto: no se suma."
                 },
                 {
-                  "texto": "Una sede; se cuentan los temas",
-                  "feedback": "La sede es una columna: hay 3 sedes y 6 filas. Cada fila es un taller, y lo que tiene sentido sumar son los Asistentes."
+                  "texto": "Una planta; se cuentan las categorías",
+                  "feedback": "La planta es una columna: hay 3 plantas y 6 filas. Cada fila es un gasto, y lo que tiene sentido sumar es el Monto."
                 },
                 {
-                  "texto": "Un taller; y los Asistentes son personas distintas",
-                  "feedback": "Cada fila sí es un taller, ¡bien! Pero una misma persona pudo ir a varios talleres. Asistentes cuenta asistencias registradas, no personas distintas."
+                  "texto": "Un gasto; y la tabla trae todo lo que gasta la empresa",
+                  "feedback": "Cada fila sí es un gasto, ¡bien! Pero la tabla trae solo los gastos que alguien anotó: no es todo lo que gasta la empresa."
                 }
               ],
               "pistas": [
                 "Vuelve a leer una fila completa: ¿cómo empieza la frase?",
                 "Mira las definiciones debajo de la tabla: ¿qué identifica cada código?"
               ],
-              "explicacion": "Cada fila es **un taller realizado**. El **código** sirve para rastrear de dónde sale una cifra, pero no se suma. Lo que se suma son los **Asistentes**, y el resultado son **asistencias**, no personas.",
+              "explicacion": "Cada fila es **un gasto anotado**. El **código** sirve para rastrear de dónde sale una cifra, pero no se suma. Lo que se suma es el **Monto**, y el resultado son **millones de pesos anotados**, no cuántos gastos hubo ni todo lo que gasta la empresa.",
               "tema": "unidad-y-codigos"
             },
             {
@@ -1068,33 +1154,33 @@
               "multiple": true,
               "fase": "observar",
               "titulo": "¿Cuáles son las condiciones?",
-              "consigna": "La pregunta es: «¿Cuántas asistencias se registraron en talleres de **Tecnología** durante **octubre** y cómo se distribuyen por **sede**?». **Marca las condiciones** que debe cumplir una fila para entrar en la respuesta.",
+              "consigna": "La pregunta es: «¿Cuántos millones de pesos se anotaron en gastos de **Telas e insumos** durante **octubre** y cómo se distribuyen por **planta**?». **Marca las condiciones** que debe cumplir una fila para entrar en la respuesta.",
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Tema = Tecnología",
+                  "texto": "Categoría = Telas e insumos",
                   "correcta": true,
-                  "siFalta": "Falta una condición: ¿de qué tema habla la pregunta?"
+                  "siFalta": "Falta una condición: ¿de qué categoría habla la pregunta?"
                 },
                 {
                   "texto": "Mes = oct",
                   "correcta": true,
-                  "siFalta": "Falta una condición: ¿de qué mes habla la pregunta? Piensa en qué pasaría con un taller de Tecnología de septiembre."
+                  "siFalta": "Falta una condición: ¿de qué mes habla la pregunta? Piensa en qué pasaría con un gasto de Telas e insumos de septiembre."
                 },
                 {
-                  "texto": "Sede = Norte",
-                  "feedback": "La sede no deja filas por fuera: la pregunta pide **distribuir** el resultado por sede. Eso es agrupar, y se hace después de filtrar."
+                  "texto": "Planta = Norte",
+                  "feedback": "La planta no deja filas por fuera: la pregunta pide **distribuir** el resultado por planta. Eso es agrupar, y se hace después de filtrar."
                 },
                 {
-                  "texto": "Tema = Arte",
-                  "feedback": "La pregunta habla de Tecnología. Un taller de Arte en octubre cumple el mes, pero no el tema."
+                  "texto": "Categoría = Mantenimiento",
+                  "feedback": "La pregunta habla de Telas e insumos. Un gasto de Mantenimiento en octubre cumple el mes, pero no la categoría."
                 }
               ],
               "pistas": [
                 "Busca en la pregunta las palabras que dejan filas por fuera.",
-                "«Por sede» no deja filas por fuera: solo dice cómo repartir el resultado."
+                "«Por planta» no deja filas por fuera: solo dice cómo repartir el resultado."
               ],
-              "explicacion": "Hay dos condiciones: **Tema = Tecnología** y **Mes = oct**. «Por sede» no filtra: dice cómo **agrupar** después. Como la fila debe cumplir las dos a la vez, se unen con **Y**.",
+              "explicacion": "Hay dos condiciones: **Categoría = Telas e insumos** y **Mes = oct**. «Por planta» no filtra: dice cómo **agrupar** después. Como la fila debe cumplir las dos a la vez, se unen con **Y**.",
               "tema": "condicion-y-o"
             },
             {
@@ -1102,41 +1188,41 @@
               "tipo": "tarjetas",
               "fase": "entender",
               "titulo": "Predice antes de filtrar",
-              "consigna": "Antes de marcar nada, **predice**. Para cada taller, decide si entra con el filtro **Tema = Tecnología Y Mes = oct**.",
+              "consigna": "Antes de marcar nada, **predice**. Para cada gasto, decide si entra con el filtro **Categoría = Telas e insumos Y Mes = oct**.",
               "botones": {
                 "si": "Entra",
                 "no": "Queda fuera"
               },
               "tarjetas": [
                 {
-                  "texto": "**T04** · Sur · Tecnología · sep · 20",
+                  "texto": "**R04** · Sur · Telas e insumos · sep · 20",
                   "respuesta": "no",
-                  "explicacion": "Es Tecnología, pero de septiembre. Con Y tiene que cumplir las dos condiciones, y le falla el mes."
+                  "explicacion": "Es Telas e insumos, pero de septiembre. Con Y tiene que cumplir las dos condiciones, y le falla el mes."
                 },
                 {
-                  "texto": "**T03** · Norte · Arte · oct · 9",
+                  "texto": "**R03** · Norte · Mantenimiento · oct · 9",
                   "respuesta": "no",
-                  "explicacion": "Es de octubre, pero de Arte. Cumple una sola condición, así que con Y queda fuera."
+                  "explicacion": "Es de octubre, pero de Mantenimiento. Cumple una sola condición, así que con Y queda fuera."
                 },
                 {
-                  "texto": "**T05** · Sur · Tecnología · oct · 15",
+                  "texto": "**R05** · Sur · Telas e insumos · oct · 15",
                   "respuesta": "si",
-                  "explicacion": "Cumple las dos: es Tecnología y es de octubre."
+                  "explicacion": "Cumple las dos: es Telas e insumos y es de octubre."
                 },
                 {
-                  "texto": "**T06** · Centro · Arte · oct · 11",
+                  "texto": "**R06** · Centro · Mantenimiento · oct · 11",
                   "respuesta": "no",
-                  "explicacion": "Es de octubre, pero de Arte. Le falta el tema."
+                  "explicacion": "Es de octubre, pero de Mantenimiento. Le falta la categoría."
                 },
                 {
-                  "texto": "**T02** · Centro · Tecnología · oct · 18",
+                  "texto": "**R02** · Centro · Telas e insumos · oct · 18",
                   "respuesta": "si",
-                  "explicacion": "Tecnología y octubre: entra."
+                  "explicacion": "Telas e insumos y octubre: entra."
                 },
                 {
-                  "texto": "Ahora alguien cambia **Y** por **O**: Tecnología **O** octubre. ¿**T04** (Tecnología · sep) entra?",
+                  "texto": "Ahora alguien cambia **Y** por **O**: Telas e insumos **O** octubre. ¿**R04** (Telas e insumos · sep) entra?",
                   "respuesta": "si",
-                  "explicacion": "Con O basta cumplir una condición, y T04 es de Tecnología. Por eso O mete filas que la pregunta no pedía."
+                  "explicacion": "Con O basta cumplir una condición, y R04 es de Telas e insumos. Por eso O mete filas que la pregunta no pedía."
                 }
               ],
               "explicacion": "Con **Y** entran solo las filas que cumplen **las dos** condiciones; con **O** basta una. Predecir antes de filtrar te deja revisar después: si la herramienta muestra algo distinto de lo que esperabas, revisa el filtro.",
@@ -1147,21 +1233,21 @@
               "tipo": "seleccionar-filas",
               "fase": "aplicar",
               "titulo": "Marca las filas con Y",
-              "consigna": "Ahora sí: **toca las filas** que cumplen **Tema = Tecnología Y Mes = oct**. Marcar no borra: las demás siguen en la tabla.",
+              "consigna": "Ahora sí: **toca las filas** que cumplen **Categoría = Telas e insumos Y Mes = oct**. Marcar no borra: las demás siguen en la tabla.",
               "esperadas": [
-                "T01",
-                "T02",
-                "T05"
+                "R01",
+                "R02",
+                "R05"
               ],
               "feedback": {
-                "sobran": "Alguna fila marcada cumple solo una condición. Con Y, cada taller debe ser de Tecnología **y** de octubre.",
-                "faltan": "Vas bien. Falta algún taller de Tecnología en octubre: recorre la tabla fila por fila."
+                "sobran": "Alguna fila marcada cumple solo una condición. Con Y, cada gasto debe ser de Telas e insumos **y** de octubre.",
+                "faltan": "Vas bien. Falta algún gasto de Telas e insumos en octubre: recorre la tabla fila por fila."
               },
               "pistas": [
-                "Primero busca Tecnología en la columna Tema. Luego, de esas, quédate solo con las de oct.",
-                "Son tres talleres, uno en cada sede."
+                "Primero busca Telas e insumos en la columna Categoría. Luego, de esas, quédate solo con las de oct.",
+                "Son tres gastos, uno en cada planta."
               ],
-              "explicacion": "Entran **T01, T02 y T05**: 3 talleres. T04 queda fuera aunque es de Tecnología (es de septiembre). T03 y T06 quedan fuera aunque son de octubre (son de Arte). Deja escrito el criterio junto a la tabla: **Tema = Tecnología Y Mes = oct**.",
+              "explicacion": "Entran **R01, R02 y R05**: 3 gastos. R04 queda fuera aunque es de Telas e insumos (es de septiembre). R03 y R06 quedan fuera aunque son de octubre (son de Mantenimiento). Deja escrito el criterio junto a la tabla: **Categoría = Telas e insumos Y Mes = oct**.",
               "tema": "seleccionar-sin-borrar"
             }
           ]
@@ -1176,13 +1262,13 @@
               "id": "n2-agrupa",
               "tipo": "conteo",
               "fase": "hacer",
-              "titulo": "Agrupa por sede y suma",
-              "consigna": "Reúne los 3 talleres resaltados por **sede** y **suma** sus Asistentes.",
+              "titulo": "Agrupa por planta y suma",
+              "consigna": "Reúne los 3 gastos resaltados por **planta** y **suma** su Monto.",
               "usaDatos": true,
               "resaltar": [
-                "T01",
-                "T02",
-                "T05"
+                "R01",
+                "R02",
+                "R05"
               ],
               "categorias": [
                 "Norte",
@@ -1201,7 +1287,7 @@
                     "Centro": 1,
                     "Sur": 1
                   },
-                  "mensaje": "Te salió 1 por sede: eso es **contar talleres**, no sumar asistencias. La pregunta es cuántas asistencias hubo: suma la columna Asistentes."
+                  "mensaje": "Te salió 1 por planta: eso es **contar gastos**, no sumar millones. La pregunta es cuántos millones de pesos hubo: suma la columna Monto."
                 },
                 {
                   "valores": {
@@ -1209,7 +1295,7 @@
                     "Centro": 29,
                     "Sur": 35
                   },
-                  "mensaje": "Sumaste las filas que entran con **O**. Usa solo las resaltadas: Tecnología **y** octubre."
+                  "mensaje": "Sumaste las filas que entran con **O**. Usa solo las resaltadas: Telas e insumos **y** octubre."
                 },
                 {
                   "valores": {
@@ -1217,7 +1303,7 @@
                     "Centro": 18,
                     "Sur": 35
                   },
-                  "mensaje": "Norte y Centro están bien. En Sur sumaste también T04, que es de septiembre: te faltó la condición del mes."
+                  "mensaje": "Norte y Centro están bien. En Sur sumaste también R04, que es de septiembre: te faltó la condición del mes."
                 },
                 {
                   "valores": {
@@ -1225,30 +1311,61 @@
                     "Centro": 29,
                     "Sur": 15
                   },
-                  "mensaje": "Sur está bien. En Norte y Centro sumaste también talleres de Arte (T03 y T06): te faltó la condición del tema."
+                  "mensaje": "Sur está bien. En Norte y Centro sumaste también gastos de Mantenimiento (R03 y R06): te faltó la condición de la categoría."
                 }
               ],
-              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma solo los Asistentes de las filas resaltadas de esa sede.",
+              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma solo el Monto de las filas resaltadas de esa planta.",
               "pistas": [
-                "Norte: T01. Centro: T02. Sur: T05.",
-                "Mira la columna Asistentes de cada una."
+                "Norte: R01. Centro: R02. Sur: R05.",
+                "Mira la columna Monto de cada una."
               ],
-              "explicacion": "Tecnología en octubre, por sede: **Norte 12 · Centro 18 · Sur 15**. Cada sede tiene una sola fila seleccionada; por eso, si alguien **cuenta** en vez de sumar, le sale 1 por sede, y ese 1 no son asistencias.",
+              "explicacion": "Telas e insumos en octubre, por planta: **Norte 12 · Centro 18 · Sur 15**. Cada planta tiene una sola fila seleccionada; por eso, si alguien **cuenta** en vez de sumar, le sale 1 por planta, y ese 1 no son millones.",
               "tema": "agrupar-y-sumar"
+            },
+            {
+              "id": "n2-tabla-dinamica",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "Arma la tabla dinámica",
+              "consigna": "En Excel haces esta pregunta con una **tabla dinámica**: «¿cuántos millones de pesos se gastaron en Telas e insumos durante octubre y cómo se reparten por planta?». ¿En qué zonas del panel de campos van los campos?",
+              "opciones": [
+                {
+                  "texto": "Filtros: Categoría y Mes · Filas: Planta · Valores: Suma de Monto (millones $)",
+                  "correcta": true
+                },
+                {
+                  "texto": "Filtros: Planta · Filas: Categoría · Valores: Cuenta de Código",
+                  "feedback": "Ahí las condiciones quedaron en Filas y el reparto en Filtros, al revés. Lo que deja filas por fuera va en **Filtros**; lo que reparte el resultado va en **Filas**."
+                },
+                {
+                  "texto": "Filas: Categoría y Mes y Planta · Valores: Cuenta de Código",
+                  "feedback": "Con «Cuenta de» obtienes **cuántas filas** hay, no cuánta plata suman. Y sin filtros, las filas de otros meses y otras categorías también entran."
+                },
+                {
+                  "texto": "Filtros: Categoría y Mes · Filas: Planta · Valores: Cuenta de Código",
+                  "feedback": "Casi: los Filtros y las Filas están bien. Pero «Cuenta de» dice cuántos hay; para sumar la plata el valor es **Suma de Monto**."
+                }
+              ],
+              "pistas": [
+                "Hay dos cosas que dejan filas por fuera (las condiciones) y una que reparte el resultado.",
+                "Lo que se suma va en Valores, y debe decir «Suma de», no «Cuenta de»."
+              ],
+              "explicacion": "Condiciones en **Filtros**, reparto en **Filas** y la medida en **Valores** (Suma de Monto). Resultado: Centro 18 · Sur 15 · Norte 12. Si cambias «Suma de» por «Cuenta de» tienes cuántas filas, no cuánto suman. Es lo mismo que WHERE, GROUP BY y SUM en SQL.",
+              "tema": "tabla-dinamica-filtros"
             },
             {
               "id": "n2-contar-o-sumar",
               "tipo": "seleccion",
               "fase": "observar",
               "titulo": "¿Contar o sumar?",
-              "consigna": "Dos personas resumieron **las mismas 3 filas** de dos formas. La pregunta era «¿cuántas asistencias hubo en Tecnología en octubre?». ¿Qué columna la responde?",
+              "consigna": "Dos personas resumieron **las mismas 3 filas** de dos formas. La pregunta era «¿cuántos millones de pesos hubo en Telas e insumos en octubre?». ¿Qué columna la responde?",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Tecnología en octubre, resumido de dos formas",
+                "titulo": "Telas e insumos en octubre, resumido de dos formas",
                 "columnas": [
-                  "Sede",
+                  "Planta",
                   "Contar filas",
-                  "Sumar Asistentes"
+                  "Sumar Monto"
                 ],
                 "filas": [
                   [
@@ -1275,23 +1392,23 @@
               },
               "opciones": [
                 {
-                  "texto": "«Sumar Asistentes»: la pregunta es por asistencias",
+                  "texto": "«Sumar Monto»: la pregunta es por millones",
                   "correcta": true
                 },
                 {
-                  "texto": "«Contar filas»: hubo 1 por sede",
-                  "feedback": "Ese 1 dice cuántos **talleres** entraron por sede, no cuántas asistencias hubo."
+                  "texto": "«Contar filas»: hubo 1 por planta",
+                  "feedback": "Ese 1 dice cuántos **gastos** entraron por planta, no cuántos millones de pesos hubo."
                 },
                 {
                   "texto": "Las dos dicen lo mismo",
-                  "feedback": "3 talleres no son 45 asistencias. Son dos medidas distintas que responden dos preguntas distintas."
+                  "feedback": "3 gastos no son 45 millones. Son dos medidas distintas que responden dos preguntas distintas."
                 },
                 {
                   "texto": "Ninguna: hay que sumar los códigos",
-                  "feedback": "Los códigos son etiquetas (T01, T02…): no se suman. Sirven para mostrar qué filas formaron cada cifra."
+                  "feedback": "Los códigos son etiquetas (R01, R02…): no se suman. Sirven para mostrar qué filas formaron cada cifra."
                 }
               ],
-              "explicacion": "**Contar** responde «¿cuántos talleres?» (3). **Sumar** responde «¿cuántas asistencias?» (45). Antes de dar un número, pregúntate: **«¿conté talleres o sumé asistencias?»**.",
+              "explicacion": "**Contar** responde «¿cuántos gastos?» (3). **Sumar** responde «¿cuántos millones de pesos?» (45). Antes de dar un número, pregúntate: **«¿conté gastos o sumé millones?»**.",
               "tema": "agrupar-y-sumar"
             },
             {
@@ -1299,23 +1416,23 @@
               "tipo": "seleccion",
               "fase": "observar",
               "titulo": "Una consulta que parece razonable",
-              "consigna": "Alguien del equipo filtró **Tema = Tecnología O Mes = oct** y le dio **85**. Su suma está bien hecha. Entonces, ¿qué pasó?",
+              "consigna": "Alguien del equipo filtró **Categoría = Telas e insumos O Mes = oct** y le dio **85**. Su suma está bien hecha. Entonces, ¿qué pasó?",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
                   {
                     "etiqueta": "Con Y",
-                    "texto": "Tecnología **Y** oct → T01, T02, T05 → **45**"
+                    "texto": "Telas e insumos **Y** oct → R01, R02, R05 → **45**"
                   },
                   {
                     "etiqueta": "Con O",
-                    "texto": "Tecnología **O** oct → T01, T02, T03, T04, T05, T06 → **85**"
+                    "texto": "Telas e insumos **O** oct → R01, R02, R03, R04, R05, R06 → **85**"
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "Con O entraron filas que cumplen solo una condición, como T03 (Arte en octubre) y T04 (Tecnología en septiembre)",
+                  "texto": "Con O entraron filas que cumplen solo una condición, como R03 (Mantenimiento en octubre) y R04 (Telas e insumos en septiembre)",
                   "correcta": true
                 },
                 {
@@ -1324,17 +1441,17 @@
                 },
                 {
                   "texto": "O es más completo, así que su cifra es mejor",
-                  "feedback": "O mete más filas, pero no las que pide la pregunta. Más filas no es una mejor respuesta: la pregunta pide Tecnología **en** octubre."
+                  "feedback": "O mete más filas, pero no las que pide la pregunta. Más filas no es una mejor respuesta: la pregunta pide Telas e insumos **en** octubre."
                 },
                 {
                   "texto": "Las dos cifras responden la misma pregunta",
-                  "feedback": "Responden preguntas distintas. Solo una responde «asistencias en Tecnología durante octubre»."
+                  "feedback": "Responden preguntas distintas. Solo una responde «millones en Telas e insumos durante octubre»."
                 }
               ],
               "pistas": [
                 "Busca una fila que esté en la lista de O y no en la de Y. ¿Cuántas condiciones cumple?"
               ],
-              "explicacion": "El error ocurre **antes de sumar**, en el filtro. Aquí entraron **las seis filas**: todas son de Tecnología o de octubre. Que una fórmula o una consulta no dé error no garantiza que responda la pregunta. Si el total no cuadra, revisa primero las condiciones y las filas; después, la suma.",
+              "explicacion": "El error ocurre **antes de sumar**, en el filtro. Aquí entraron **las seis filas**: todas son de Telas e insumos o de octubre. Que una fórmula o una consulta no dé error no garantiza que responda la pregunta. Si el total no cuadra, revisa primero las condiciones y las filas; después, la suma.",
               "tema": "condicion-y-o"
             },
             {
@@ -1342,7 +1459,7 @@
               "tipo": "seleccion",
               "fase": "aplicar",
               "titulo": "Cuando O sí es la respuesta",
-              "consigna": "Otra pregunta: «En octubre, ¿cuántas asistencias hubo en las sedes **Norte o Sur**?». Aquí la O está **dentro de una misma columna**: vale cualquiera de las dos sedes, pero el mes sigue siendo obligatorio. ¿Cuánto da?",
+              "consigna": "Otra pregunta: «En octubre, ¿cuántos millones de pesos hubo en las plantas **Norte o Sur**?». Aquí la O está **dentro de una misma columna**: vale cualquiera de las dos plantas, pero el mes sigue siendo obligatorio. ¿Cuánto da?",
               "usaDatos": true,
               "opciones": [
                 {
@@ -1355,18 +1472,18 @@
                 },
                 {
                   "texto": "65",
-                  "feedback": "Ese es todo lo de octubre, incluido Centro. La sede también filtra: solo Norte o Sur."
+                  "feedback": "Ese es todo lo de octubre, incluido Centro. La planta también filtra: solo Norte o Sur."
                 },
                 {
                   "texto": "3",
-                  "feedback": "Tres es el número de talleres que entran. La pregunta es por asistencias: suma la columna Asistentes."
+                  "feedback": "Tres es el número de gastos que entran. La pregunta es por millones: suma la columna Monto."
                 }
               ],
               "pistas": [
                 "Primero quédate con las filas de octubre. De esas, toma las de Norte o Sur.",
-                "Entran T01, T03 y T05."
+                "Entran R01, R03 y R05."
               ],
-              "explicacion": "Entran **T01 (12), T03 (9) y T05 (15): 36 asistencias**. La regla completa es **(Sede = Norte O Sede = Sur) Y Mes = oct**. O no es «malo»: sirve cuando la pregunta acepta cualquiera de dos valores. El error es usarlo cuando la pregunta exige las dos condiciones.",
+              "explicacion": "Entran **R01 (12), R03 (9) y R05 (15): 36 millones**. La regla completa es **(Planta = Norte O Planta = Sur) Y Mes = oct**. O no es «malo»: sirve cuando la pregunta acepta cualquiera de dos valores. El error es usarlo cuando la pregunta exige las dos condiciones.",
               "tema": "condicion-y-o"
             },
             {
@@ -1375,7 +1492,7 @@
               "fase": "entender",
               "titulo": "Ponle nombre a la cifra",
               "consigna": "Una cifra sin rótulo se presta para confusiones. Completa la frase de la respuesta principal.",
-              "frase": "Se registraron {0} {1} en talleres de Tecnología durante {2}.",
+              "frase": "Se anotaron {0} {1} en gastos de Telas e insumos durante {2}.",
               "huecos": [
                 {
                   "opciones": [
@@ -1385,27 +1502,27 @@
                     },
                     {
                       "texto": "3",
-                      "feedback": "3 es el número de talleres seleccionados. La frase habla de asistencias."
+                      "feedback": "3 es el número de gastos seleccionados. La frase habla de plata."
                     },
                     {
                       "texto": "85",
-                      "feedback": "85 sale con O: incluye talleres de Arte y de septiembre."
+                      "feedback": "85 sale con O: incluye gastos de Mantenimiento y de septiembre."
                     }
                   ]
                 },
                 {
                   "opciones": [
                     {
-                      "texto": "asistencias",
+                      "texto": "millones de pesos",
                       "correcta": true
                     },
                     {
-                      "texto": "personas distintas",
-                      "feedback": "Una misma persona pudo ir a varios talleres: la tabla no permite saber cuántas personas distintas hubo."
+                      "texto": "todo lo que gastó la empresa",
+                      "feedback": "La tabla trae solo los gastos que alguien anotó: no sabemos si falta alguno. No digas «todo lo que gastó»."
                     },
                     {
-                      "texto": "talleres",
-                      "feedback": "Los talleres seleccionados son 3; 45 es la suma de los asistentes."
+                      "texto": "gastos",
+                      "feedback": "Los gastos seleccionados son 3; 45 es la suma del Monto, en millones de pesos."
                     }
                   ]
                 },
@@ -1430,7 +1547,7 @@
                 "etiqueta": "Si quieres, escribe el rótulo con tus palabras (opcional, queda en tu cuaderno):",
                 "clave": "rotulo-cifra"
               },
-              "explicacion": "Un buen rótulo dice **qué medida** (asistencias registradas), **de qué** (talleres de Tecnología) y **qué periodo** (octubre). Decir «45 personas» sería afirmar algo que la tabla no permite.",
+              "explicacion": "Un buen rótulo dice **qué medida** (millones de pesos anotados), **de qué** (gastos de Telas e insumos) y **qué periodo** (octubre). Decir «45 gastos» o «todo lo que gastó la empresa» sería afirmar algo que la tabla no permite.",
               "tema": "unidad-y-codigos"
             }
           ]
@@ -1449,7 +1566,7 @@
               "consigna": "Cuatro personas cuentan cómo llegaron a su respuesta. ¿Con cuál procedimiento otra persona llegaría **a la misma cifra** sin tener que preguntar nada?",
               "opciones": [
                 {
-                  "texto": "«Filtré Tema = Tecnología Y Mes = oct; entraron T01, T02 y T05. Agrupé por sede y sumé Asistentes.»",
+                  "texto": "«Filtré Categoría = Telas e insumos Y Mes = oct; entraron R01, R02 y R05. Agrupé por planta y sumé Monto.»",
                   "correcta": true
                 },
                 {
@@ -1461,11 +1578,11 @@
                   "feedback": "La cifra es correcta, pero nadie puede comprobarla: no dice qué filas entraron ni qué operación hiciste."
                 },
                 {
-                  "texto": "«Filtré Tecnología, agrupé por sede y sumé.»",
-                  "feedback": "Casi: falta una condición. Sin el mes, otra persona sumaría también T04 (septiembre) y le daría 65."
+                  "texto": "«Filtré Telas e insumos, agrupé por planta y sumé.»",
+                  "feedback": "Casi: falta una condición. Sin el mes, otra persona sumaría también R04 (septiembre) y le daría 65."
                 }
               ],
-              "explicacion": "Un procedimiento repetible deja a la vista **tres decisiones**: la **selección** (las condiciones y los códigos que entraron), la **agrupación** (por sede) y la **medida** (sumar Asistentes).",
+              "explicacion": "Un procedimiento repetible deja a la vista **tres decisiones**: la **selección** (las condiciones y los códigos que entraron), la **agrupación** (por planta) y la **medida** (sumar Monto).",
               "tema": "procedimiento-reproducible"
             },
             {
@@ -1476,7 +1593,7 @@
               "consigna": "**Opcional, sin instalar nada.** SQL es un lenguaje para pedirle datos a una tabla. Esta consulta hace lo mismo que hiciste a mano. Empareja cada parte con lo que hace. Si nunca lo has visto, no pasa nada: lee cada parte como un paso de la receta.",
               "apoyo": {
                 "tipo": "texto",
-                "texto": "**SELECT** sede, SUM(asistentes) AS total **FROM** registros **WHERE** tema = 'Tecnología' **AND** mes = 'oct' **GROUP BY** sede **ORDER BY** total DESC;"
+                "texto": "**SELECT** planta, SUM(monto_millones) AS millones **FROM** gastos **WHERE** categoria = 'Telas e insumos' **AND** mes = 'oct' **GROUP BY** planta **ORDER BY** millones DESC;"
               },
               "tipos": [
                 {
@@ -1507,32 +1624,32 @@
               ],
               "pares": [
                 {
-                  "item": "SELECT sede, SUM(asistentes) AS total",
+                  "item": "SELECT planta, SUM(monto_millones) AS millones",
                   "correcto": "salida",
-                  "feedback": "SELECT dice qué se muestra: la sede y la suma de asistentes, con el nombre «total»."
+                  "feedback": "SELECT dice qué se muestra: la planta y la suma del monto, con el nombre «millones»."
                 },
                 {
-                  "item": "FROM registros",
+                  "item": "FROM gastos",
                   "correcto": "tabla",
-                  "feedback": "FROM dice de qué tabla salen los datos: la tabla «registros»."
+                  "feedback": "FROM dice de qué tabla salen los datos: la tabla «gastos»."
                 },
                 {
-                  "item": "WHERE tema = 'Tecnología' AND mes = 'oct'",
+                  "item": "WHERE categoria = 'Telas e insumos' AND mes = 'oct'",
                   "correcto": "seleccion",
                   "feedback": "WHERE es el filtro: qué filas entran. AND es la Y: deben cumplir las dos condiciones."
                 },
                 {
-                  "item": "GROUP BY sede",
+                  "item": "GROUP BY planta",
                   "correcto": "agrupacion",
-                  "feedback": "GROUP BY reúne las filas de la misma sede para sumarlas juntas."
+                  "feedback": "GROUP BY reúne las filas de la misma planta para sumarlas juntas."
                 },
                 {
-                  "item": "ORDER BY total DESC",
+                  "item": "ORDER BY millones DESC",
                   "correcto": "orden",
                   "feedback": "ORDER BY ordena el resultado; DESC significa de mayor a menor."
                 }
               ],
-              "explicacion": "**SELECT** es la salida, **WHERE** la selección (AND = Y, OR = O), **GROUP BY** la agrupación y **SUM** la medida. Resultado: Centro 18, Sur 15, Norte 12. Ojo: si en el WHERE escribes OR en lugar de AND, la consulta corre sin error… y responde otra pregunta.",
+              "explicacion": "**SELECT** es la salida, **WHERE** la selección (AND = Y, OR = O), **GROUP BY** la agrupación y **SUM** la medida. En la tabla dinámica es lo mismo: Categoría y Mes en **Filtros**, Planta en **Filas** y Suma de Monto en **Valores**. Resultado: Centro 18, Sur 15, Norte 12. Ojo: si en el WHERE escribes OR en lugar de AND, la consulta corre sin error… y responde otra pregunta.",
               "tema": "sql-opcional"
             },
             {
@@ -1540,20 +1657,20 @@
               "tipo": "seleccionar-filas",
               "fase": "aplicar",
               "titulo": "Cambia la pregunta · Paso 1",
-              "consigna": "Pregunta nueva: «En octubre, ¿cuántas asistencias hubo en la sede **Centro**, en todos los temas?». Cambia el procedimiento de forma controlada: **quita** la condición de tema y **agrega** Sede = Centro. Toca las filas que entran.",
+              "consigna": "Pregunta nueva: «En octubre, ¿cuántos millones de pesos hubo en la planta **Centro**, en todas las categorías?». Cambia el procedimiento de forma controlada: **quita** la condición de categoría y **agrega** Planta = Centro. Toca las filas que entran.",
               "esperadas": [
-                "T02",
-                "T06"
+                "R02",
+                "R06"
               ],
               "feedback": {
-                "sobran": "Revisa las dos condiciones nuevas: Sede = Centro **Y** Mes = oct. El tema ya no filtra.",
-                "faltan": "Falta algún taller de Centro en octubre. Ojo: ahora no importa si es de Tecnología."
+                "sobran": "Revisa las dos condiciones nuevas: Planta = Centro **Y** Mes = oct. La categoría ya no filtra.",
+                "faltan": "Falta algún gasto de Centro en octubre. Ojo: ahora no importa si es de Telas e insumos."
               },
               "pistas": [
-                "Busca Centro en la columna Sede y revisa que sea de oct.",
-                "Son dos talleres: uno de cada tema."
+                "Busca Centro en la columna Planta y revisa que sea de oct.",
+                "Son dos gastos: uno de cada categoría."
               ],
-              "explicacion": "Entran **T02 y T06**. Quitaste «Tema = Tecnología», agregaste «Sede = Centro» y el mes se quedó igual.",
+              "explicacion": "Entran **R02 y R06**. Quitaste «Categoría = Telas e insumos», agregaste «Planta = Centro» y el mes se quedó igual.",
               "tema": "procedimiento-reproducible"
             },
             {
@@ -1561,49 +1678,49 @@
               "tipo": "conteo",
               "fase": "aplicar",
               "titulo": "Cambia la pregunta · Paso 2",
-              "consigna": "Ahora agrupa las filas resaltadas por **tema** y suma sus Asistentes.",
+              "consigna": "Ahora agrupa las filas resaltadas por **categoría** y suma su Monto.",
               "usaDatos": true,
               "resaltar": [
-                "T02",
-                "T06"
+                "R02",
+                "R06"
               ],
               "categorias": [
-                "Tecnología",
-                "Arte"
+                "Telas e insumos",
+                "Mantenimiento"
               ],
               "esperado": {
-                "Tecnología": 18,
-                "Arte": 11
+                "Telas e insumos": 18,
+                "Mantenimiento": 11
               },
               "erroresComunes": [
                 {
                   "valores": {
-                    "Tecnología": 18,
-                    "Arte": 0
+                    "Telas e insumos": 18,
+                    "Mantenimiento": 0
                   },
-                  "mensaje": "Dejaste la condición vieja (Tecnología). En la pregunta nueva el tema ya no filtra: se usa para agrupar. Mira T06."
+                  "mensaje": "Dejaste la condición vieja (Telas e insumos). En la pregunta nueva la categoría ya no filtra: se usa para agrupar. Mira R06."
                 },
                 {
                   "valores": {
-                    "Tecnología": 1,
-                    "Arte": 1
+                    "Telas e insumos": 1,
+                    "Mantenimiento": 1
                   },
-                  "mensaje": "Eso es **contar talleres**. La pregunta es por asistencias: suma la columna Asistentes."
+                  "mensaje": "Eso es **contar gastos**. La pregunta es por millones: suma la columna Monto."
                 },
                 {
                   "valores": {
-                    "Tecnología": 45,
-                    "Arte": 20
+                    "Telas e insumos": 45,
+                    "Mantenimiento": 20
                   },
                   "mensaje": "Sumaste las filas que entran con **O** (Centro O octubre). Usa solo las resaltadas: Centro **y** octubre."
                 }
               ],
-              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma solo las filas resaltadas de ese tema.",
+              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma solo las filas resaltadas de ese categoría.",
               "pistas": [
-                "Tecnología: T02. Arte: T06.",
-                "Mira la columna Asistentes de cada una."
+                "Telas e insumos: R02. Mantenimiento: R06.",
+                "Mira la columna Monto de cada una."
               ],
-              "explicacion": "Centro en octubre, por tema: **Tecnología 18 · Arte 11**; total **29 asistencias registradas**. Mantén los dos resultados rotulados: 29 (Centro, octubre) no es el total anterior de 45 (Tecnología, octubre).",
+              "explicacion": "Centro en octubre, por categoría: **Telas e insumos 18 · Mantenimiento 11**; total **29 millones de pesos**. Mantén los dos resultados rotulados: 29 (Centro, octubre) no es el total anterior de 45 (Telas e insumos, octubre).",
               "tema": "agrupar-y-sumar"
             },
             {
@@ -1611,15 +1728,15 @@
               "tipo": "constructor",
               "fase": "aplicar",
               "titulo": "El reto: un procedimiento que otro pueda repetir",
-              "consigna": "Responde la pregunta de Tecnología en octubre con un procedimiento que otra persona pueda repetir y verificar. Después adáptalo a una pregunta nueva sobre Centro. Puedes usar filtros, marcar filas o escribir SQL (opcional): en todos los casos muestra las condiciones y las filas que entraron.",
+              "consigna": "Responde la pregunta de Telas e insumos en octubre con un procedimiento que otra persona pueda repetir y verificar. Después adáptalo a una pregunta nueva sobre Centro. Puedes usar filtros, marcar filas o escribir SQL (opcional): en todos los casos muestra las condiciones y las filas que entraron.",
               "pasos": [
                 {
                   "clave": "pregunta",
                   "titulo": "1 · Mi pregunta y sus condiciones",
-                  "ayuda": "Escribe la pregunta y, debajo, sus condiciones unidas con Y u O. Forma: «Tema = ___ Y Mes = ___».",
+                  "ayuda": "Escribe la pregunta y, debajo, sus condiciones unidas con Y u O. Forma: «Categoría = ___ Y Mes = ___».",
                   "pistas": [
                     "¿Qué palabras de la pregunta dejan filas por fuera? Esas son las condiciones.",
-                    "«Por sede» no es una condición: es cómo vas a agrupar."
+                    "«Por planta» no es una condición: es cómo vas a agrupar."
                   ]
                 },
                 {
@@ -1637,29 +1754,29 @@
                   "ayuda": "Marca las filas en la tabla y agrega los códigos aquí. Luego escribe la suma de cada grupo y el total, con su rótulo.",
                   "pistas": [
                     "Primero filtras, después agrupas y al final sumas.",
-                    "Pregúntate: «¿conté talleres o sumé asistencias?».",
-                    "Rotula: «asistencias registradas en talleres de ___ durante ___»."
+                    "Pregúntate: «¿conté gastos o sumé millones?».",
+                    "Rotula: «millones de pesos anotados en gastos de ___ durante ___»."
                   ],
                   "permiteFilas": true
                 },
                 {
                   "clave": "adaptacion",
                   "titulo": "4 · La pregunta nueva y mis límites",
-                  "ayuda": "Adapta tu procedimiento a «En octubre, ¿cuántas asistencias hubo en Centro, en todos los temas?». Di qué condición quitaste y cuál agregaste, y una cosa que la tabla no permite afirmar.",
+                  "ayuda": "Adapta tu procedimiento a «En octubre, ¿cuántos millones de pesos hubo en Centro, en todas las categorías?». Di qué condición quitaste y cuál agregaste, y una cosa que la tabla no permite afirmar.",
                   "pistas": [
-                    "Quitas una condición de la pregunta original y agregas la de la sede. El mes se queda.",
-                    "Límites posibles: la suma son asistencias, no personas distintas; seis talleres no hablan de todo el año ni de otras organizaciones."
+                    "Quitas una condición de la pregunta original y agregas la de la planta. El mes se queda.",
+                    "Límites posibles: son millones de pesos anotados, no todo lo que gasta la empresa; seis gastos no hablan de todo el año ni de otras empresas."
                   ]
                 }
               ],
               "verificacion": [
                 "¿Escribí las condiciones y si van con Y o con O?",
                 "¿Anoté los códigos que entraron y uno que quedó fuera, con su razón?",
-                "¿Sumé Asistentes (no conté filas) y rotulé la medida y el periodo?",
+                "¿Sumé el Monto (no conté filas) y rotulé la medida y el periodo?",
                 "¿Otra persona podría repetir mis pasos sin preguntarme nada?",
                 "¿Dije qué condición cambié para la pregunta nueva y qué no puedo afirmar?"
               ],
-              "ejemplo": "«Condiciones: Tema = Tecnología Y Mes = oct. Predije T01, T02 y T05; T04 queda fuera porque es Tecnología pero de septiembre, y T03 porque es de octubre pero de Arte. Agrupé por sede y sumé Asistentes: Norte 12 (T01), Centro 18 (T02) y Sur 15 (T05). Total: 45 asistencias registradas en talleres de Tecnología durante octubre, en 3 talleres. Pregunta nueva: quité la condición de tema y agregué Sede = Centro; entran T02 y T06: Tecnología 18 y Arte 11, total 29. Son asistencias, no personas distintas: una misma persona pudo ir a varios talleres.»",
+              "ejemplo": "«Condiciones: Categoría = Telas e insumos Y Mes = oct. Predije R01, R02 y R05; R04 queda fuera porque es Telas e insumos pero de septiembre, y R03 porque es de octubre pero de Mantenimiento. Agrupé por planta y sumé Monto: Norte 12 (R01), Centro 18 (R02) y Sur 15 (R05). Total: 45 millones de pesos en gastos de Telas e insumos durante octubre, en 3 gastos. Pregunta nueva: quité la condición de categoría y agregué Planta = Centro; entran R02 y R06: Telas e insumos 18 y Mantenimiento 11, total 29. Son millones, no personas distintas: una misma persona pudo ir a varios gastos.»",
               "explicacion": "No se busca un texto largo: sirve si otra persona puede seguirlo y llegar a la misma cifra. Condiciones, filas, agrupación y medida, a la vista.",
               "tema": "procedimiento-reproducible"
             },
@@ -1688,51 +1805,51 @@
         {
           "termino": "Filtro (condición)",
           "definicion": "Una regla que deja ver solo las filas que la cumplen. Filtrar oculta filas, no las borra.",
-          "ejemplo": "Tema = Tecnología deja ver 4 talleres."
+          "ejemplo": "Categoría = Telas e insumos deja ver 4 gastos."
         },
         {
           "termino": "Y",
           "definicion": "La fila debe cumplir todas las condiciones a la vez.",
-          "ejemplo": "Tecnología Y octubre: T01, T02 y T05."
+          "ejemplo": "Telas e insumos Y octubre: R01, R02 y R05."
         },
         {
           "termino": "O",
           "definicion": "A la fila le basta cumplir al menos una condición. Sirve cuando la pregunta acepta cualquiera de dos valores.",
-          "ejemplo": "Tecnología O octubre mete las 6 filas (85); (Norte O Sur) Y octubre sí es una pregunta válida: 36."
+          "ejemplo": "Telas e insumos O octubre mete las 6 filas (85); (Norte O Sur) Y octubre sí es una pregunta válida: 36."
         },
         {
           "termino": "Agrupar",
           "definicion": "Reunir las filas que comparten un valor para resumirlas juntas.",
-          "ejemplo": "Por sede: Norte 12, Centro 18, Sur 15."
+          "ejemplo": "Por planta: Norte 12, Centro 18, Sur 15."
         },
         {
           "termino": "Contar ≠ sumar",
           "definicion": "Contar dice cuántas filas hay; sumar dice cuánto dan sus cantidades.",
-          "ejemplo": "3 talleres de Tecnología en octubre, que suman 45 asistencias."
+          "ejemplo": "3 gastos de Telas e insumos en octubre, que suman 45 millones."
         },
         {
-          "termino": "Asistencias ≠ personas",
-          "definicion": "Una misma persona pudo ir a varios talleres. La suma da asistencias registradas, no personas distintas.",
-          "ejemplo": "«45 asistencias», no «45 personas»."
+          "termino": "Anotado ≠ todo lo que se gasta",
+          "definicion": "La suma de la tabla son los gastos que alguien anotó. No sabemos si falta alguno, y una fila es un gasto, no una persona ni un millón.",
+          "ejemplo": "«45 millones de pesos anotados», no «la empresa gastó 45 millones»."
         },
         {
           "termino": "Procedimiento reproducible",
           "definicion": "Pasos escritos con los que otra persona llega a la misma cifra.",
-          "ejemplo": "Filtré Tecnología Y oct, agrupé por sede, sumé Asistentes y revisé T01, T02 y T05."
+          "ejemplo": "Filtré Telas e insumos Y oct, agrupé por planta, sumé Monto y revisé R01, R02 y R05."
         },
         {
           "termino": "SQL (opcional)",
-          "definicion": "Un lenguaje para pedirle datos a una tabla: SELECT (salida), FROM (tabla), WHERE (filtro), GROUP BY (agrupación).",
-          "ejemplo": "WHERE tema = 'Tecnología' AND mes = 'oct'"
+          "definicion": "La misma pregunta escrita en otro idioma: SELECT (salida), FROM (tabla), WHERE (filtro), GROUP BY (agrupación). Se puede probar en SQLiteOnline, sin cuenta.",
+          "ejemplo": "WHERE categoria = 'Telas e insumos' AND mes = 'oct'"
         }
       ],
       "fraseClave": "Primero decido qué filas entran (con Y o con O), después agrupo y sumo, y dejo escritos los pasos para que otra persona llegue a la misma cifra.",
       "paraLlevar": {
-        "consigna": "Responde la pregunta de Tecnología en octubre con un procedimiento que otra persona pueda repetir y verificar. Después adáptalo a la pregunta sobre Centro en octubre.",
+        "consigna": "Responde la pregunta de Telas e insumos en octubre con un procedimiento que otra persona pueda repetir y verificar (tabla dinámica, filtros o SQL). Después adáptalo a la pregunta sobre Centro en octubre.",
         "pasos": [
           "Mi pregunta y sus condiciones (¿van con Y o con O?).",
           "Mi predicción: qué códigos entran y uno que queda fuera, con su razón.",
-          "Filas, grupos y total, con su rótulo (asistencias registradas y periodo).",
+          "Filas, grupos y total, con su rótulo (millones de pesos anotados y periodo).",
           "La pregunta nueva: qué condición quité, cuál agregué y qué no puedo afirmar."
         ],
         "lupa": [
@@ -1741,11 +1858,103 @@
           "La medida es la correcta (sumar, no contar) y está rotulada.",
           "Otra persona puede repetir los pasos."
         ]
-      }
+      },
+      "enClase": [
+        {
+          "tipo": "texto",
+          "texto": "En clase el reto trae la **tabla grande** de La Ladera: 69 gastos de agosto a octubre, con más categorías (Seguridad y salud, Servicios públicos, Transporte y fletes) y más columnas (fecha y detalle). Esta misión trae solo los **6 primeros** (R01 a R06), que son los mismos de la clase. Las ideas son las mismas; las cifras de la tabla grande cambian."
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Resumen de la tabla grande de la clase (69 gastos, millones de pesos)",
+          "columnas": [
+            "Categoría",
+            "Agosto",
+            "Septiembre",
+            "Octubre",
+            "Total"
+          ],
+          "filas": [
+            [
+              "Telas e insumos",
+              "97",
+              "125",
+              "140",
+              "362"
+            ],
+            [
+              "Mantenimiento",
+              "50",
+              "56",
+              "186",
+              "292"
+            ],
+            [
+              "Seguridad y salud",
+              "13",
+              "15",
+              "12",
+              "40"
+            ],
+            [
+              "Servicios públicos",
+              "15",
+              "16",
+              "14",
+              "45"
+            ],
+            [
+              "Transporte y fletes",
+              "12",
+              "10",
+              "10",
+              "32"
+            ],
+            [
+              "Total",
+              "187",
+              "222",
+              "362",
+              "771"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Telas e insumos en octubre, por planta (tabla grande)",
+          "columnas": [
+            "Planta",
+            "Gastos",
+            "Millones de pesos"
+          ],
+          "filas": [
+            [
+              "Centro",
+              "3",
+              "49"
+            ],
+            [
+              "Norte",
+              "3",
+              "41"
+            ],
+            [
+              "Sur",
+              "3",
+              "50"
+            ],
+            [
+              "Total",
+              "9",
+              "140"
+            ]
+          ]
+        }
+      ]
     }
   },
   "teoria": {
-    "intro": "Hoy vamos a convertir una pregunta en un procedimiento que cualquiera pueda repetir: elegir filas, agruparlas y sumarlas. Es como buscar en el celular las fotos de «mi familia» Y «en diciembre»: si usas bien el filtro, encuentras justo lo que buscabas.",
+    "intro": "Hoy vamos a convertir una pregunta en un procedimiento que cualquiera pueda repetir: elegir filas, agruparlas y sumarlas. La herramienta de la clase es la **tabla dinámica con filtros**; y, para quien lo vea en las clases asincrónicas, mostramos la misma pregunta en SQL. Es como buscar en el celular las fotos de «mi familia» Y «en diciembre»: si usas bien el filtro, encuentras justo lo que buscabas.",
     "platzi": [
       {
         "curso": "Data1 · Fundamentos del análisis de datos",
@@ -1789,7 +1998,7 @@
     ],
     "ampliacion": [
       "Trazabilidad por códigos: dejar visibles las filas que forman cada cifra.",
-      "Diferencia entre conteo, suma y personas únicas."
+      "Diferencia entre conteo, suma y personas únicas; y entre lo anotado y todo lo que realmente ocurre."
     ],
     "temas": [
       {
@@ -1799,7 +2008,7 @@
         "explicacion": "Antes de filtrar, pregúntate qué representa cada fila. El **código** (o **clave**) sirve para reconocer cada registro y rastrear de dónde sale una cifra, pero **no se suma**. Si una columna cuenta asistencias por taller, una misma persona pudo ir a varios: la suma da **asistencias registradas**, no personas distintas.",
         "cotidiano": "El número de tu cédula identifica a una persona; a nadie se le ocurre sumar cédulas.",
         "ejemplo": "Datos ficticios de un polideportivo: C01 · Belén · Yoga · abr · 14 asistentes. C01 es solo una etiqueta; 14 es la cantidad.",
-        "enElReto": "Usa los códigos para mostrar qué filas entraron en tu resultado y rotula el total como asistencias, no como personas."
+        "enElReto": "Usa los códigos para mostrar qué filas entraron en tu resultado y rotula el total con su medida (pesos o millones) y con la palabra «anotado»: no es todo lo que se gasta."
       },
       {
         "id": "condicion-y-o",
@@ -1823,10 +2032,19 @@
         "id": "agrupar-y-sumar",
         "titulo": "Agrupar y sumar (no es lo mismo que contar)",
         "idea": "Contar filas dice cuántos registros hay; sumar una columna dice cuánto dan sus cantidades.",
-        "explicacion": "Después de seleccionar, se **agrupa** (por ejemplo, por sede) y se calcula una **medida**. **Contar** responde «¿cuántos talleres?» y **sumar** responde «¿cuántas asistencias?». Una **tabla dinámica** en Excel hace este paso; a mano también se puede. Siempre rotula qué medida es y de qué periodo.",
+        "explicacion": "Después de seleccionar, se **agrupa** (por ejemplo, por planta) y se calcula una **medida**. **Contar** responde «¿cuántos gastos?» y **sumar** responde «¿cuántos millones?». La **tabla dinámica** de Excel hace este paso: en una columna de pesos, «Suma de» suma la plata y «Cuenta de» cuenta filas. A mano también se puede. Siempre rotula qué medida es y de qué periodo.",
         "cotidiano": "Contar cuántos partidos jugó tu equipo en el torneo no es lo mismo que sumar cuántos goles metió en esos partidos.",
         "ejemplo": "Polideportivo ficticio, Yoga en abril por sede: Belén 14, Robledo 7, total 21 asistencias. Filas seleccionadas: 2.",
         "enElReto": "Agrupa por la columna que pide la pregunta (sede o lugar), suma la cantidad (asistentes o pesos) y compara ese total con el número de filas, para no confundir las dos medidas."
+      },
+      {
+        "id": "tabla-dinamica-filtros",
+        "titulo": "La tabla dinámica con filtros",
+        "idea": "Las condiciones van en Filtros, el reparto en Filas y la medida en Valores (Suma o Cuenta).",
+        "explicacion": "Una **tabla dinámica** resume una tabla grande sin escribir fórmulas. Para dos condiciones: **1)** pon cada condición en **Filtros** (por ejemplo Categoría y Mes) y elige el valor que quieres; **2)** pon en **Filas** lo que reparte el resultado (por ejemplo, el lugar o la planta); **3)** pon en **Valores** el Monto con «**Suma de**» (plata) o «**Cuenta de**» (cuántas filas). **Cuidado:** si el filtro queda en «(Todas)», no está filtrando; y con «Cuenta de» no estás sumando plata. Mira siempre las filas que entran.",
+        "cotidiano": "Es como un tablero de resumen de la tienda: arriba eliges el día y el producto, a un lado ves cada vendedor y en el centro, el total.",
+        "ejemplo": "Polideportivo ficticio: Filtros = Tema (Yoga) y Mes (abr); Filas = Sede; Valores = Suma de Asistentes. Resultado: Belén 14, Robledo 7, total 21.",
+        "enElReto": "Haz tu tabla dinámica con las condiciones en Filtros y revisa que las filas que entran sean las que anticipaste. Si cambia la pregunta, cambia un filtro y la tabla se actualiza."
       },
       {
         "id": "procedimiento-reproducible",
@@ -1839,19 +2057,19 @@
       },
       {
         "id": "sql-opcional",
-        "titulo": "SQL: otra forma de escribir lo mismo (opcional)",
-        "idea": "SQL es un lenguaje para pedirle datos a una tabla; es opcional y siempre puedes hacerlo con filtros en una hoja de cálculo.",
-        "explicacion": "Si ya lo viste en Data2, puedes leer una consulta SQL como una receta: **SELECT** dice qué quieres ver, **FROM** de qué tabla, **WHERE** qué filas seleccionas (con AND para Y, OR para O), **GROUP BY** cómo agrupas y **SUM** qué sumas. **No es obligatorio**: con una tabla, filtros o tu cuaderno resuelves lo mismo. Y ojo: que una consulta corra sin error no garantiza que responda la pregunta.",
+        "titulo": "SQL: la misma pregunta en otro idioma (opcional)",
+        "idea": "SQL dice con palabras lo que haces con la tabla dinámica; es opcional y siempre puedes hacerlo con filtros en una hoja de cálculo.",
+        "explicacion": "Si ya lo viste en las clases asincrónicas de Data2, puedes leer una consulta SQL como una receta: **SELECT** dice qué quieres ver, **FROM** de qué tabla, **WHERE** qué filas seleccionas (con AND para Y, OR para O), **GROUP BY** cómo agrupas y **SUM** qué sumas. Es la tabla dinámica escrita con palabras: **WHERE ↔ Filtros · GROUP BY ↔ Filas · SUM ↔ Suma de (Valores)**. Se puede probar en SQLiteOnline, sin cuenta. **No es obligatorio**: con tabla dinámica, filtros o tu cuaderno resuelves lo mismo. Y ojo: que una consulta corra sin error no garantiza que responda la pregunta.",
         "cotidiano": "Es como pedir un domicilio por la app o por teléfono: el pedido es el mismo, solo cambia el medio.",
         "ejemplo": "Polideportivo ficticio: SELECT sede, SUM(asistentes) AS total FROM clases WHERE tema = 'Yoga' AND mes = 'abr' GROUP BY sede;",
-        "enElReto": "Si usas SQL, explica qué hace cada parte de la consulta. Si no, traduce la consulta a pasos en tu tabla: la lógica es la misma."
+        "enElReto": "Si usas SQL, explica qué hace cada parte de la consulta. Si no, traduce la consulta a los pasos de tu tabla dinámica o de tu filtro: la lógica es la misma."
       }
     ],
     "pasos": [
       "Lee qué representa cada fila y qué columna vas a sumar.",
       "Escribe las condiciones de la pregunta y decide si van con Y o con O.",
       "Predice qué códigos deberían entrar; luego filtra o marca las filas.",
-      "Agrupa por la columna que pide la pregunta (sede o lugar) y suma la cantidad, rotulando medida y periodo.",
+      "Agrupa por la columna que pide la pregunta (planta o lugar) con una tabla dinámica o a mano, y suma la cantidad, rotulando medida y periodo.",
       "Escribe el procedimiento para que otra persona lo repita y adáptalo a la nueva pregunta."
     ],
     "errores": [
@@ -1860,12 +2078,12 @@
         "consejo": "Revisa una fila que cumpla solo una condición y pregúntate si debería entrar."
       },
       {
-        "error": "Contar filas cuando la pregunta pide sumar asistencias (por ejemplo, que salga «1» por sede).",
-        "consejo": "Pregúntate: «¿conté talleres o sumé asistencias?». Elige la medida que pide la pregunta."
+        "error": "Contar filas cuando la pregunta pide sumar plata (por ejemplo, que salga «1» por planta o por lugar).",
+        "consejo": "Pregúntate: «¿conté filas o sumé pesos?». Elige la medida que pide la pregunta; en una tabla dinámica, «Suma de» y no «Cuenta de»."
       },
       {
-        "error": "Decir «personas» cuando lo que sumaste son asistencias registradas.",
-        "consejo": "Una misma persona pudo ir a varios talleres. Rotula tu total como asistencias."
+        "error": "Decir «todo lo que gastamos» cuando solo sumaste lo que alguien anotó (o «personas» cuando sumaste asistencias).",
+        "consejo": "Rotula tu total con lo que de verdad cuenta: «lo anotado en…». Una fila es un registro, no una persona ni todo lo que pasó."
       },
       {
         "error": "Dejar el procedimiento con frases ambiguas o con un filtro que no se menciona.",

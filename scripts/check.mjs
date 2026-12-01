@@ -129,6 +129,7 @@ for (const archivo of indice?.misiones || []) {
       else if (idsTema.has(tema.id)) errores.push(`${donde}: id de tema repetido "${tema.id}"`);
       idsTema.add(tema.id);
       ['titulo', 'idea', 'explicacion'].forEach((k) => { if (!tema[k]) errores.push(`${donde}: el tema "${tema.id || i + 1}" no tiene "${k}"`); });
+      (tema.enlaces || []).forEach((l) => { if (!l.texto || !/^https:\/\//.test(l.url || '')) errores.push(`${donde}: un enlace del tema "${tema.id}" necesita "texto" y una "url" que empiece por https://`); });
     });
     (t.platzi || []).forEach((pl) => {
       if (!['aplica', 'anticipa', 'retoma'].includes(pl.relacion)) errores.push(`${donde}: "teoria.platzi" de ${pl.modulo}: "relacion" debe ser aplica, anticipa o retoma`);
