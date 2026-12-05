@@ -17,7 +17,7 @@
       "nombre": "Cotidiano: el recibo de energía de Sofía",
       "titulo": "El recibo de Sofía",
       "caso": "Consumo de energía (kWh) de una casa, mes a mes",
-      "historia": "Sofía vive con su mamá y su hermano en una casa ficticia de Medellín. Cada mes llega el recibo de servicios, y trae un dato que casi nadie mira con calma: los **kWh** de energía que gastó la casa. En agosto llegó a vivir con ellos una prima que vino a estudiar, y en septiembre y octubre hizo bastante calor. El consumo subió y en la casa cada quien tiene su explicación. Sofía quiere mostrarlo con **dos gráficos honestos** antes de que alguien saque conclusiones apresuradas. Tú le vas a ayudar.",
+      "historia": "Sofía vive con su mamá y su hermano en una casa ficticia de Medellín. Cada mes llega el recibo de servicios, y trae un dato que casi nadie mira con calma: los **kWh** de energía que gastó la casa. En agosto llegó a vivir con ellos un primo que vino a estudiar, y en septiembre y octubre hizo bastante calor. El consumo subió y en la casa cada quien tiene su explicación. Sofía quiere mostrarlo con **dos gráficos honestos** antes de que alguien saque conclusiones apresuradas. Tú le vas a ayudar.",
       "datos": {
         "titulo": "Consumo de energía de la casa de Sofía (kWh)",
         "unidad": [
@@ -327,7 +327,7 @@
                   }
                 ],
                 "unidad": "kWh",
-                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía (datos ficticios del ejercicio)."
+                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía."
               },
               "opciones": [
                 {
@@ -386,7 +386,7 @@
                   }
                 ],
                 "unidad": "kWh",
-                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía (datos ficticios del ejercicio)."
+                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía."
               },
               "opciones": [
                 {
@@ -521,7 +521,7 @@
                   }
                 ],
                 "unidad": "kWh",
-                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía (datos ficticios del ejercicio)."
+                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía."
               },
               "opciones": [
                 {
@@ -633,84 +633,80 @@
               "tipo": "seleccion",
               "fase": "observar",
               "titulo": "El gráfico del noticiero",
-              "consigna": "En un noticiero ficticio sale una encuesta de un colegio sobre dos opciones, A y B, para elegir al representante del colegio, con el titular: «**¡La opción B crece el doble que la A!**». A la izquierda, lo que muestra el noticiero; a la derecha, los datos de la encuesta. ¿Qué es cierto?",
+              "consigna": "Una misma encuesta de intención de voto entre dos candidatos, de enero a julio, aparece en dos noticias distintas. La primera dice «**¡El candidato A dispara su intención de voto!**» y la segunda, «**El candidato B sube un poco**». ¿Qué es cierto?",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
                   {
-                    "etiqueta": "Lo que muestra el noticiero (crecimiento)",
+                    "etiqueta": "Noticia 1 · candidato A",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Crecimiento de cada opción, enero a julio",
+                      "titulo": "¡El candidato A dispara su intención de voto!",
                       "etiquetas": [
-                        "Opción A",
-                        "Opción B"
+                        "Enero",
+                        "Julio"
                       ],
                       "series": [
                         {
-                          "nombre": "Crecimiento",
+                          "nombre": "Intención de voto",
                           "valores": [
-                            50,
-                            100
+                            40,
+                            60
                           ]
                         }
                       ],
-                      "unidad": "%"
+                      "unidad": "%",
+                      "ejeDesde": 35
                     }
                   },
                   {
-                    "etiqueta": "Lo que dicen los datos (intención)",
+                    "etiqueta": "Noticia 2 · candidato B",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Intención de voto en la encuesta ficticia",
+                      "titulo": "El candidato B sube un poco",
                       "etiquetas": [
-                        "Opción A",
-                        "Opción B"
+                        "Enero",
+                        "Julio"
                       ],
                       "series": [
                         {
-                          "nombre": "Enero",
+                          "nombre": "Intención de voto",
                           "valores": [
                             40,
-                            20
-                          ]
-                        },
-                        {
-                          "nombre": "Julio",
-                          "valores": [
-                            60,
-                            40
+                            60
                           ]
                         }
                       ],
-                      "unidad": "%"
+                      "unidad": "%",
+                      "ejeDesde": 0,
+                      "ejeHasta": 100
                     }
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "Las dos opciones subieron 20 puntos porcentuales. B creció más en proporción (100 % frente a 50 %) porque partió de menos, pero A sigue adelante: 60 % frente a 40 %",
+                  "texto": "Los dos candidatos pasaron de 40 % a 60 %: subieron lo mismo, 20 puntos. Lo que cambia es el eje de cada gráfico",
                   "correcta": true
                 },
                 {
-                  "texto": "La opción B va ganando, porque su barra es más alta",
-                  "feedback": "Esa barra muestra cuánto **creció** cada opción, no cuánto tiene. En julio A tiene 60 % y B tiene 40 %."
+                  "texto": "El candidato A creció mucho más que el B",
+                  "feedback": "Mira los números sobre las barras: A pasó de 40 % a 60 % y B también. A se ve más alto porque su eje empieza en 35, no en 0."
                 },
                 {
-                  "texto": "El gráfico es falso: los números están inventados",
-                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **qué se dibuja**: el crecimiento en vez del valor, sin decir de dónde parte cada una."
+                  "texto": "El gráfico de A es falso: los números están inventados",
+                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **dónde empieza el eje**: con un eje recortado, una subida normal parece un salto."
                 },
                 {
-                  "texto": "La opción B creció 20 puntos más que la A",
-                  "feedback": "Las dos subieron 20 puntos porcentuales (de 40 a 60 y de 20 a 40). Lo que cambia es la proporción respecto de su punto de partida."
+                  "texto": "El candidato B casi no cambió",
+                  "feedback": "B también pasó de 40 % a 60 %. Su gráfico se ve pequeño porque el eje va de 0 a 100 y las barras no se acercan al tope."
                 }
               ],
               "pistas": [
-                "Mira de dónde parte cada opción: A empezó en 40 % y B en 20 %.",
-                "20 puntos sobre 20 es el doble; 20 puntos sobre 40 es la mitad."
+                "Compara los números sobre las barras en los dos gráficos.",
+                "Mira dónde empieza el eje de cada uno: ¿es el mismo?"
               ],
-              "explicacion": "Las dos opciones subieron **20 puntos porcentuales**. En proporción, B creció 20 ÷ 20 = **100 %** y A 20 ÷ 40 = **50 %**, porque B partía de menos. Dibujar solo el crecimiento hace que la opción B parezca ir adelante, cuando A sigue arriba (60 % frente a 40 %). Pasa en cualquier tema y con cualquier opinión: revisa **qué mide** el gráfico y **desde dónde** parte cada barra.",
+              "explicacion": "Los dos candidatos subieron de 40 % a 60 %: **+20 puntos porcentuales** cada uno. El gráfico de A empieza en 35 % y exagera la subida; el de B va de 0 a 100 y la hace ver pequeña. **Mismos datos, distinto eje.** Antes de creerle a un gráfico, pregúntate de dónde parte el eje y compara con la misma escala.",
               "tema": "graficos-de-noticiero"
             },
             {
@@ -870,7 +866,7 @@
                   "explicacion": "La tabla no tiene temperatura. Y aunque la tuviera, que dos cosas suban al tiempo no prueba que una cause la otra."
                 },
                 {
-                  "texto": "El consumo subió porque llegó la prima en agosto.",
+                  "texto": "El consumo subió porque llegó el primo en agosto.",
                   "respuesta": "no",
                   "explicacion": "El salto de julio a agosto (+12 kWh) coincide con su llegada, pero coincidir no es causar: ese mes también pudo pasar otra cosa. Faltan datos, por ejemplo, el consumo por persona o por aparato en cada mes."
                 },
@@ -897,8 +893,8 @@
               "id": "n3-coincidencia",
               "tipo": "seleccion",
               "fase": "aplicar",
-              "titulo": "¿El calor o la prima?",
-              "consigna": "La mamá dice: «Subió por el calor». El hermano dice: «Subió por la prima». Las dos cosas pasaron desde agosto. ¿Qué le respondes a la familia?",
+              "titulo": "¿El calor o el primo?",
+              "consigna": "La mamá dice: «Subió por el calor». El hermano dice: «Subió por el primo». Las dos cosas pasaron desde agosto. ¿Qué le respondes a la familia?",
               "apoyo": {
                 "tipo": "grafico",
                 "forma": "lineas",
@@ -925,16 +921,16 @@
                   }
                 ],
                 "unidad": "kWh",
-                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía (datos ficticios del ejercicio)."
+                "nota": "Fuente: recibos de la casa de Sofía y cálculo aproximado de Sofía."
               },
               "opciones": [
                 {
                   "texto": "Tiene razón la mamá: en septiembre y octubre hizo calor y el consumo subió",
-                  "feedback": "Que el calor y el consumo suban juntos es una coincidencia en el tiempo. La prima también llegó en esos meses. ¿Cómo sabrías cuál de las dos fue, o si fueron ambas?"
+                  "feedback": "Que el calor y el consumo suban juntos es una coincidencia en el tiempo. El primo también llegó en esos meses. ¿Cómo sabrías cuál de las dos fue, o si fueron ambas?"
                 },
                 {
                   "texto": "Tiene razón el hermano: el salto más grande fue justo en agosto",
-                  "feedback": "Bien leído: de julio a agosto subió 12 kWh. Pero que coincida con la llegada de la prima no prueba que sea la causa. ¿Qué dato te haría falta?"
+                  "feedback": "Bien leído: de julio a agosto subió 12 kWh. Pero que coincida con la llegada del primo no prueba que sea la causa. ¿Qué dato te haría falta?"
                 },
                 {
                   "texto": "Los dos describen algo que coincide en el tiempo; con esta tabla no se puede saber la causa",
@@ -945,7 +941,7 @@
                   "feedback": "El aumento sí está en la tabla: de 150 a 180 kWh. Lo que no está es la causa."
                 }
               ],
-              "explicacion": "El aumento es una **observación**; el calor y la prima son **hipótesis**. Para separarlas haría falta más información: la temperatura de cada mes, el consumo por aparato en varios meses o cuánta energía usa cada persona. Mientras tanto, la frase honesta es: «El consumo subió 20 % entre mayo y octubre; **todavía no sabemos por qué**».",
+              "explicacion": "El aumento es una **observación**; el calor y el primo son **hipótesis**. Para separarlas haría falta más información: la temperatura de cada mes, el consumo por aparato en varios meses o cuánta energía usa cada persona. Mientras tanto, la frase honesta es: «El consumo subió 20 % entre mayo y octubre; **todavía no sabemos por qué**».",
               "tema": "observacion-vs-causa"
             },
             {
@@ -953,35 +949,123 @@
               "tipo": "tarjetas",
               "fase": "aplicar",
               "titulo": "¿Se puede afirmar eso?",
-              "consigna": "Tres titulares ficticios de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
+              "consigna": "Cuatro titulares de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
               "botones": {
                 "si": "Lo respaldan",
                 "no": "Falta algo"
               },
               "tarjetas": [
                 {
-                  "texto": "Encuesta ficticia en un colegio: «El 52 % prefiere la opción A; el 48 %, la B». Titular: «¡A arrasa!».",
+                  "texto": "Encuesta entre dos candidatos: «El 52 % prefiere al candidato A; el 48 %, al B». Titular: «¡A arrasa!».",
                   "respuesta": "no",
                   "explicacion": "Son 4 puntos de diferencia. Para decir «arrasa» faltan datos: cuántas personas respondieron, de qué cursos y qué tan seguro es el resultado. «Va un poco adelante» sí se podría decir."
                 },
                 {
-                  "texto": "Salarios ficticios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
+                  "texto": "Salarios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
                   "respuesta": "no",
                   "explicacion": "Depende de la medida. En porcentaje, sí: 12 % frente a 8 %. En pesos, el profesional recibe más: $320.000 frente a $168.000. El titular debe decir cuál medida usa."
                 },
                 {
-                  "texto": "Economía ficticia: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
+                  "texto": "Economía: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
                   "respuesta": "si",
                   "explicacion": "Con el eje desde cero y los valores a la vista, la barra mide lo que dice: subió 8 unidades, un 10 % respecto al año anterior. Lo que no se puede decir es por qué."
                 },
                 {
-                  "texto": "Economía ficticia, del país inventado «Villaverde»: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
+                  "texto": "Economía de un pueblo: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
                   "respuesta": "no",
                   "explicacion": "De 2,1 % a 2,4 % hay 0,3 puntos porcentuales (un 14 % en proporción). Con el eje desde 2,0 la barra pasa de 0,1 a 0,4 y parece «cuatro veces». El eje cortado exagera."
                 }
               ],
               "explicacion": "Antes de creerle a un gráfico, pregúntate de dónde parte, qué mide y qué le falta. Es el mismo ojo con cualquier medio y con cualquier tema.",
               "tema": "graficos-de-noticiero"
+            },
+            {
+              "id": "n3-correlacion",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "Helados y tiburones",
+              "consigna": "En una playa, mes a mes, se anotaron los helados vendidos (en miles) y los ataques de tiburón. Las dos líneas suben y bajan casi igual. ¿Qué puedes decir?",
+              "apoyo": {
+                "tipo": "grafico",
+                "forma": "lineas",
+                "titulo": "Helados vendidos y ataques de tiburón en una playa, mes a mes",
+                "etiquetas": [
+                  "Ene",
+                  "Feb",
+                  "Mar",
+                  "Abr",
+                  "May",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Sep",
+                  "Oct",
+                  "Nov",
+                  "Dic"
+                ],
+                "series": [
+                  {
+                    "nombre": "Helados vendidos (miles)",
+                    "valores": [
+                      30,
+                      29,
+                      24,
+                      17,
+                      12,
+                      9,
+                      8,
+                      9,
+                      12,
+                      17,
+                      23,
+                      28
+                    ]
+                  },
+                  {
+                    "nombre": "Ataques de tiburón",
+                    "valores": [
+                      5,
+                      6,
+                      4,
+                      3,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      2,
+                      4,
+                      5
+                    ]
+                  }
+                ],
+                "unidad": "miles / ataques",
+                "nota": "Datos de ejemplo para practicar la lectura."
+              },
+              "opciones": [
+                {
+                  "texto": "Suben y bajan juntos, pero eso no prueba que los helados causen los ataques: puede haber una tercera cosa, como el calor del verano",
+                  "correcta": true
+                },
+                {
+                  "texto": "Los helados atraen a los tiburones",
+                  "feedback": "Que dos cosas suban juntas no prueba que una cause la otra. ¿Qué pasa en verano que podría explicar las dos subidas?"
+                },
+                {
+                  "texto": "Si se prohíben los helados, bajarán los ataques",
+                  "feedback": "Esa es una predicción causal y estos datos no la respaldan: los helados no son lo que hace subir los ataques."
+                },
+                {
+                  "texto": "No hay ninguna relación entre las dos",
+                  "feedback": "Sí se ve una relación: las dos líneas suben y bajan casi igual. Lo que no sabemos con estos datos es la causa."
+                }
+              ],
+              "pistas": [
+                "Mira en qué meses están las dos líneas más altas.",
+                "¿Qué otra cosa cambia en esos meses y podría explicar las dos?"
+              ],
+              "explicacion": "Las dos líneas suben juntas (**correlación**), pero el helado no atrae a los tiburones: en verano hace calor, hay más gente en el mar y se vende más helado. Esa **tercera cosa** explica las dos. Es el mismo error del chocolate y los premios Nobel: **coincidir no es causar.**",
+              "tema": "correlacion-no-causa"
             },
             {
               "id": "n3-reto",
@@ -1025,7 +1109,7 @@
                   "ayuda": "«Los datos muestran que… Todavía no puedo afirmar que… porque…»",
                   "pistas": [
                     "La conclusión usa números de la tabla (por ejemplo, de 150 a 180 kWh).",
-                    "Piensa en el calor y en la prima: ¿qué dato faltaría para saber cuál pesó más?"
+                    "Piensa en el calor y en el primo: ¿qué dato faltaría para saber cuál pesó más?"
                   ]
                 }
               ],
@@ -1036,7 +1120,7 @@
                 "¿Leí un valor del gráfico y coincidió con la tabla?",
                 "¿Separé lo que muestran los datos de la causa que no puedo afirmar?"
               ],
-              "ejemplo": "«Gráfico 1 (líneas): “Consumo de energía de la casa de Sofía, mayo a octubre de 2026 (kWh)”, filas 01 a 06, meses en orden. Gráfico 2 (barras desde cero): “Consumo por uso en octubre de 2026, cálculo aproximado (kWh)”, filas 07 a 10. Fuente: datos ficticios del ejercicio. Leí la barra de Nevera: 72, igual que la fila 07. Conclusión: el consumo pasó de 150 a 180 kWh, 30 kWh más, un 20 % respecto a mayo; en julio bajó un poco. Todavía no puedo afirmar que subió por el calor ni por la llegada de la prima: la tabla no tiene temperatura ni consumo por persona.»",
+              "ejemplo": "«Gráfico 1 (líneas): “Consumo de energía de la casa de Sofía, mayo a octubre de 2026 (kWh)”, filas 01 a 06, meses en orden. Gráfico 2 (barras desde cero): “Consumo por uso en octubre de 2026, cálculo aproximado (kWh)”, filas 07 a 10. Fuente: datos ficticios del ejercicio. Leí la barra de Nevera: 72, igual que la fila 07. Conclusión: el consumo pasó de 150 a 180 kWh, 30 kWh más, un 20 % respecto a mayo; en julio bajó un poco. Todavía no puedo afirmar que subió por el calor ni por la llegada del primo: la tabla no tiene temperatura ni consumo por persona.»",
               "explicacion": "No se busca un gráfico perfecto ni bonito: se busca uno que **responda su pregunta** y **no exagere**. Lo demás se pule.",
               "tema": "pregunta-del-grafico"
             },
@@ -1095,7 +1179,7 @@
         {
           "termino": "Observación vs. causa",
           "definicion": "El gráfico muestra qué cambió; el porqué necesita otros datos. Que dos cosas coincidan en el tiempo no prueba que una cause la otra.",
-          "ejemplo": "El consumo subió y también llegaron el calor y la prima. La tabla no permite saber cuál fue la causa."
+          "ejemplo": "El consumo subió y también llegaron el calor y el primo. La tabla no permite saber cuál fue la causa."
         },
         {
           "termino": "Puntos porcentuales ≠ por ciento",
@@ -1440,7 +1524,7 @@
                   }
                 ],
                 "unidad": "miles de prendas",
-                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
+                "nota": "Fuente: registros de producción de La Ladera."
               },
               "opciones": [
                 {
@@ -1493,7 +1577,7 @@
                   }
                 ],
                 "unidad": "miles de prendas",
-                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
+                "nota": "Fuente: registros de producción de La Ladera."
               },
               "opciones": [
                 {
@@ -1622,7 +1706,7 @@
                   }
                 ],
                 "unidad": "miles de prendas",
-                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
+                "nota": "Fuente: registros de producción de La Ladera."
               },
               "opciones": [
                 {
@@ -1734,84 +1818,80 @@
               "tipo": "seleccion",
               "fase": "observar",
               "titulo": "El gráfico del noticiero",
-              "consigna": "En un noticiero ficticio sale una encuesta de un colegio sobre dos opciones, A y B, para elegir al representante del colegio, con el titular: «**¡La opción B crece el doble que la A!**». A la izquierda, lo que muestra el noticiero; a la derecha, los datos de la encuesta. ¿Qué es cierto?",
+              "consigna": "Una misma encuesta de intención de voto entre dos candidatos, de enero a julio, aparece en dos noticias distintas. La primera dice «**¡El candidato A dispara su intención de voto!**» y la segunda, «**El candidato B sube un poco**». ¿Qué es cierto?",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
                   {
-                    "etiqueta": "Lo que muestra el noticiero (crecimiento)",
+                    "etiqueta": "Noticia 1 · candidato A",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Crecimiento de cada opción, enero a julio",
+                      "titulo": "¡El candidato A dispara su intención de voto!",
                       "etiquetas": [
-                        "Opción A",
-                        "Opción B"
+                        "Enero",
+                        "Julio"
                       ],
                       "series": [
                         {
-                          "nombre": "Crecimiento",
+                          "nombre": "Intención de voto",
                           "valores": [
-                            50,
-                            100
+                            40,
+                            60
                           ]
                         }
                       ],
-                      "unidad": "%"
+                      "unidad": "%",
+                      "ejeDesde": 35
                     }
                   },
                   {
-                    "etiqueta": "Lo que dicen los datos (intención)",
+                    "etiqueta": "Noticia 2 · candidato B",
                     "grafico": {
                       "forma": "barras",
-                      "titulo": "Intención de voto en la encuesta ficticia",
+                      "titulo": "El candidato B sube un poco",
                       "etiquetas": [
-                        "Opción A",
-                        "Opción B"
+                        "Enero",
+                        "Julio"
                       ],
                       "series": [
                         {
-                          "nombre": "Enero",
+                          "nombre": "Intención de voto",
                           "valores": [
                             40,
-                            20
-                          ]
-                        },
-                        {
-                          "nombre": "Julio",
-                          "valores": [
-                            60,
-                            40
+                            60
                           ]
                         }
                       ],
-                      "unidad": "%"
+                      "unidad": "%",
+                      "ejeDesde": 0,
+                      "ejeHasta": 100
                     }
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "Las dos opciones subieron 20 puntos porcentuales. B creció más en proporción (100 % frente a 50 %) porque partió de menos, pero A sigue adelante: 60 % frente a 40 %",
+                  "texto": "Los dos candidatos pasaron de 40 % a 60 %: subieron lo mismo, 20 puntos. Lo que cambia es el eje de cada gráfico",
                   "correcta": true
                 },
                 {
-                  "texto": "La opción B va ganando, porque su barra es más alta",
-                  "feedback": "Esa barra muestra cuánto **creció** cada opción, no cuánto tiene. En julio A tiene 60 % y B tiene 40 %."
+                  "texto": "El candidato A creció mucho más que el B",
+                  "feedback": "Mira los números sobre las barras: A pasó de 40 % a 60 % y B también. A se ve más alto porque su eje empieza en 35, no en 0."
                 },
                 {
-                  "texto": "El gráfico es falso: los números están inventados",
-                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **qué se dibuja**: el crecimiento en vez del valor, sin decir de dónde parte cada una."
+                  "texto": "El gráfico de A es falso: los números están inventados",
+                  "feedback": "Los números pueden ser ciertos. Lo que engaña es **dónde empieza el eje**: con un eje recortado, una subida normal parece un salto."
                 },
                 {
-                  "texto": "La opción B creció 20 puntos más que la A",
-                  "feedback": "Las dos subieron 20 puntos porcentuales (de 40 a 60 y de 20 a 40). Lo que cambia es la proporción respecto de su punto de partida."
+                  "texto": "El candidato B casi no cambió",
+                  "feedback": "B también pasó de 40 % a 60 %. Su gráfico se ve pequeño porque el eje va de 0 a 100 y las barras no se acercan al tope."
                 }
               ],
               "pistas": [
-                "Mira de dónde parte cada opción: A empezó en 40 % y B en 20 %.",
-                "20 puntos sobre 20 es el doble; 20 puntos sobre 40 es la mitad."
+                "Compara los números sobre las barras en los dos gráficos.",
+                "Mira dónde empieza el eje de cada uno: ¿es el mismo?"
               ],
-              "explicacion": "Las dos opciones subieron **20 puntos porcentuales**. En proporción, B creció 20 ÷ 20 = **100 %** y A 20 ÷ 40 = **50 %**, porque B partía de menos. Dibujar solo el crecimiento hace que la opción B parezca ir adelante, cuando A sigue arriba (60 % frente a 40 %). Pasa en cualquier tema y con cualquier opinión: revisa **qué mide** el gráfico y **desde dónde** parte cada barra.",
+              "explicacion": "Los dos candidatos subieron de 40 % a 60 %: **+20 puntos porcentuales** cada uno. El gráfico de A empieza en 35 % y exagera la subida; el de B va de 0 a 100 y la hace ver pequeña. **Mismos datos, distinto eje.** Antes de creerle a un gráfico, pregúntate de dónde parte el eje y compara con la misma escala.",
               "tema": "graficos-de-noticiero"
             },
             {
@@ -2018,7 +2098,7 @@
                   }
                 ],
                 "unidad": "miles de prendas",
-                "nota": "Fuente: registros de producción de La Ladera (datos ficticios del ejercicio)."
+                "nota": "Fuente: registros de producción de La Ladera."
               },
               "opciones": [
                 {
@@ -2046,35 +2126,123 @@
               "tipo": "tarjetas",
               "fase": "aplicar",
               "titulo": "¿Se puede afirmar eso?",
-              "consigna": "Tres titulares ficticios de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
+              "consigna": "Cuatro titulares de noticiero. Para cada uno, decide si **el gráfico o la cifra lo respaldan** o si **falta algo** para creerlo.",
               "botones": {
                 "si": "Lo respaldan",
                 "no": "Falta algo"
               },
               "tarjetas": [
                 {
-                  "texto": "Encuesta ficticia en un colegio: «El 52 % prefiere la opción A; el 48 %, la B». Titular: «¡A arrasa!».",
+                  "texto": "Encuesta entre dos candidatos: «El 52 % prefiere al candidato A; el 48 %, al B». Titular: «¡A arrasa!».",
                   "respuesta": "no",
                   "explicacion": "Son 4 puntos de diferencia. Para decir «arrasa» faltan datos: cuántas personas respondieron, de qué cursos y qué tan seguro es el resultado. «Va un poco adelante» sí se podría decir."
                 },
                 {
-                  "texto": "Salarios ficticios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
+                  "texto": "Salarios en una empresa: el auxiliar (de $1.400.000) tiene un aumento de 12 % y el profesional (de $4.000.000), de 8 %. Titular: «¡Los auxiliares reciben el mayor aumento!».",
                   "respuesta": "no",
                   "explicacion": "Depende de la medida. En porcentaje, sí: 12 % frente a 8 %. En pesos, el profesional recibe más: $320.000 frente a $168.000. El titular debe decir cuál medida usa."
                 },
                 {
-                  "texto": "Economía ficticia: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
+                  "texto": "Economía: una gráfica de barras con el eje desde 0 muestra que las ventas de un sector pasaron de 80 a 88 en un año.",
                   "respuesta": "si",
                   "explicacion": "Con el eje desde cero y los valores a la vista, la barra mide lo que dice: subió 8 unidades, un 10 % respecto al año anterior. Lo que no se puede decir es por qué."
                 },
                 {
-                  "texto": "Economía ficticia, del país inventado «Villaverde»: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
+                  "texto": "Economía de un pueblo: «¡El crecimiento se cuadruplicó!». El gráfico tiene el eje cortado en 2,0 % y muestra 2,1 % en 2024 y 2,4 % en 2025.",
                   "respuesta": "no",
                   "explicacion": "De 2,1 % a 2,4 % hay 0,3 puntos porcentuales (un 14 % en proporción). Con el eje desde 2,0 la barra pasa de 0,1 a 0,4 y parece «cuatro veces». El eje cortado exagera."
                 }
               ],
               "explicacion": "Antes de creerle a un gráfico, pregúntate de dónde parte, qué mide y qué le falta. Es el mismo ojo con cualquier medio y con cualquier tema.",
               "tema": "graficos-de-noticiero"
+            },
+            {
+              "id": "n3-correlacion",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "Helados y tiburones",
+              "consigna": "En una playa, mes a mes, se anotaron los helados vendidos (en miles) y los ataques de tiburón. Las dos líneas suben y bajan casi igual. ¿Qué puedes decir?",
+              "apoyo": {
+                "tipo": "grafico",
+                "forma": "lineas",
+                "titulo": "Helados vendidos y ataques de tiburón en una playa, mes a mes",
+                "etiquetas": [
+                  "Ene",
+                  "Feb",
+                  "Mar",
+                  "Abr",
+                  "May",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Sep",
+                  "Oct",
+                  "Nov",
+                  "Dic"
+                ],
+                "series": [
+                  {
+                    "nombre": "Helados vendidos (miles)",
+                    "valores": [
+                      30,
+                      29,
+                      24,
+                      17,
+                      12,
+                      9,
+                      8,
+                      9,
+                      12,
+                      17,
+                      23,
+                      28
+                    ]
+                  },
+                  {
+                    "nombre": "Ataques de tiburón",
+                    "valores": [
+                      5,
+                      6,
+                      4,
+                      3,
+                      1,
+                      1,
+                      0,
+                      1,
+                      1,
+                      2,
+                      4,
+                      5
+                    ]
+                  }
+                ],
+                "unidad": "miles / ataques",
+                "nota": "Datos de ejemplo para practicar la lectura."
+              },
+              "opciones": [
+                {
+                  "texto": "Suben y bajan juntos, pero eso no prueba que los helados causen los ataques: puede haber una tercera cosa, como el calor del verano",
+                  "correcta": true
+                },
+                {
+                  "texto": "Los helados atraen a los tiburones",
+                  "feedback": "Que dos cosas suban juntas no prueba que una cause la otra. ¿Qué pasa en verano que podría explicar las dos subidas?"
+                },
+                {
+                  "texto": "Si se prohíben los helados, bajarán los ataques",
+                  "feedback": "Esa es una predicción causal y estos datos no la respaldan: los helados no son lo que hace subir los ataques."
+                },
+                {
+                  "texto": "No hay ninguna relación entre las dos",
+                  "feedback": "Sí se ve una relación: las dos líneas suben y bajan casi igual. Lo que no sabemos con estos datos es la causa."
+                }
+              ],
+              "pistas": [
+                "Mira en qué meses están las dos líneas más altas.",
+                "¿Qué otra cosa cambia en esos meses y podría explicar las dos?"
+              ],
+              "explicacion": "Las dos líneas suben juntas (**correlación**), pero el helado no atrae a los tiburones: en verano hace calor, hay más gente en el mar y se vende más helado. Esa **tercera cosa** explica las dos. Es el mismo error del chocolate y los premios Nobel: **coincidir no es causar.**",
+              "tema": "correlacion-no-causa"
             },
             {
               "id": "n3-reto",
@@ -2338,7 +2506,8 @@
     "ampliacion": [
       "Variación relativa (cuánto creció respecto al punto de partida)",
       "Cautela causal: separar un aumento observado de su explicación",
-      "Gráficos de noticiero: puntos porcentuales frente a variación relativa, eje cortado y punto de partida (casos ficticios)."
+      "Gráficos de noticiero: puntos porcentuales frente a variación relativa, eje cortado y punto de partida (casos ficticios).",
+      "Más tipos de gráfico (torta, dispersión, cuadro y bigotes, dos ejes) y ejemplos de correlación sin causa (chocolate y premios Nobel; helados y tiburones)."
     ],
     "temas": [
       {
@@ -2367,6 +2536,15 @@
         "cotidiano": "Si comparas cuántos goles hizo cada jugador del equipo, las barras te muestran de una quién lleva más.",
         "ejemplo": "Huerta ficticia, kilos por variedad en marzo: chonto 30, cherry 20, milano 15 (suman 65). Barras desde cero y con el mes en el título.",
         "enElReto": "Para comparar las categorías de un solo mes, usa barras desde cero y deja claro en el título a qué mes corresponden."
+      },
+      {
+        "id": "tipos-de-grafico",
+        "titulo": "Seis gráficos, seis preguntas",
+        "idea": "El gráfico depende de lo que quieres analizar: no todos los datos sirven para todos los gráficos.",
+        "explicacion": "Primero decide qué quieres saber y después escoge el gráfico. **Líneas:** cómo cambia algo en el tiempo. **Barras:** cuál categoría es mayor. **Torta:** qué parte del total es cada cosa, solo con 2 a 4 partes. **Dispersión:** si dos medidas suben o bajan juntas (un punto por caso). **Cuadro y bigotes (boxplot):** cómo se reparten los valores; la caja es el 50 % del medio, la línea es la mediana y los puntos sueltos son valores extremos. **Barras con línea y dos ejes:** cantidad y porcentaje a la vez; cada eje con su nombre y su escala completa, porque es de los que más engañan. Ningún tipo es el correcto siempre.",
+        "cotidiano": "Es como escoger la herramienta: con un martillo no se atornilla. Si quieres ver cómo cambió algo en el tiempo, líneas; si quieres comparar barrios, barras.",
+        "ejemplo": "Las esperas de Sara mañana a mañana: líneas. Los domicilios de doña Marta por barrio: barras. Cómo pagan sus compras Camilo y Valeria (3 partes): torta. Los salarios por área: cuadro y bigotes. Personas y porcentaje que terminó un curso: barras con línea y dos ejes.",
+        "enElReto": "Antes de abrir tu herramienta, escribe qué quieres analizar (tiempo, categorías, partes de un total, reparto o relación) y escoge el gráfico que lo muestra."
       },
       {
         "id": "escala-honesta",
@@ -2405,23 +2583,29 @@
         "enElReto": "Escribe una conclusión que sí respalden tus tablas y una afirmación causal que todavía no podrías sostener."
       },
       {
+        "id": "correlacion-no-causa",
+        "titulo": "Dos cosas que suben juntas no prueban una causa",
+        "idea": "Que dos cosas coincidan o suban juntas no significa que una cause la otra.",
+        "explicacion": "A veces dos medidas suben y bajan casi igual (**correlación**) sin que una cause la otra: puede haber una **tercera cosa** que explica las dos, o puede ser casualidad. Para afirmar una causa hacen falta otros datos. Por eso, ante dos líneas que suben juntas, pregúntate: ¿qué otra cosa cambia al mismo tiempo?",
+        "cotidiano": "En diciembre se vende más ropa y también hay más gente en los centros comerciales. Los centros comerciales llenos no «causan» las ventas: las dos cosas suben por las fiestas.",
+        "ejemplo": "Un estudio famoso (2012) encontró que los países donde más chocolate se come tienen más premios Nobel, con Suiza arriba en las dos listas: es un ejemplo irónico; el chocolate no da premios Nobel, y pueden influir la riqueza del país y lo que invierte en ciencia. Otro clásico: cuando suben las ventas de helados suben los ataques de tiburón; el helado no atrae tiburones: en verano hace calor, hay más gente en el mar y se vende más helado.",
+        "enElReto": "Si dos líneas suben juntas en tus gráficos, escribe qué otra cosa podría explicar las dos y qué dato necesitarías para saberlo."
+      },
+      {
         "id": "graficos-de-noticiero",
         "titulo": "Gráficos de noticiero: los datos pueden ser ciertos y el gráfico engañar",
         "idea": "Un gráfico puede tener todos los números bien y aun así hacerte creer algo que los números no dicen.",
-        "explicacion": "En noticieros, redes y campañas de todo tipo se ven gráficos sobre **encuestas, salarios o crecimiento de la economía**, y a veces el dibujo cuenta más de lo que dicen las cifras. Los trucos más comunes son cuatro. **1) El eje cortado:** una diferencia pequeña parece enorme. **2) Dibujar el crecimiento en vez del valor:** si algo pasó de 40 % a 60 % y otra cosa de 20 % a 40 %, las dos subieron **20 puntos porcentuales**; pero en proporción la segunda creció **100 %** y la primera **50 %**, y una barra de «crecimiento» hace parecer que la segunda va ganando, cuando la primera sigue adelante (60 % frente a 40 %). **3) Cambiar de medida a mitad del gráfico:** barras en pesos para unos y en porcentaje para otros. **4) Escoger el punto de partida o el periodo** que más conviene. Esto pasa con cualquier tema y desde cualquier opinión: no se trata de creer que alguien es bueno o malo, sino de **mirar el gráfico con ojo crítico**, sea quien sea el que lo muestre.",
+        "explicacion": "En noticieros, redes y campañas de todo tipo se ven gráficos sobre **encuestas, salarios o crecimiento de la economía**, y a veces el gráfico cuenta más de lo que dicen las cifras. Los trucos más comunes son cuatro. **1) El eje cortado:** una diferencia pequeña parece enorme. **2) Un eje distinto en cada gráfico:** si dos candidatos suben de 40 % a 60 %, pero uno se muestra con el eje desde 35 y el otro de 0 a 100, el primero parece un salto enorme y el segundo, un cambio pequeño. **3) Un porcentaje sin la cantidad:** 12 % puede parecer más que 8 %, pero en pesos puede ser menos. **4) Sugerir una causa sin datos que la respalden.** Esto pasa con cualquier tema y desde cualquier opinión: no se trata de creer que alguien es bueno o malo, sino de **mirar el gráfico con ojo crítico**, sea quien sea el que lo muestre.",
         "cotidiano": "Es como cuando alguien dice «¡el pasaje subió un 100 %!» porque pasó de $100 a $200 en una ruta que casi nadie usa, y no dice cuánto cuesta el pasaje normal.",
-        "ejemplo": "Encuesta ficticia en un colegio sobre dos opciones, A y B, para elegir al representante. Enero: A 40 %, B 20 %. Julio: A 60 %, B 40 %. Un gráfico que solo dibuja el crecimiento muestra A en 50 % y B en 100 %: «¡La opción B crece el doble!». Los datos dicen otra cosa: las dos subieron 20 puntos y A sigue adelante.",
+        "ejemplo": "Encuesta de intención de voto entre dos candidatos, de enero a julio. Los dos pasan de 40 % a 60 %. En una noticia, el gráfico de A tiene el eje desde 35 y la barra de julio se ve altísima («¡dispara su intención!»); en otra, el de B va de 0 a 100 y se ve pequeña («sube un poco»). Los datos son los mismos: +20 puntos para cada uno.",
         "enElReto": "Antes de interpretar tus gráficos, pasa la lista «Antes de creerle a un gráfico» y escribe cuál de las preguntas fue la más útil para tu caso.",
         "listaTitulo": "Antes de creerle a un gráfico",
         "lista": [
+          "¿De dónde parte el eje?",
+          "¿Qué mide: una cantidad, un porcentaje o puntos porcentuales?",
+          "¿Con qué se compara?",
           "¿Quién lo hizo y de dónde salen los datos?",
-          "¿Qué mide: una cantidad, un porcentaje o un cambio?",
-          "¿Dónde empieza el eje? ¿Las barras parten de cero?",
-          "¿Desde cuándo y hasta cuándo? ¿Habría otra historia con otro periodo?",
-          "¿Compara cosas comparables, con la misma medida y la misma base?",
-          "¿Dice «puntos» o «por ciento»? ¿Son lo mismo?",
-          "¿Sugiere una causa sin datos que la respalden?",
-          "¿Podría dibujarse distinto con los mismos números? ¿Cómo se vería?"
+          "¿Qué NO dice?"
         ]
       },
       {

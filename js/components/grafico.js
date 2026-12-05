@@ -6,6 +6,7 @@ import { h } from '../util.js';
  *   tipo: 'grafico', forma: 'barras' | 'lineas',
  *   titulo, etiquetas: ['Ene', 'Feb'], series: [{ nombre, valores: [..] }],
  *   ejeDesde: 0 (por defecto) o un número mayor para mostrar un eje recortado a propósito,
+ *   ejeHasta: (opcional) número mínimo hasta donde llega el eje, p. ej. 100 para un porcentaje,
  *   unidad: 'kWh', nota: texto bajo el gráfico, sinValores: true para ocultar los números
  * }
  * Siempre incluye una tabla equivalente para lectores de pantalla.
@@ -28,7 +29,7 @@ export function grafico(g) {
   const series = g.series || [];
   const todos = series.flatMap((x) => x.valores).filter((v) => typeof v === 'number');
   const desde = typeof g.ejeDesde === 'number' ? g.ejeDesde : 0;
-  const maxDato = Math.max(...todos, desde + 1);
+  const maxDato = Math.max(...todos, desde + 1, typeof g.ejeHasta === 'number' ? g.ejeHasta : 0);
   const paso = pasoBonito((maxDato - desde) / 4);
   const hasta = desde + Math.ceil((maxDato - desde) / paso) * paso;
 
