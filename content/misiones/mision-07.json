@@ -2,24 +2,24 @@
   "numero": 7,
   "estado": "proximamente",
   "titulo": "Mi primer tablero",
-  "sesion": "Diseñar un tablero y narrar hallazgos",
-  "habilidad": "Dos indicadores (KPI), dos gráficos y una narrativa; cantidad frente a tasa.",
-  "caso": "Pedidos por WhatsApp del emprendimiento de Juan, agosto a octubre de 2026",
+  "sesion": "Armar un tablero",
+  "habilidad": "Cifras clave, un gráfico por pregunta, filtros y conclusiones; cantidad frente a porcentaje; Excel, Power Query y Power BI.",
+  "caso": "Pedidos por WhatsApp de Juan, del 1 de agosto al 6 de diciembre de 2026",
   "color": "naranja",
   "insignia": {
     "nombre": "Narrador de tableros",
-    "descripcion": "Armas una vista que responde una pregunta: indicadores con unidad y denominador, cantidad separada de la tasa y un relato que no inventa causas.",
+    "descripcion": "Armas una vista que responde una pregunta: cifras clave con unidad y base, cantidad separada del porcentaje, periodos incompletos marcados y unas conclusiones que no inventan causas.",
     "simbolo": "tablero"
   },
   "casoActivo": "cotidiano",
   "casos": {
     "cotidiano": {
-      "nombre": "Cotidiano: pedidos de Juan por WhatsApp",
+      "nombre": "Cotidiano: los pedidos de Juan",
       "titulo": "El tablero de Juan",
-      "caso": "Pedidos por WhatsApp del emprendimiento de Juan, agosto a octubre de 2026",
-      "historia": "Juan, un personaje ficticio, vende comida desde su casa por WhatsApp: empanadas, arepas rellenas y jugos naturales. Unos clientes piden domicilio y otros pasan a recoger. Ya tiene sus pedidos de agosto, septiembre y octubre limpios y resumidos por mes. Ahora quiere verlos en una sola vista para saber cómo le fue, pero no quiere un montón de números: quiere un tablero sencillo que responda una pregunta. Tú le vas a ayudar a armarlo, y a contarlo sin inventar lo que los datos no dicen.",
+      "caso": "Pedidos por WhatsApp de Juan, del 1 de agosto al 6 de diciembre de 2026",
+      "historia": "Juan vende empanadas, arepas rellenas, jugos y combos desde su casa en Belén, y recibe los pedidos por WhatsApp. Es el mismo Juan de la clase 2: sus pedidos ya están limpios. Ahora tiene 446 pedidos, del 1 de agosto al 6 de diciembre de 2026 (diciembre todavía no termina), y quiere verlos en una sola vista: cómo le fue mes a mes, qué parte se canceló y en qué barrio se le caen más pedidos. Tú le vas a ayudar a armar su tablero y a contarlo sin inventar lo que los datos no dicen.",
       "datos": {
-        "titulo": "Pedidos de Juan por mes y modalidad (2026)",
+        "titulo": "Pedidos de Juan por mes (2026)",
         "unidad": [
           "fila",
           "filas"
@@ -27,76 +27,62 @@
         "columnas": [
           "Código",
           "Mes",
-          "Modalidad",
           "Pedidos",
           "Cancelados",
-          "Plata cobrada"
+          "Ventas"
         ],
         "filas": [
           [
             "01",
             "Ago",
-            "Domicilio",
-            "50",
+            "90",
             "9",
-            "$602.000"
+            "$1.320.500"
           ],
           [
             "02",
-            "Ago",
-            "Recoge",
-            "30",
-            "3",
-            "$318.000"
+            "Sep",
+            "100",
+            "8",
+            "$1.461.000"
           ],
           [
             "03",
-            "Sep",
-            "Domicilio",
-            "75",
-            "9",
-            "$1.005.000"
+            "Oct",
+            "110",
+            "11",
+            "$1.841.500"
           ],
           [
             "04",
-            "Sep",
-            "Recoge",
-            "25",
-            "1",
-            "$285.000"
+            "Nov",
+            "120",
+            "6",
+            "$1.763.000"
           ],
           [
             "05",
-            "Oct",
-            "Domicilio",
-            "100",
-            "14",
-            "$1.360.000"
-          ],
-          [
-            "06",
-            "Oct",
-            "Recoge",
-            "25",
-            "1",
-            "$290.000"
+            "Dic (1–6)",
+            "26",
+            "2",
+            "$368.500"
           ]
         ],
         "definiciones": [
-          "Cada **código** identifica un **resumen**: todos los pedidos de un mes con una modalidad. No es un pedido suelto.",
-          "**Mes**: agosto, septiembre u octubre de 2026. **Modalidad**: Domicilio (Juan lo manda a la casa) o Recoge (el cliente pasa por él).",
-          "**Pedidos**: pedidos que llegaron por WhatsApp, **incluidos los cancelados**. **Cancelados**: los que se cancelaron antes de entregarse. Entregados = Pedidos − Cancelados.",
-          "**Plata cobrada**: pesos que pagaron los pedidos **entregados** (los cancelados no pagan). No incluye el valor del domicilio.",
-          "**No hay** datos de clientes, ni del motivo de cada cancelación, ni de qué productos llevaban los pedidos cancelados."
+          "Cada **código** identifica un **resumen**: todos los pedidos de un mes. No es un pedido suelto.",
+          "**Mes**: de agosto a diciembre de 2026. **Diciembre va solo del 1 al 6**: el mes todavía no ha terminado.",
+          "**Pedidos**: los que llegaron por WhatsApp, **incluidos los cancelados**. **Cancelados**: los que se cancelaron antes de entregarse. Entregados = Pedidos − Cancelados.",
+          "**Ventas**: pesos que pagaron los pedidos **entregados** (los cancelados no pagan).",
+          "**No hay** una columna con el motivo de cada cancelación."
         ],
         "aviso": "Datos ficticios, solo para practicar."
       },
       "niveles": [
         {
           "numero": 1,
-          "titulo": "La pregunta y los indicadores",
-          "objetivo": "Leer las filas resumen, elegir la pregunta del tablero y calcular dos indicadores de octubre con unidad y denominador.",
-          "cierre": "Nivel 1 listo: tu tablero ya tiene pregunta y dos indicadores bien rotulados.",
+          "titulo": "La pregunta y las cifras clave",
+          "objetivo": "Leer las filas resumen, elegir la pregunta del tablero y calcular las cifras clave con unidad, periodo y base.",
+          "cierre": "Nivel 1 listo: tu tablero ya tiene pregunta y cifras clave bien rotuladas.",
           "actividades": [
             {
               "id": "n1-toca-fila",
@@ -106,14 +92,13 @@
               "consigna": "Toca una fila de la tabla y escucha lo que nos cuenta. Lee al menos **2 filas** para continuar.",
               "minimo": 2,
               "lecturas": {
-                "01": "La fila 01 resume los pedidos a domicilio de agosto: llegaron 50, se cancelaron 9 y los 41 entregados pagaron $602.000.",
-                "02": "La fila 02 resume los pedidos para recoger de agosto: llegaron 30, se cancelaron 3 y los 27 entregados pagaron $318.000.",
-                "03": "La fila 03 resume los pedidos a domicilio de septiembre: llegaron 75, se cancelaron 9 y los 66 entregados pagaron $1.005.000.",
-                "04": "La fila 04 resume los pedidos para recoger de septiembre: llegaron 25, se canceló 1 y los 24 entregados pagaron $285.000.",
-                "05": "La fila 05 resume los pedidos a domicilio de octubre: llegaron 100, se cancelaron 14 y los 86 entregados pagaron $1.360.000.",
-                "06": "La fila 06 resume los pedidos para recoger de octubre: llegaron 25, se canceló 1 y los 24 entregados pagaron $290.000."
+                "01": "La fila 01 resume los pedidos de agosto: llegaron 90, se cancelaron 9 y los 81 entregados vendieron $1.320.500.",
+                "02": "La fila 02 resume los pedidos de septiembre: llegaron 100, se cancelaron 8 y los 92 entregados vendieron $1.461.000.",
+                "03": "La fila 03 resume los pedidos de octubre: llegaron 110, se cancelaron 11 y los 99 entregados vendieron $1.841.500.",
+                "04": "La fila 04 resume los pedidos de noviembre: llegaron 120, se cancelaron 6 y los 114 entregados vendieron $1.763.000.",
+                "05": "La fila 05 resume diciembre, pero solo del 1 al 6: llegaron 26, se cancelaron 2 y los 24 entregados vendieron $368.500. El mes todavía no termina."
               },
-              "explicacion": "Cada lectura empieza igual: **«resume los pedidos de…»**. Aquí una fila no es un pedido: es un **resumen** de muchos pedidos de un mes y una modalidad.",
+              "explicacion": "Cada lectura empieza igual: **«resume los pedidos de…»**. Aquí una fila no es un pedido: es el **resumen de un mes**. Y la fila 05 es distinta: diciembre **va solo hasta el día 6**.",
               "tema": "tablero"
             },
             {
@@ -126,26 +111,26 @@
               "opciones": [
                 {
                   "texto": "Un pedido",
-                  "feedback": "Cada fila tiene decenas de pedidos adentro: la fila 05 sola tiene 100. Mira la columna Pedidos: ¿una fila puede ser un solo pedido?"
+                  "feedback": "Cada fila tiene decenas de pedidos adentro: la fila 04 sola tiene 120. ¿Una fila puede ser un solo pedido?"
                 },
                 {
                   "texto": "Un cliente",
-                  "feedback": "La tabla no tiene ningún dato de clientes. Mira qué columnas ubican cada fila: Mes y Modalidad."
+                  "feedback": "La tabla no tiene ningún dato de clientes. Mira qué columna ubica cada fila: el Mes."
                 },
                 {
-                  "texto": "Todos los pedidos de un mes con una modalidad",
+                  "texto": "Todos los pedidos de un mes",
                   "correcta": true
                 },
                 {
-                  "texto": "Un producto",
-                  "feedback": "Los productos no aparecen en esta tabla; van en otra, solo de octubre. Aquí cada fila se ubica por Mes y Modalidad."
+                  "texto": "Un barrio",
+                  "feedback": "Los barrios no aparecen en esta tabla. Aquí cada fila se ubica por el Mes."
                 }
               ],
               "pistas": [
                 "Lee la definición del código, debajo de la tabla.",
-                "Mira las columnas Mes y Modalidad: ¿cuántas combinaciones hay?"
+                "Mira la columna Pedidos: ¿cuántos hay en cada fila?"
               ],
-              "explicacion": "Cada fila es un **resumen**: los pedidos de **un mes** con **una modalidad**. Por eso, para saber cuántos pedidos hubo en octubre, hay que **sumar dos filas** (domicilio y recoger).",
+              "explicacion": "Cada fila es un **resumen**: los pedidos de **un mes**. En clase trabajamos con la tabla grande (446 filas, una por pedido); la tabla dinámica hace estos resúmenes por nosotros.",
               "tema": "tablero"
             },
             {
@@ -153,30 +138,29 @@
               "tipo": "seleccion",
               "fase": "entender",
               "titulo": "La pregunta del tablero",
-              "consigna": "Antes de poner gráficos, un tablero necesita **una pregunta**. ¿Cuál de estas le sirve a Juan para armar su tablero con estos datos?",
+              "consigna": "Antes de poner gráficos, un tablero necesita **una pregunta**. ¿Cuál le sirve a Juan?",
               "opciones": [
                 {
-                  "texto": "¿Le está yendo bien al negocio de Juan?",
-                  "feedback": "Es una buena inquietud, pero «bien» no dice qué se mide ni en qué periodo. ¿Bien en pedidos, en plata, en cancelaciones?"
+                  "texto": "¿Le está yendo bien a Juan?",
+                  "feedback": "Es una buena inquietud, pero «bien» no dice qué se mide ni en qué periodo. ¿Bien en pedidos, en ventas, en cancelaciones?"
                 },
                 {
-                  "texto": "¿Cómo cambiaron los pedidos y la proporción de pedidos cancelados de agosto a octubre de 2026, y qué productos concentraron los pedidos entregados en octubre?",
+                  "texto": "¿Cómo le fue a Juan de agosto a diciembre de 2026 y dónde se le caen los pedidos?",
                   "correcta": true
                 },
                 {
-                  "texto": "¿Qué piensan los clientes de las empanadas de Juan?",
-                  "feedback": "Sería muy útil saberlo, pero la tabla no tiene opiniones de clientes. Se necesitaría otra fuente, por ejemplo una encuesta."
+                  "texto": "¿Qué piensan los clientes de las empanadas?",
+                  "feedback": "Sería útil saberlo, pero la tabla no tiene opiniones de clientes. Haría falta otra fuente, por ejemplo una encuesta."
                 },
                 {
-                  "texto": "¿Cuántos pedidos va a tener Juan en diciembre?",
-                  "feedback": "La tabla llega hasta octubre. Con tres meses no se puede asegurar lo que pasará en diciembre: eso sería adivinar, no leer el tablero."
+                  "texto": "¿Cuántos pedidos va a tener Juan en enero?",
+                  "feedback": "La tabla llega hasta el 6 de diciembre. Lo de enero sería adivinar, no leer el tablero."
                 }
               ],
               "pistas": [
-                "Busca la pregunta que dice **qué se mide** y **qué periodo** cubre.",
-                "Revisa que cada parte de la pregunta tenga una columna o una tabla que la responda."
+                "Busca la pregunta que dice **qué periodo** cubre y se puede responder con la tabla."
               ],
-              "explicacion": "La pregunta elegida dice **qué se mide** (pedidos y proporción de cancelados), **qué periodos** (agosto a octubre; productos solo en octubre) y **se responde** con las dos tablas. El tablero es **para Juan**. Con esa pregunta, cada bloque del tablero tiene una tarea.",
+              "explicacion": "La pregunta elegida dice **qué periodo** cubre (agosto a diciembre de 2026) y **qué buscamos** (cómo le fue y dónde se caen los pedidos). En clase se partió en tres: **¿cómo cambiaron los pedidos?**, **¿qué parte se canceló?** y **¿en qué barrio se cancela más?**",
               "tema": "tablero"
             },
             {
@@ -185,205 +169,180 @@
               "multiple": true,
               "fase": "entender",
               "titulo": "¿Se entiende la cifra?",
-              "consigna": "Un KPI (indicador clave) se debe entender solo. **Marca todas las cifras que están bien rotuladas** para el tablero de Juan.",
+              "consigna": "Una cifra clave (KPI) se debe entender sola. **Marca todas las cifras que están bien rotuladas** para el tablero de Juan.",
               "opciones": [
                 {
-                  "texto": "125 pedidos recibidos en octubre de 2026",
+                  "texto": "446 pedidos recibidos del 1 de agosto al 6 de diciembre de 2026",
                   "correcta": true,
-                  "siFalta": "Mira otra vez «125 pedidos recibidos en octubre de 2026»: dice qué se cuenta, cuántos y cuándo."
+                  "siFalta": "Mira otra vez la de 446: dice qué se cuenta, cuántos y de qué periodo."
                 },
                 {
-                  "texto": "12 % de pedidos cancelados en octubre de 2026 (15 de 125)",
+                  "texto": "8,1 % de pedidos cancelados (36 de 446), del 1 de agosto al 6 de diciembre de 2026",
                   "correcta": true,
-                  "siFalta": "Mira otra vez la del 12 %: tiene unidad, periodo y deja ver su denominador (15 de 125)."
+                  "siFalta": "Mira otra vez la del 8,1 %: tiene unidad, periodo y deja ver su base (36 de 446)."
                 },
                 {
-                  "texto": "$1.650.000 cobrados en octubre de 2026 (pedidos entregados)",
+                  "texto": "$6.754.500 en ventas (pedidos entregados), del 1 de agosto al 6 de diciembre de 2026",
                   "correcta": true,
-                  "siFalta": "Mira otra vez la de la plata: dice pesos, mes y de qué pedidos sale."
+                  "siFalta": "Mira otra vez la de las ventas: dice pesos, periodo y de qué pedidos sale."
                 },
                 {
-                  "texto": "125",
-                  "feedback": "«125» solo, ¿125 qué? ¿Pedidos, pesos, clientes? ¿De qué mes? Sin unidad ni periodo, la cifra no se entiende."
+                  "texto": "446",
+                  "feedback": "«446» solo, ¿446 qué? ¿Pedidos, pesos, clientes? ¿De qué periodo? Sin unidad ni periodo, la cifra no se entiende."
                 },
                 {
-                  "texto": "Cancelados: 12",
-                  "feedback": "¿12 pedidos o 12 %? Y ¿de qué mes? En agosto hubo 12 cancelados y en octubre la tasa fue 12 %. Por eso hay que escribir la unidad y el periodo."
+                  "texto": "Cancelados: 8",
+                  "feedback": "¿8 pedidos o 8 %? En septiembre fueron 8 cancelados y también el 8 %. Por eso hay que escribir la unidad y el periodo."
                 }
               ],
-              "explicacion": "Un KPI necesita **unidad**, **periodo** y, si es un porcentaje, **su denominador a la vista**. «Cancelados: 12» es la trampa: el mismo número sirve para una cantidad (12 cancelados en agosto) y para una tasa (12 % en octubre).",
+              "explicacion": "Una cifra clave necesita **unidad**, **periodo** y, si es un porcentaje, **su base a la vista**. «Cancelados: 8» es la trampa: en septiembre el mismo número sirve para una cantidad (8 cancelados) y para un porcentaje (8 %).",
               "tema": "kpi"
             },
             {
-              "id": "n1-pedidos-oct",
+              "id": "n1-pedidos-total",
               "tipo": "seleccion",
               "fase": "aplicar",
-              "titulo": "Primer indicador: pedidos de octubre",
-              "consigna": "¿Cuántos pedidos recibió Juan en **octubre**?",
+              "titulo": "Primera cifra clave: pedidos",
+              "consigna": "¿Cuántos pedidos recibió Juan **del 1 de agosto al 6 de diciembre**?",
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "100",
-                  "feedback": "100 son solo los pedidos a domicilio (fila 05). Octubre tiene dos filas: suma también la de recoger."
+                  "texto": "420",
+                  "feedback": "420 son los pedidos de agosto a noviembre. Faltan los 26 de diciembre (fila 05)."
                 },
                 {
-                  "texto": "110",
-                  "feedback": "110 son los pedidos **entregados** de octubre (125 − 15). La pregunta es por los pedidos **recibidos**, incluidos los cancelados."
+                  "texto": "410",
+                  "feedback": "410 son los pedidos **entregados** (446 − 36). La pregunta es por los pedidos **recibidos**, incluidos los cancelados."
                 },
                 {
-                  "texto": "125",
+                  "texto": "446",
                   "correcta": true
                 },
                 {
-                  "texto": "305",
-                  "feedback": "305 son los pedidos de los tres meses juntos. El indicador es solo de octubre."
+                  "texto": "120",
+                  "feedback": "120 son solo los pedidos de noviembre. La cifra clave es de todo el periodo."
                 }
               ],
               "pistas": [
-                "Octubre está en las filas 05 y 06.",
-                "Suma la columna Pedidos de esas dos filas: 100 + 25."
+                "Suma la columna Pedidos de las cinco filas.",
+                "90 + 100 + 110 + 120 + 26."
               ],
-              "explicacion": "**125 pedidos recibidos en octubre de 2026** (100 a domicilio + 25 para recoger). Fíjate en el rótulo completo: cantidad, unidad y periodo.",
+              "explicacion": "**446 pedidos recibidos del 1 de agosto al 6 de diciembre de 2026** (90 + 100 + 110 + 120 + 26). En la tabla dinámica de la clase es **Cuenta de Pedido**.",
               "tema": "kpi"
             },
             {
-              "id": "n1-tasa-oct",
+              "id": "n1-pct-total",
               "tipo": "seleccion",
               "fase": "aplicar",
-              "titulo": "Segundo indicador: tasa de cancelados",
-              "consigna": "En octubre se cancelaron 14 + 1 = **15** pedidos. ¿Cuál es la **tasa de pedidos cancelados** de octubre?",
+              "titulo": "Segunda cifra clave: % cancelados",
+              "consigna": "En todo el periodo se cancelaron 9 + 8 + 11 + 6 + 2 = **36** pedidos. ¿Qué **porcentaje de pedidos cancelados** va en el tablero?",
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "12 % (15 de 125)",
+                  "texto": "8,1 % (36 de 446)",
                   "correcta": true
                 },
                 {
-                  "texto": "8,3 (125 ÷ 15)",
-                  "feedback": "Dividiste al revés. Pregúntate: ¿qué parte de los pedidos se canceló? Los pedidos recibidos son la base y van abajo: 15 ÷ 125."
+                  "texto": "12,4 (446 ÷ 36)",
+                  "feedback": "Dividiste al revés. ¿Qué parte de los pedidos se canceló? Los pedidos recibidos son la base y van abajo: 36 ÷ 446."
                 },
                 {
-                  "texto": "13,6 % (15 de 110)",
-                  "feedback": "Usaste los entregados como base. Pero los cancelados no están dentro de los entregados: la base son **todos** los pedidos que llegaron (125)."
+                  "texto": "8,8 % (36 de 410)",
+                  "feedback": "Usaste los entregados como base. Los cancelados no están dentro de los entregados: la base son **todos** los pedidos que llegaron (446)."
                 },
                 {
-                  "texto": "15 %",
-                  "feedback": "15 es la **cantidad** de cancelados de octubre, no un porcentaje. Y, por casualidad, 15 % fue la tasa de agosto. Divide 15 entre 125."
+                  "texto": "36 %",
+                  "feedback": "36 es la **cantidad** de cancelados, no un porcentaje. Divide 36 entre 446."
                 }
               ],
               "pistas": [
-                "Tasa = cancelados ÷ pedidos recibidos.",
-                "15 ÷ 125 = 0,12. Multiplica por 100."
+                "% cancelados = cancelados ÷ pedidos recibidos.",
+                "36 ÷ 446 ≈ 0,081. Multiplica por 100."
               ],
-              "explicacion": "**12 % de pedidos cancelados en octubre de 2026 (15 de 125).** De cada 100 pedidos que llegaron, se cancelaron 12. En el tablero, deja ver el **15 de 125** para que cualquiera pueda comprobarlo.",
+              "explicacion": "**8,1 % de pedidos cancelados (36 de 446).** De cada 100 pedidos que llegaron, se cancelaron unos 8. En la tabla dinámica de la clase sale con **Promedio** de «Cancelado (1 = sí)»: si usas Suma, te da 36, que es la cantidad.",
               "tema": "kpi"
             }
           ]
         },
         {
           "numero": 2,
-          "titulo": "Cantidad frente a tasa",
-          "objetivo": "Calcular las tasas de los tres meses y distinguir el cambio en pedidos del cambio en puntos porcentuales.",
+          "titulo": "Cantidad frente a porcentaje",
+          "objetivo": "Calcular el porcentaje de cancelados de cada mes y distinguir el cambio en pedidos del cambio en puntos porcentuales.",
           "cierre": "Nivel 2 listo: ya no confundes cuántos con qué parte.",
           "actividades": [
             {
-              "id": "n2-conteo-cancelados",
-              "tipo": "conteo",
-              "fase": "aplicar",
-              "titulo": "Cancelados de cada mes",
-              "consigna": "Para la línea del tablero necesitas los totales de cada mes. Cuenta los **pedidos cancelados de cada mes**, sumando domicilio y recoger.",
-              "usaDatos": true,
-              "categorias": [
-                "Agosto",
-                "Septiembre",
-                "Octubre"
-              ],
-              "esperado": {
-                "Agosto": 12,
-                "Septiembre": 10,
-                "Octubre": 15
-              },
-              "erroresComunes": [
-                {
-                  "valores": {
-                    "Agosto": 9,
-                    "Septiembre": 9,
-                    "Octubre": 14
-                  },
-                  "mensaje": "Esos son solo los cancelados a domicilio. Cada mes tiene dos filas: suma también la de recoger."
-                },
-                {
-                  "valores": {
-                    "Agosto": 3,
-                    "Septiembre": 1,
-                    "Octubre": 1
-                  },
-                  "mensaje": "Esos son solo los cancelados para recoger. Suma también la fila de domicilio de cada mes."
-                },
-                {
-                  "valores": {
-                    "Agosto": 80,
-                    "Septiembre": 100,
-                    "Octubre": 125
-                  },
-                  "mensaje": "Esos son los pedidos recibidos. Aquí se cuentan solo los **cancelados**."
-                }
-              ],
-              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma la columna Cancelados de las dos filas de ese mes.",
-              "pistas": [
-                "Agosto: filas 01 y 02. Septiembre: 03 y 04. Octubre: 05 y 06.",
-                "Agosto: 9 + 3. Septiembre: 9 + 1. Octubre: 14 + 1."
-              ],
-              "explicacion": "Cancelados: **agosto 12 · septiembre 10 · octubre 15**. Y los pedidos recibidos: 80, 100 y 125. Con esas dos columnas ya puedes calcular las tasas.",
-              "tema": "cantidad-vs-tasa"
-            },
-            {
-              "id": "n2-tasas-mes",
+              "id": "n2-pct-mes",
               "tipo": "completar",
               "fase": "aplicar",
-              "titulo": "La tasa de cada mes",
-              "consigna": "Con los totales de cada mes, calcula **cancelados ÷ pedidos** y elige la tasa correcta para cada espacio.",
+              "titulo": "El % de cancelados de cada mes",
+              "consigna": "Calcula **cancelados ÷ pedidos** de cada mes y elige el porcentaje correcto para cada espacio.",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de domicilio y recoger)",
+                "titulo": "Pedidos de Juan por mes (2026)",
                 "columnas": [
-                  "Mes (2026)",
+                  "Mes",
                   "Pedidos",
                   "Cancelados"
                 ],
                 "filas": [
                   [
                     "Agosto",
-                    "80",
-                    "12"
+                    "90",
+                    "9"
                   ],
                   [
                     "Septiembre",
                     "100",
-                    "10"
+                    "8"
                   ],
                   [
                     "Octubre",
-                    "125",
-                    "15"
+                    "110",
+                    "11"
+                  ],
+                  [
+                    "Noviembre",
+                    "120",
+                    "6"
+                  ],
+                  [
+                    "Diciembre (1 al 6)",
+                    "26",
+                    "2"
                   ]
                 ]
               },
-              "frase": "Tasa de pedidos cancelados: agosto {0}, septiembre {1} y octubre {2}.",
+              "frase": "% de pedidos cancelados: agosto {0}, septiembre {1}, octubre {2} y noviembre {3}.",
               "huecos": [
                 {
                   "opciones": [
                     {
-                      "texto": "15 %",
+                      "texto": "10 %",
                       "correcta": true
                     },
                     {
-                      "texto": "12 %",
-                      "feedback": "12 es la cantidad de cancelados de agosto. Para la tasa, divide 12 entre 80."
+                      "texto": "9 %",
+                      "feedback": "9 es la cantidad de cancelados de agosto. Para el porcentaje, divide 9 entre 90."
                     },
                     {
-                      "texto": "6,7",
-                      "feedback": "Dividiste al revés (80 ÷ 12). Los pedidos son la base: 12 ÷ 80."
+                      "texto": "11 %",
+                      "feedback": "Dividiste 9 entre los 81 entregados. La base son los 90 pedidos que llegaron."
+                    }
+                  ]
+                },
+                {
+                  "opciones": [
+                    {
+                      "texto": "8 %",
+                      "correcta": true
+                    },
+                    {
+                      "texto": "8,7 %",
+                      "feedback": "Dividiste 8 entre los 92 entregados. La base son los 100 pedidos que llegaron."
+                    },
+                    {
+                      "texto": "12,5",
+                      "feedback": "Dividiste al revés (100 ÷ 8). Los pedidos son la base: 8 ÷ 100."
                     }
                   ]
                 },
@@ -394,33 +353,33 @@
                       "correcta": true
                     },
                     {
-                      "texto": "11,1 %",
-                      "feedback": "Dividiste 10 entre los 90 entregados. La base son los 100 pedidos que llegaron."
+                      "texto": "11 %",
+                      "feedback": "11 es la cantidad de cancelados de octubre. Divide 11 entre 110."
                     },
                     {
-                      "texto": "100 %",
-                      "feedback": "100 son los pedidos de septiembre, no una tasa. Divide los 10 cancelados entre 100."
+                      "texto": "11,1 %",
+                      "feedback": "Dividiste entre los 99 entregados. La base son los 110 pedidos recibidos."
                     }
                   ]
                 },
                 {
                   "opciones": [
                     {
-                      "texto": "12 %",
+                      "texto": "5 %",
                       "correcta": true
                     },
                     {
-                      "texto": "15 %",
-                      "feedback": "15 es la cantidad de cancelados de octubre. Divide 15 entre 125."
+                      "texto": "6 %",
+                      "feedback": "6 es la cantidad de cancelados de noviembre. Divide 6 entre 120."
                     },
                     {
-                      "texto": "13,6 %",
-                      "feedback": "Dividiste entre los 110 entregados. La base son los 125 pedidos recibidos."
+                      "texto": "20",
+                      "feedback": "Dividiste al revés (120 ÷ 6). Los pedidos son la base: 6 ÷ 120."
                     }
                   ]
                 }
               ],
-              "explicacion": "Agosto 12 ÷ 80 = **15 %** · septiembre 10 ÷ 100 = **10 %** · octubre 15 ÷ 125 = **12 %**. Ojo con septiembre: «10 cancelados» y «10 %» coinciden en número solo porque hubo justo 100 pedidos.",
+              "explicacion": "Agosto 9 ÷ 90 = **10 %** · septiembre 8 ÷ 100 = **8 %** · octubre 11 ÷ 110 = **10 %** · noviembre 6 ÷ 120 = **5 %**. Ojo: agosto y octubre tienen **el mismo porcentaje** con cantidades distintas (9 y 11).",
               "tema": "cantidad-vs-tasa"
             },
             {
@@ -429,7 +388,7 @@
               "multiple": true,
               "fase": "observar",
               "titulo": "Dos gráficos, dos lecturas",
-              "consigna": "Mira las cantidades y la tasa lado a lado. **Marca todo lo que es cierto.**",
+              "consigna": "Mira las cantidades y el porcentaje lado a lado. **Marca todo lo que es cierto.**",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
@@ -441,85 +400,96 @@
                       "titulo": "Pedidos recibidos y cancelados por mes, 2026",
                       "unidad": "pedidos",
                       "etiquetas": [
-                        "Agosto",
-                        "Septiembre",
-                        "Octubre"
+                        "Ago",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dic (1–6)"
                       ],
                       "series": [
                         {
                           "nombre": "Pedidos recibidos",
                           "valores": [
-                            80,
+                            90,
                             100,
-                            125
+                            110,
+                            120,
+                            26
                           ]
                         },
                         {
                           "nombre": "Cancelados",
                           "valores": [
-                            12,
-                            10,
-                            15
+                            9,
+                            8,
+                            11,
+                            6,
+                            2
                           ]
                         }
                       ],
-                      "nota": "Cantidades: cuántos pedidos, no qué parte."
+                      "nota": "Cantidades: cuántos pedidos, no qué parte. Diciembre va hasta el día 6."
                     }
                   },
                   {
-                    "etiqueta": "Tasa",
+                    "etiqueta": "Porcentaje",
                     "grafico": {
                       "tipo": "grafico",
                       "forma": "lineas",
-                      "titulo": "Pedidos cancelados de cada 100 recibidos, agosto a octubre de 2026",
+                      "titulo": "Pedidos cancelados de cada 100 recibidos, 2026",
                       "unidad": "%",
                       "etiquetas": [
-                        "Agosto",
-                        "Septiembre",
-                        "Octubre"
+                        "Ago",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dic (1–6)"
                       ],
                       "series": [
                         {
-                          "nombre": "Tasa de cancelados",
+                          "nombre": "% cancelados",
                           "valores": [
-                            15,
                             10,
-                            12
+                            8,
+                            10,
+                            5,
+                            7.7
                           ]
                         }
                       ],
                       "ejeDesde": 0,
-                      "nota": "Tasa = cancelados ÷ pedidos del mes. Agosto 12 de 80 · septiembre 10 de 100 · octubre 15 de 125."
+                      "ejeHasta": 12,
+                      "nota": "% cancelados = cancelados ÷ pedidos del mes. Ago 9 de 90 · sep 8 de 100 · oct 11 de 110 · nov 6 de 120 · dic 2 de 26."
                     }
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "Los pedidos cancelados subieron de agosto a octubre (de 12 a 15).",
+                  "texto": "De septiembre a octubre subieron los cancelados (8 → 11) y también el porcentaje (8 % → 10 %).",
                   "correcta": true,
-                  "siFalta": "Mira las barras de cancelados: agosto 12 y octubre 15. ¿Subieron o bajaron?"
+                  "siFalta": "Mira septiembre y octubre en los dos gráficos: ¿qué pasó con cada uno?"
                 },
                 {
-                  "texto": "La tasa de cancelados bajó de agosto a octubre (de 15 % a 12 %).",
+                  "texto": "Agosto y octubre tienen el mismo porcentaje de cancelados (10 %), aunque octubre tuvo más cancelados.",
                   "correcta": true,
-                  "siFalta": "Mira la línea: agosto 15 % y octubre 12 %. ¿Qué pasó con la tasa?"
+                  "siFalta": "Compara agosto y octubre: 9 de 90 y 11 de 110."
                 },
                 {
-                  "texto": "Septiembre tuvo la tasa de cancelados más baja de los tres meses.",
+                  "texto": "Noviembre tuvo el porcentaje de cancelados más bajo (5 %).",
                   "correcta": true,
-                  "siFalta": "Busca el punto más bajo de la línea."
+                  "siFalta": "Busca el punto más bajo de la línea entre agosto y noviembre."
                 },
                 {
-                  "texto": "Como crecieron los pedidos, cada mes se canceló una parte menor.",
-                  "feedback": "Los pedidos sí crecieron cada mes, pero la tasa no bajó cada mes: de septiembre a octubre subió (10 % → 12 %). Más pedidos no garantiza menos cancelaciones."
+                  "texto": "Diciembre fue el mes con menos pedidos: a Juan le está yendo mal.",
+                  "feedback": "Diciembre va **solo hasta el día 6**. Sus 26 pedidos no se comparan con un mes completo."
                 },
                 {
-                  "texto": "Octubre fue el peor mes en todo.",
-                  "feedback": "Octubre tuvo más cancelados en **cantidad** (15), pero en **tasa** agosto estuvo peor (15 % frente a 12 %). «Peor» depende de qué mires."
+                  "texto": "Octubre fue el peor mes en cancelaciones, se mire como se mire.",
+                  "feedback": "En **cantidad** sí (11), pero en **porcentaje** empata con agosto (10 %). «Peor» depende de qué mires."
                 }
               ],
-              "explicacion": "Cantidad y tasa pueden ir en **direcciones distintas**: de agosto a octubre hubo **más cancelados** (12 → 15) pero **una parte menor** de los pedidos se canceló (15 % → 12 %), porque los pedidos crecieron mucho (80 → 125).",
+              "explicacion": "Cantidad y porcentaje no siempre cuentan lo mismo: octubre tuvo **más cancelados** que agosto, pero **la misma parte** de sus pedidos (10 %), porque también tuvo más pedidos. Y un mes incompleto, como diciembre, no se compara en cantidades.",
               "tema": "cantidad-vs-tasa"
             },
             {
@@ -530,27 +500,37 @@
               "consigna": "Para cada frase sobre el tablero de Juan, decide si es cierta.",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de domicilio y recoger)",
+                "titulo": "Pedidos de Juan por mes (2026)",
                 "columnas": [
-                  "Mes (2026)",
+                  "Mes",
                   "Pedidos",
                   "Cancelados"
                 ],
                 "filas": [
                   [
                     "Agosto",
-                    "80",
-                    "12"
+                    "90",
+                    "9"
                   ],
                   [
                     "Septiembre",
                     "100",
-                    "10"
+                    "8"
                   ],
                   [
                     "Octubre",
-                    "125",
-                    "15"
+                    "110",
+                    "11"
+                  ],
+                  [
+                    "Noviembre",
+                    "120",
+                    "6"
+                  ],
+                  [
+                    "Diciembre (1 al 6)",
+                    "26",
+                    "2"
                   ]
                 ]
               },
@@ -560,32 +540,32 @@
               },
               "tarjetas": [
                 {
-                  "texto": "De septiembre a octubre, la tasa de cancelados subió **2 puntos porcentuales** (de 10 % a 12 %).",
+                  "texto": "De septiembre a octubre, el % de cancelados subió **2 puntos porcentuales** (de 8 % a 10 %).",
                   "respuesta": "si",
-                  "explicacion": "12 − 10 = 2. Entre dos tasas, la diferencia se dice en puntos porcentuales."
+                  "explicacion": "10 − 8 = 2. Entre dos porcentajes, la diferencia se dice en puntos porcentuales."
                 },
                 {
                   "texto": "De septiembre a octubre hubo **2 pedidos cancelados más**.",
                   "respuesta": "no",
-                  "explicacion": "Hubo **5** cancelados más (de 10 a 15). El 2 es el cambio de la tasa, en puntos porcentuales, no en pedidos."
+                  "explicacion": "Hubo **3** cancelados más (de 8 a 11). El 2 es el cambio del porcentaje, en puntos porcentuales, no en pedidos."
                 },
                 {
-                  "texto": "En septiembre, «10 cancelados» y «10 % de cancelados» son la misma cifra.",
+                  "texto": "En septiembre, «8 cancelados» y «8 % de cancelados» son la misma cifra.",
                   "respuesta": "no",
-                  "explicacion": "Coinciden en número solo porque septiembre tuvo justo 100 pedidos. Una es una cantidad y la otra una tasa; en octubre ya no coinciden (15 y 12 %)."
+                  "explicacion": "Coinciden en número solo porque septiembre tuvo justo 100 pedidos. Una es una cantidad y la otra un porcentaje; en octubre ya no coinciden (11 y 10 %)."
                 },
                 {
-                  "texto": "Agosto tuvo menos cancelados que octubre, así que en agosto se canceló una parte menor de los pedidos.",
+                  "texto": "Octubre tuvo más cancelados que agosto, así que en octubre se canceló una parte mayor de los pedidos.",
                   "respuesta": "no",
-                  "explicacion": "Agosto tuvo menos cancelados (12 frente a 15), pero también muchos menos pedidos (80). 12 de 80 es 15 %: una parte **mayor** que el 12 % de octubre."
+                  "explicacion": "Octubre tuvo más cancelados (11 frente a 9), pero también más pedidos (110 frente a 90). Los dos meses dan **10 %**: la misma parte."
                 },
                 {
-                  "texto": "Para comparar meses con distinto número de pedidos, la tasa es más justa que la cantidad de cancelados.",
+                  "texto": "Para comparar meses con distinto número de pedidos, el porcentaje es más justo que la cantidad de cancelados.",
                   "respuesta": "si",
-                  "explicacion": "La tasa pone a todos los meses sobre la misma base: de cada 100 pedidos, cuántos se cancelaron."
+                  "explicacion": "El porcentaje pone a todos los meses sobre la misma base: de cada 100 pedidos, cuántos se cancelaron."
                 }
               ],
-              "explicacion": "**Cantidad** responde «¿cuántos?»; **tasa** responde «¿qué parte?». Y el cambio entre dos tasas se dice en **puntos porcentuales**, aparte del cambio en pedidos.",
+              "explicacion": "**Cantidad** responde «¿cuántos?»; **porcentaje** responde «¿qué parte?». Y el cambio entre dos porcentajes se dice en **puntos porcentuales**, aparte del cambio en pedidos.",
               "tema": "puntos-porcentuales"
             },
             {
@@ -596,52 +576,62 @@
               "consigna": "Juan quiere una frase que compare septiembre con octubre. ¿Cuál es la más precisa?",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de domicilio y recoger)",
+                "titulo": "Pedidos de Juan por mes (2026)",
                 "columnas": [
-                  "Mes (2026)",
+                  "Mes",
                   "Pedidos",
                   "Cancelados"
                 ],
                 "filas": [
                   [
                     "Agosto",
-                    "80",
-                    "12"
+                    "90",
+                    "9"
                   ],
                   [
                     "Septiembre",
                     "100",
-                    "10"
+                    "8"
                   ],
                   [
                     "Octubre",
-                    "125",
-                    "15"
+                    "110",
+                    "11"
+                  ],
+                  [
+                    "Noviembre",
+                    "120",
+                    "6"
+                  ],
+                  [
+                    "Diciembre (1 al 6)",
+                    "26",
+                    "2"
                   ]
                 ]
               },
               "opciones": [
                 {
-                  "texto": "De septiembre a octubre la tasa de cancelados subió 2 pedidos.",
-                  "feedback": "Una tasa no se mide en pedidos. Los pedidos cancelados subieron 5 (10 → 15) y la tasa subió 2 puntos porcentuales."
+                  "texto": "De septiembre a octubre el % de cancelados subió 2 pedidos.",
+                  "feedback": "Un porcentaje no se mide en pedidos. Los cancelados subieron 3 (8 → 11) y el porcentaje subió 2 puntos porcentuales."
                 },
                 {
-                  "texto": "De septiembre a octubre hubo 5 cancelados más (10 → 15) y la tasa subió 2 puntos porcentuales (10 % → 12 %).",
+                  "texto": "De septiembre a octubre hubo 3 cancelados más (8 → 11) y el porcentaje subió 2 puntos porcentuales (8 % → 10 %).",
                   "correcta": true
                 },
                 {
                   "texto": "De septiembre a octubre las cancelaciones subieron 2 %.",
-                  "feedback": "Casi. Entre dos tasas la diferencia se dice en **puntos porcentuales**: «2 %» se puede confundir con el 2 % de algo. Y falta decir cuántos pedidos cambiaron."
+                  "feedback": "Casi. Entre dos porcentajes la diferencia se dice en **puntos porcentuales**: «2 %» se confunde con el 2 % de algo. Y falta decir cuántos pedidos cambiaron."
                 },
                 {
-                  "texto": "En octubre a Juan le fue peor porque los clientes ya no confían en él.",
-                  "feedback": "La tabla no dice por qué se cancelaron los pedidos. Esa es una causa supuesta, no un hallazgo. Además, en octubre Juan tuvo más pedidos que nunca."
+                  "texto": "En octubre se cancelaron más porque los clientes ya no confían en Juan.",
+                  "feedback": "La tabla no dice por qué se cancelaron los pedidos. Esa es una causa supuesta, no un hallazgo. Además, en octubre Juan tuvo más pedidos que antes."
                 }
               ],
               "pistas": [
-                "Busca la frase que dice **por separado** el cambio en pedidos y el cambio en la tasa."
+                "Busca la frase que dice **por separado** el cambio en pedidos y el cambio en el porcentaje."
               ],
-              "explicacion": "La frase precisa dice **dos cosas por separado**: el cambio en **cantidad** (+5 cancelados) y el cambio en **tasa** (+2 puntos porcentuales). Así nadie confunde una con otra.",
+              "explicacion": "La frase precisa dice **dos cosas por separado**: el cambio en **cantidad** (+3 cancelados) y el cambio en **porcentaje** (+2 puntos porcentuales). Así nadie confunde una con otra.",
               "tema": "puntos-porcentuales"
             }
           ]
@@ -649,190 +639,277 @@
         {
           "numero": 3,
           "titulo": "Armar el tablero y contarlo",
-          "objetivo": "Decidir qué entra y qué no, reconocer cuándo no hay tasa posible y escribir un relato que separe hallazgo de hipótesis.",
+          "objetivo": "Leer un mes incompleto, comparar barrios con su base, decidir qué entra al tablero, saber qué hace cada herramienta y escribir conclusiones que no inventan causas.",
           "cierre": "Nivel 3 listo: armaste un tablero que responde una pregunta y dice lo que todavía no sabe.",
           "actividades": [
             {
-              "id": "n3-sin-denominador",
+              "id": "n3-diciembre",
               "tipo": "seleccion",
               "fase": "entender",
-              "titulo": "¿Qué producto se cancela más?",
-              "consigna": "Juan tiene otra tabla, solo de **octubre**: los pedidos **entregados** según su producto principal. Juan pregunta: «¿Qué producto se cancela más?». ¿Se puede responder?",
-              "apoyo": [
-                {
-                  "tipo": "tabla",
-                  "titulo": "Octubre de 2026 · pedidos entregados por producto principal",
-                  "columnas": [
-                    "Producto principal",
-                    "Pedidos entregados"
-                  ],
-                  "filas": [
-                    [
-                      "Empanadas",
-                      "50"
-                    ],
-                    [
-                      "Arepas rellenas",
-                      "35"
-                    ],
-                    [
-                      "Jugos naturales",
-                      "25"
-                    ],
-                    [
-                      "Total",
-                      "110"
-                    ]
-                  ]
-                },
-                {
-                  "tipo": "grafico",
-                  "forma": "barras",
-                  "titulo": "Pedidos entregados en octubre de 2026, por producto principal",
-                  "unidad": "pedidos",
-                  "etiquetas": [
-                    "Empanadas",
-                    "Arepas rellenas",
-                    "Jugos naturales"
-                  ],
-                  "series": [
-                    {
-                      "nombre": "Pedidos entregados",
-                      "valores": [
-                        50,
-                        35,
-                        25
-                      ]
-                    }
-                  ],
-                  "nota": "Solo octubre. 50 + 35 + 25 = 110 pedidos entregados. Son cantidades, no tasas."
-                }
-              ],
+              "titulo": "¿Diciembre se puede comparar?",
+              "consigna": "Juan mira la fila 05 y dice: «Diciembre está malísimo: 26 pedidos y $368.500, cuando en noviembre tuve 120». ¿Qué le dices?",
+              "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Sí: las empanadas, 50 de 125 = 40 %.",
-                  "feedback": "50 de 125 mezcla dos tablas: 50 son entregados de empanadas y 125 son todos los pedidos de octubre. Ese 40 % no es una tasa de cancelación de nada."
+                  "texto": "Tiene razón: 26 es mucho menos que 120.",
+                  "feedback": "Mira el periodo: diciembre va solo del 1 al 6. Seis días no se comparan con un mes de 30."
                 },
                 {
-                  "texto": "Sí: 15 cancelados ÷ 50 empanadas = 30 %.",
-                  "feedback": "Los 15 cancelados son de todos los productos juntos: no sabemos cuántos eran de empanadas. Usar ese total para un solo producto da un número sin sentido."
-                },
-                {
-                  "texto": "Sí: los jugos, porque tienen menos pedidos entregados.",
-                  "feedback": "Tener menos entregados no dice cuántos se cancelaron: quizás simplemente se piden menos jugos como producto principal."
-                },
-                {
-                  "texto": "No: los cancelados no dicen qué producto llevaban, así que no hay tasa por producto.",
+                  "texto": "Diciembre va hasta el día 6: sus pedidos y ventas no se comparan con un mes completo. Se deja en el tablero, marcado como incompleto.",
                   "correcta": true
+                },
+                {
+                  "texto": "Hay que borrar diciembre del tablero.",
+                  "feedback": "No hace falta borrarlo: son pedidos reales. Basta con decir, en el título o en una nota, que va hasta el día 6."
+                },
+                {
+                  "texto": "Multiplico 26 por 5 y pongo 130 como los pedidos de diciembre.",
+                  "feedback": "Eso es una **estimación**, no un dato: diciembre puede comportarse distinto (por ejemplo, por las fiestas). Si la haces, dila como estimación, aparte de las cifras reales."
                 }
               ],
               "pistas": [
-                "Para una tasa de cancelación de empanadas necesitas dos cosas: pedidos de empanadas cancelados y pedidos de empanadas recibidos.",
-                "Lee la última definición debajo de la tabla principal."
+                "Lee la definición de **Mes** debajo de la tabla.",
+                "¿Cuántos días tiene la fila 05?"
               ],
-              "explicacion": "**Sin denominador no hay tasa.** Las barras de productos muestran **cantidades** de octubre (50, 35 y 25, que suman 110 entregados) y así hay que decirlo. Si quieres saber qué producto se cancela más, Juan tendría que anotar el producto de cada pedido cancelado.",
-              "tema": "sin-denominador"
+              "explicacion": "Un **periodo incompleto** no se compara en cantidades con uno completo. En el tablero se dice claro: «diciembre va hasta el día 6». Su porcentaje (2 de 26 = 7,7 %) sí se puede mirar, pero con cuidado: la base es pequeña.",
+              "tema": "periodo-incompleto"
+            },
+            {
+              "id": "n3-barrios",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "¿En qué barrio se cancela más?",
+              "consigna": "La tercera pregunta del tablero es **¿en qué barrio se cancela más?** Con esta tabla, ¿qué respondes?",
+              "apoyo": {
+                "tipo": "tabla",
+                "titulo": "Pedidos de Juan por barrio · 1 de agosto al 6 de diciembre de 2026",
+                "columnas": [
+                  "Barrio",
+                  "Pedidos",
+                  "Cancelados"
+                ],
+                "filas": [
+                  [
+                    "Belén",
+                    "118",
+                    "11"
+                  ],
+                  [
+                    "Laureles",
+                    "89",
+                    "4"
+                  ],
+                  [
+                    "Robledo",
+                    "89",
+                    "7"
+                  ],
+                  [
+                    "Castilla",
+                    "75",
+                    "5"
+                  ],
+                  [
+                    "Manrique",
+                    "75",
+                    "9"
+                  ]
+                ]
+              },
+              "opciones": [
+                {
+                  "texto": "Belén, porque tiene 11 cancelados.",
+                  "feedback": "Belén tiene más cancelados, pero también es el barrio con más pedidos (118). 11 de 118 es 9,3 %. ¿Y Manrique?"
+                },
+                {
+                  "texto": "Depende de cómo se mire: Belén tiene más cancelados (11), pero Manrique tiene el porcentaje más alto (9 de 75 = 12 %).",
+                  "correcta": true
+                },
+                {
+                  "texto": "Laureles, porque es el que menos pedidos tiene.",
+                  "feedback": "Laureles tiene 89 pedidos y solo 4 cancelados (4,5 %): es el que **menos** cancela."
+                },
+                {
+                  "texto": "Todos cancelan igual, porque todos tienen pocos cancelados.",
+                  "feedback": "Calcula el porcentaje de cada uno: va de 4,5 % (Laureles) a 12 % (Manrique). No es igual."
+                }
+              ],
+              "pistas": [
+                "Divide cancelados ÷ pedidos en cada barrio.",
+                "Belén 11 ÷ 118 · Manrique 9 ÷ 75."
+              ],
+              "explicacion": "Es la lección de la clase 4 dentro del tablero: **Belén** tiene más cancelados en **cantidad** (11), pero **Manrique** en **porcentaje** (9 de 75 = **12 %**). Para comparar barrios de distinto tamaño, el gráfico del tablero muestra el **% de cancelados por barrio**.",
+              "tema": "cantidad-vs-tasa"
             },
             {
               "id": "n3-que-incluir",
               "tipo": "tarjetas",
               "fase": "aplicar",
               "titulo": "¿Entra o no entra?",
-              "consigna": "La pregunta del tablero es: «¿Cómo cambiaron los pedidos y la proporción de pedidos cancelados de agosto a octubre de 2026, y qué productos concentraron los pedidos entregados en octubre?». Para cada bloque, decide si lo incluyes.",
+              "consigna": "La pregunta del tablero es: «¿Cómo le fue a Juan de agosto a diciembre de 2026 y dónde se le caen los pedidos?». Para cada bloque, decide si lo incluyes.",
               "botones": {
                 "si": "Lo incluyo",
                 "no": "Lo dejo por fuera"
               },
               "tarjetas": [
                 {
-                  "texto": "Dos indicadores de octubre: **125 pedidos** y **12 % cancelados (15 de 125)**.",
+                  "texto": "Cifras clave arriba: **446 pedidos**, **8,1 % cancelados (36 de 446)** y **$6.754.500 en ventas**.",
                   "respuesta": "si",
-                  "explicacion": "Responden la parte de «cómo le fue en octubre», con unidad, periodo y denominador."
+                  "explicacion": "Es lo primero que se lee: el resumen de todo el periodo, con unidad y base."
                 },
                 {
-                  "texto": "Una línea con la **tasa de cancelados** de agosto, septiembre y octubre.",
+                  "texto": "Un gráfico de **pedidos por mes**, con la nota «diciembre va hasta el día 6».",
                   "respuesta": "si",
-                  "explicacion": "Muestra el cambio en la proporción de cancelados mes a mes, con el eje en porcentaje."
+                  "explicacion": "Responde «¿cómo cambiaron los pedidos?», y la nota evita comparar diciembre con un mes completo."
                 },
                 {
-                  "texto": "Barras de **pedidos entregados por producto** en octubre, desde cero.",
+                  "texto": "Un gráfico del **% de cancelados por barrio**.",
                   "respuesta": "si",
-                  "explicacion": "Responde «qué productos concentraron los pedidos entregados en octubre». El título debe decir que es solo octubre."
+                  "explicacion": "Responde «¿en qué barrio se cancela más?» con la base de cada barrio."
                 },
                 {
-                  "texto": "Barras de «**tasa de cancelación por producto**».",
+                  "texto": "**Filtros** (segmentadores) de Mes y Barrio a un lado, que cambian todo el tablero a la vez.",
+                  "respuesta": "si",
+                  "explicacion": "Dejan que Juan mire, por ejemplo, solo noviembre o solo Manrique sin armar otro tablero."
+                },
+                {
+                  "texto": "La tabla completa con los **446 pedidos**, uno por fila.",
                   "respuesta": "no",
-                  "explicacion": "No hay cancelados por producto: ese número no se puede calcular bien. Si lo inventas con el total, engañas al lector."
+                  "explicacion": "Un tablero resume: los 446 pedidos se quedan en su hoja. Si alguien quiere el detalle, lo busca ahí."
                 },
                 {
-                  "texto": "La lista de clientes con su nombre, dirección y celular.",
+                  "texto": "La lista de clientes con su nombre y celular.",
                   "respuesta": "no",
                   "explicacion": "No responde la pregunta y expone datos personales. Usar datos con responsabilidad también es saber qué **no** mostrar."
-                },
-                {
-                  "texto": "La plata cobrada en octubre: **$1.650.000**.",
-                  "respuesta": "no",
-                  "explicacion": "Es una cifra valiosa para Juan, pero esta pregunta es por pedidos y cancelaciones. Si Juan pregunta por la plata, cambia la pregunta y ahí sí entra. Cada bloque responde una parte de la pregunta; si no, sobra."
                 }
               ],
-              "explicacion": "Un tablero no es «todo lo que tengo»: son **pocas piezas** que responden **una pregunta**. Lo que no ayuda a responderla, o lo que expone a personas, se queda por fuera.",
+              "explicacion": "Un tablero no es «todo lo que tengo»: son **cifras clave, gráficos, filtros y conclusiones** que responden **una pregunta**. Lo que no ayuda a responderla, o lo que expone a personas, se queda por fuera.",
               "tema": "tablero"
+            },
+            {
+              "id": "n3-herramientas",
+              "tipo": "emparejar",
+              "fase": "entender",
+              "titulo": "¿Excel, Power Query o Power BI?",
+              "consigna": "En clase armamos el tablero de Juan en Excel y en Power BI. Para cada tarea, toca **dónde se hace**.",
+              "tipos": [
+                {
+                  "id": "excel",
+                  "texto": "Excel",
+                  "ayuda": "la hoja de cálculo: celdas, fórmulas, limpiar a mano"
+                },
+                {
+                  "id": "powerquery",
+                  "texto": "Power Query",
+                  "ayuda": "el ETL: traer los datos y dejarlos listos"
+                },
+                {
+                  "id": "powerbi",
+                  "texto": "Power BI",
+                  "ayuda": "el modelo y el tablero: relaciones, medidas y visuales"
+                }
+              ],
+              "pares": [
+                {
+                  "item": "Escribir =SUMA() en una celda para sumar las ventas.",
+                  "correcto": "excel",
+                  "feedback": "Fórmulas en celdas: eso es la hoja de cálculo, Excel."
+                },
+                {
+                  "item": "Corregir a mano un barrio mal escrito, como hicimos en la clase 2.",
+                  "correcto": "excel",
+                  "feedback": "Limpiar a mano, celda por celda, es trabajo de Excel. Power Query hace lo mismo, pero grabando los pasos."
+                },
+                {
+                  "item": "Traer TablaPedidos desde el Excel y revisar que «Fecha» sea fecha.",
+                  "correcto": "powerquery",
+                  "feedback": "Traer (extraer) y revisar tipos (transformar) es el ETL: Power Query."
+                },
+                {
+                  "item": "Crear la columna «N.º mes» para que los meses no salgan en orden alfabético.",
+                  "correcto": "powerquery",
+                  "feedback": "Es una columna nueva antes de cargar los datos: Power Query. Power BI la usa después para ordenar los meses."
+                },
+                {
+                  "item": "Crear la medida «% cancelados» y ponerla en una tarjeta del tablero.",
+                  "correcto": "powerbi",
+                  "feedback": "Medidas, tarjetas y gráficos: eso es Power BI."
+                }
+              ],
+              "pistas": [
+                "Si se trata de celdas y fórmulas, es Excel.",
+                "Si se trata de traer y preparar los datos, es Power Query.",
+                "Si se trata de medidas y visuales del tablero, es Power BI."
+              ],
+              "explicacion": "**Excel** es la hoja de cálculo. **Power Query** hace el **ETL**: extrae los datos, los transforma (limpia) y los carga listos. **Power BI** está hecho para el tablero: une tablas, calcula medidas y dibuja los gráficos. Por eso, con «Actualizar», los pedidos nuevos aparecen solos en el tablero.",
+              "tema": "power-query-etl"
             },
             {
               "id": "n3-relato",
               "tipo": "emparejar",
               "fase": "entender",
               "titulo": "Hallazgo, hipótesis o pregunta",
-              "consigna": "Este es el tablero de Juan. Para cada frase que alguien propuso para el texto, toca qué tipo de frase es.",
+              "consigna": "Este es el tablero de Juan. Para cada frase que alguien propuso para las conclusiones, toca qué tipo de frase es.",
               "apoyo": [
                 {
                   "tipo": "texto",
-                  "texto": "**Tablero de los pedidos de Juan · agosto a octubre de 2026.** Indicadores de octubre: **125 pedidos** recibidos · **12 % de pedidos cancelados** (15 de 125)."
+                  "texto": "**Los pedidos de Juan · 1 de agosto al 6 de diciembre de 2026.** Cifras clave: **446 pedidos** · **8,1 % cancelados** (36 de 446) · **$6.754.500 en ventas**."
                 },
                 {
                   "tipo": "grafico",
                   "forma": "lineas",
-                  "titulo": "Pedidos cancelados de cada 100 recibidos, agosto a octubre de 2026",
+                  "titulo": "Pedidos cancelados de cada 100 recibidos, 2026",
                   "unidad": "%",
                   "etiquetas": [
-                    "Agosto",
-                    "Septiembre",
-                    "Octubre"
+                    "Ago",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dic (1–6)"
                   ],
                   "series": [
                     {
-                      "nombre": "Tasa de cancelados",
+                      "nombre": "% cancelados",
                       "valores": [
-                        15,
                         10,
+                        8,
+                        10,
+                        5,
+                        7.7
+                      ]
+                    }
+                  ],
+                  "ejeDesde": 0,
+                  "ejeHasta": 12,
+                  "nota": "% cancelados = cancelados ÷ pedidos del mes. Ago 9 de 90 · sep 8 de 100 · oct 11 de 110 · nov 6 de 120 · dic 2 de 26."
+                },
+                {
+                  "tipo": "grafico",
+                  "forma": "barras",
+                  "titulo": "% de pedidos cancelados por barrio, 1 ago – 6 dic 2026",
+                  "unidad": "%",
+                  "etiquetas": [
+                    "Belén",
+                    "Laureles",
+                    "Robledo",
+                    "Castilla",
+                    "Manrique"
+                  ],
+                  "series": [
+                    {
+                      "nombre": "% cancelados",
+                      "valores": [
+                        9.3,
+                        4.5,
+                        7.9,
+                        6.7,
                         12
                       ]
                     }
                   ],
                   "ejeDesde": 0,
-                  "nota": "Tasa = cancelados ÷ pedidos del mes. Agosto 12 de 80 · septiembre 10 de 100 · octubre 15 de 125."
-                },
-                {
-                  "tipo": "grafico",
-                  "forma": "barras",
-                  "titulo": "Pedidos entregados en octubre de 2026, por producto principal",
-                  "unidad": "pedidos",
-                  "etiquetas": [
-                    "Empanadas",
-                    "Arepas rellenas",
-                    "Jugos naturales"
-                  ],
-                  "series": [
-                    {
-                      "nombre": "Pedidos entregados",
-                      "valores": [
-                        50,
-                        35,
-                        25
-                      ]
-                    }
-                  ],
-                  "nota": "Solo octubre. 50 + 35 + 25 = 110 pedidos entregados. Son cantidades, no tasas."
+                  "ejeHasta": 14,
+                  "nota": "Belén 11 de 118 · Laureles 4 de 89 · Robledo 7 de 89 · Castilla 5 de 75 · Manrique 9 de 75."
                 }
               ],
               "tipos": [
@@ -859,36 +936,36 @@
               ],
               "pares": [
                 {
-                  "item": "«En octubre se cancelaron 15 de 125 pedidos (12 %), 2 puntos porcentuales más que en septiembre.»",
+                  "item": "«En noviembre se cancelaron 6 de 120 pedidos (5 %), el porcentaje más bajo de agosto a noviembre.»",
                   "correcto": "hallazgo",
-                  "feedback": "Dice lo que muestran las tablas, con cifras que se pueden comprobar: es un hallazgo."
+                  "feedback": "Dice lo que muestran los datos, con cifras que se pueden comprobar: es un hallazgo."
                 },
                 {
-                  "item": "«Los clientes cancelaron porque los domicilios llegaron tarde.»",
+                  "item": "«En noviembre se cancelaron menos porque Juan consiguió un domiciliario más rápido.»",
                   "correcto": "hipotesis",
-                  "feedback": "La tabla no tiene horas de entrega ni motivos de cancelación. Puede ser verdad, pero todavía es una suposición: una hipótesis."
+                  "feedback": "La tabla no dice por qué bajaron. Puede ser verdad, pero todavía es una suposición: una hipótesis."
                 },
                 {
-                  "item": "«Revisar con Juan qué pasó con los pedidos cancelados de octubre antes de cambiar algo.»",
+                  "item": "«Revisar diciembre completo antes de decir si la mejora de noviembre se mantiene.»",
                   "correcto": "recomendacion",
-                  "feedback": "Propone qué revisar, sin culpar a nadie ni dar una causa por segura: es una recomendación prudente."
+                  "feedback": "Propone qué revisar, sin dar una causa por segura: es una recomendación prudente."
                 },
                 {
-                  "item": "«¿Por qué se cancelan los pedidos? Haría falta anotar el motivo de cada cancelación.»",
+                  "item": "«¿Por qué se cancelan más pedidos en Manrique? Haría falta anotar el motivo de cada cancelación.»",
                   "correcto": "pendiente",
                   "feedback": "Pide datos que la tabla no tiene: es una pregunta pendiente."
                 },
                 {
-                  "item": "«En octubre, las empanadas fueron el producto principal en 50 de los 110 pedidos entregados.»",
+                  "item": "«Manrique tiene el porcentaje de cancelados más alto: 9 de 75 pedidos (12 %).»",
                   "correcto": "hallazgo",
-                  "feedback": "Sale directo de la tabla de productos de octubre, con cifras: es un hallazgo."
+                  "feedback": "Sale directo de la tabla por barrio, con cifras: es un hallazgo."
                 }
               ],
               "pistas": [
                 "Pregúntate: ¿esta frase se puede comprobar con las tablas?",
                 "Si da una causa que la tabla no muestra, es una hipótesis."
               ],
-              "explicacion": "Un buen texto de tablero tiene un **hallazgo** con cifras, una **recomendación prudente** y una **pregunta pendiente**. Las hipótesis no se esconden: se convierten en preguntas para investigar.",
+              "explicacion": "Unas buenas conclusiones tienen un **hallazgo** con cifras, una **recomendación prudente** y una **pregunta pendiente**. Las hipótesis no se esconden: se convierten en preguntas para investigar.",
               "tema": "hallazgo-hipotesis-limite"
             },
             {
@@ -896,58 +973,60 @@
               "tipo": "constructor",
               "fase": "aplicar",
               "titulo": "El reto: el tablero de Juan",
-              "consigna": "Prepara un tablero de una sola vista para Juan. Debe mostrar **dos indicadores de octubre**, la **tendencia mensual de la tasa de cancelados** y la **distribución de pedidos entregados por producto en octubre**. Añade un texto corto que ayude a leerlo y diga lo que todavía no se puede concluir.",
+              "consigna": "Prepara el tablero de Juan en una sola vista: **cifras clave** arriba, **gráficos** que respondan las tres preguntas, **filtros** a un lado y unas **conclusiones** cortas que digan lo que todavía no se puede concluir.",
               "pasos": [
                 {
                   "clave": "pregunta",
-                  "titulo": "1 · Mi pregunta, para quién es y qué periodos usa",
-                  "ayuda": "Escribe la pregunta, para quién es el tablero y qué meses cubre cada bloque.",
+                  "titulo": "1 · Mi pregunta y el periodo",
+                  "ayuda": "Escribe la pregunta del tablero, para quién es y qué periodo cubre.",
                   "pistas": [
                     "El tablero es para Juan.",
-                    "La línea usa agosto a octubre de 2026; los indicadores y las barras, solo octubre."
+                    "Periodo: 1 de agosto al 6 de diciembre de 2026 (diciembre incompleto)."
                   ]
                 },
                 {
                   "clave": "indicadores",
-                  "titulo": "2 · Mis dos indicadores",
-                  "ayuda": "Cada uno con **unidad**, **periodo** y, si es porcentaje, su **denominador** a la vista. Puedes marcar las filas que usaste.",
+                  "titulo": "2 · Mis cifras clave",
+                  "ayuda": "Cada una con **unidad**, **periodo** y, si es porcentaje, su **base** a la vista. Puedes marcar las filas que usaste.",
                   "pistas": [
-                    "Octubre está en las filas 05 y 06.",
-                    "Pedidos: 100 + 25. Cancelados: 14 + 1.",
-                    "Tasa: 15 ÷ 125 = 0,12 → 12 %. Escribe «15 de 125» al lado."
+                    "Pedidos: suma las cinco filas (446).",
+                    "Cancelados: 36. % cancelados: 36 ÷ 446 → 8,1 %.",
+                    "Ventas: suma la columna Ventas ($6.754.500)."
                   ],
                   "permiteFilas": true
                 },
                 {
                   "clave": "graficos",
-                  "titulo": "3 · Mis dos gráficos",
-                  "ayuda": "Describe cada gráfico: tipo, título con periodo, qué va en cada eje y desde dónde arranca.",
+                  "titulo": "3 · Mis gráficos y filtros",
+                  "ayuda": "Un gráfico por pregunta: tipo, título con periodo y qué va en cada eje. Y qué filtros pones a un lado.",
                   "pistas": [
-                    "Línea: tasa de cancelados por mes (15 %, 10 %, 12 %), con el eje en porcentaje.",
-                    "Barras: pedidos entregados por producto en octubre (50, 35, 25), desde cero. Son cantidades, no tasas."
+                    "Pedidos por mes (columnas o línea), con diciembre marcado como incompleto.",
+                    "% de cancelados por mes, con el eje en porcentaje.",
+                    "% de cancelados por barrio (barras desde cero).",
+                    "Filtros: Mes y Barrio."
                   ]
                 },
                 {
                   "clave": "relato",
-                  "titulo": "4 · Hallazgo, recomendación y pregunta pendiente",
-                  "ayuda": "Tres frases cortas. Agrega la fuente (ficticia) y una limitación.",
+                  "titulo": "4 · Mis conclusiones",
+                  "ayuda": "Tres frases cortas: hallazgo, recomendación y pregunta pendiente. Agrega una limitación.",
                   "pistas": [
-                    "Hallazgo: una frase con cifras que se pueda comprobar en las tablas.",
+                    "Hallazgo: una frase con cifras que se pueda comprobar.",
                     "Recomendación: qué revisar, sin culpar a nadie.",
                     "Pregunta pendiente: algo que necesita datos nuevos, como el motivo de las cancelaciones."
                   ]
                 }
               ],
               "verificacion": [
-                "Mi pregunta dice para quién es el tablero y qué periodos usa.",
-                "Cada indicador tiene unidad, periodo y, si es tasa, su denominador.",
-                "La línea muestra tasas (%) y las barras muestran cantidades desde cero.",
-                "No calculé una tasa por producto.",
-                "Mi texto separa hallazgo, recomendación y pregunta pendiente, sin culpar a nadie.",
-                "Texto y gráficos hablan del mismo periodo, y anoté la fuente y una limitación."
+                "Mi pregunta dice para quién es el tablero y qué periodo cubre.",
+                "Cada cifra clave tiene unidad, periodo y, si es porcentaje, su base.",
+                "Separé cantidades de porcentajes, y comparé los barrios con su porcentaje.",
+                "Diciembre está marcado como incompleto y no lo comparé en cantidades.",
+                "Los filtros cambian todo el tablero a la vez.",
+                "Mis conclusiones separan hallazgo, recomendación y pregunta pendiente, sin culpar a nadie."
               ],
-              "ejemplo": "«Pregunta: ¿cómo cambiaron los pedidos y la proporción de cancelados de agosto a octubre de 2026, y qué productos concentraron los pedidos entregados en octubre? Tablero para Juan. Indicadores de octubre (filas 05 y 06): **125 pedidos recibidos** y **12 % de pedidos cancelados (15 de 125)**. Gráfico 1: línea «Pedidos cancelados de cada 100 recibidos, agosto a octubre de 2026», con 15 %, 10 % y 12 %. Gráfico 2: barras desde cero «Pedidos entregados en octubre de 2026 por producto principal»: empanadas 50, arepas rellenas 35, jugos naturales 25 (total 110). Hallazgo: los pedidos crecieron de 80 a 125; la tasa de cancelados bajó de agosto a septiembre y en octubre subió 2 puntos porcentuales (5 cancelados más). Recomendación: revisar con Juan qué pasó con los cancelados de octubre antes de cambiar algo. Pregunta pendiente: ¿por qué se cancelan? Haría falta anotar el motivo. Fuente: registro ficticio de pedidos de Juan. Limitación: no hay cancelados por producto, así que las barras no dicen qué producto se cancela más.»",
-              "explicacion": "No se busca un tablero bonito: se busca uno que **otra persona pueda leer y comprobar** desde las tablas.",
+              "ejemplo": "«Pregunta: ¿cómo le fue a Juan de agosto a diciembre de 2026 y dónde se le caen los pedidos? Tablero para Juan, del 1 de agosto al 6 de diciembre (diciembre va hasta el día 6). Cifras clave: **446 pedidos**, **8,1 % cancelados (36 de 446)** y **$6.754.500 en ventas**. Gráfico 1: pedidos por mes (90, 100, 110, 120 y 26, con «dic va hasta el día 6»). Gráfico 2: % de cancelados por mes (10 %, 8 %, 10 %, 5 %, 7,7 %). Gráfico 3: % de cancelados por barrio, desde cero (Manrique 12 %, el más alto). Filtros: Mes y Barrio. Hallazgo: los pedidos subieron hasta noviembre y en noviembre los cancelados bajaron a 5 % (6 de 120). Belén tiene más cancelados (11), pero Manrique el porcentaje más alto (12 %). Recomendación: revisar diciembre completo antes de decir que la mejora se mantiene. Pregunta pendiente: ¿por qué se cancelan los pedidos? Haría falta anotar el motivo. Limitación: diciembre va hasta el día 6.»",
+              "explicacion": "No se busca un tablero bonito: se busca uno que **otra persona pueda leer y comprobar**.",
               "tema": "hallazgo-hipotesis-limite"
             },
             {
@@ -966,7 +1045,7 @@
                   "inicio": "Todavía necesitamos averiguar…"
                 }
               ],
-              "explicacion": "El procedimiento en una línea: **pregunta y periodo → indicadores con unidad y denominador → cantidad y tasa por separado → gráficos que responden → relato con límites.**"
+              "explicacion": "El procedimiento en una línea: **pregunta y periodo → cifras clave con unidad y base → cantidad y porcentaje por separado → un gráfico por pregunta → filtros → conclusiones con límites.**"
             }
           ]
         }
@@ -974,112 +1053,102 @@
       "conceptos": [
         {
           "termino": "Tablero",
-          "definicion": "Una sola vista con pocos indicadores, gráficos y un texto corto que responden **una pregunta**.",
-          "ejemplo": "El tablero de Juan: dos indicadores de octubre, una línea de tasas y barras por producto."
+          "definicion": "Una sola vista con cifras clave, gráficos, filtros y unas conclusiones cortas que responden **una pregunta**.",
+          "ejemplo": "El tablero de Juan: tres cifras clave, un gráfico por pregunta y filtros de Mes y Barrio."
         },
         {
-          "termino": "Indicador clave (KPI)",
-          "definicion": "Una cifra importante para la pregunta, con unidad, periodo y, si es porcentaje, su denominador.",
-          "ejemplo": "«12 % de pedidos cancelados en octubre de 2026 (15 de 125)»."
+          "termino": "Cifra clave (KPI)",
+          "definicion": "Una cifra importante para la pregunta, con unidad, periodo y, si es porcentaje, su base.",
+          "ejemplo": "«8,1 % de pedidos cancelados (36 de 446), 1 ago – 6 dic 2026»."
+        },
+        {
+          "termino": "Filtro (segmentador)",
+          "definicion": "Un botón del tablero que cambia todas las cifras y gráficos a la vez.",
+          "ejemplo": "Al tocar «Manrique», todo el tablero muestra solo los pedidos de Manrique."
         },
         {
           "termino": "Cantidad",
           "definicion": "Cuántos hubo. Responde «¿cuántos?».",
-          "ejemplo": "15 pedidos cancelados en octubre."
+          "ejemplo": "11 pedidos cancelados en Belén."
         },
         {
-          "termino": "Tasa",
+          "termino": "Porcentaje",
           "definicion": "Qué parte del total: la parte ÷ la base. Responde «¿de cada 100, cuántos?».",
-          "ejemplo": "15 ÷ 125 = 12 % de pedidos cancelados."
-        },
-        {
-          "termino": "Denominador",
-          "definicion": "La base de una tasa: va abajo en la división.",
-          "ejemplo": "Para los cancelados, la base son los 125 pedidos recibidos, no los 110 entregados."
+          "ejemplo": "Manrique: 9 ÷ 75 = 12 % de pedidos cancelados."
         },
         {
           "termino": "Puntos porcentuales",
-          "definicion": "La diferencia entre dos tasas.",
-          "ejemplo": "De 10 % a 12 % hay 2 puntos porcentuales, aunque fueron 5 cancelados más."
+          "definicion": "La diferencia entre dos porcentajes.",
+          "ejemplo": "De 8 % a 10 % hay 2 puntos porcentuales, aunque fueron 3 cancelados más."
         },
         {
-          "termino": "Sin denominador no hay tasa",
-          "definicion": "Si no tienes la base de una categoría, solo puedes mostrar cantidades.",
-          "ejemplo": "No hay cancelados por producto: las barras por producto son cantidades."
+          "termino": "Periodo incompleto",
+          "definicion": "Un periodo que todavía no termina: no se compara en cantidades con uno completo.",
+          "ejemplo": "Diciembre va hasta el día 6: 26 pedidos no se comparan con los 120 de noviembre."
         },
         {
-          "termino": "Hallazgo e hipótesis",
-          "definicion": "El hallazgo es lo que muestran los datos; la hipótesis, una posible causa aún sin comprobar.",
-          "ejemplo": "Hallazgo: «la tasa subió 2 puntos». Hipótesis: «los domicilios llegaron tarde»."
+          "termino": "Power Query (ETL)",
+          "definicion": "La herramienta que **extrae** los datos, los **transforma** (limpia) y los **carga** listos, y repite los pasos con «Actualizar».",
+          "ejemplo": "Trae TablaPedidos del Excel y le agrega la columna «N.º mes»."
         }
       ],
-      "fraseClave": "Un tablero responde una pregunta: cada cifra con su unidad, su periodo y su denominador, y un texto que no inventa causas.",
+      "fraseClave": "Un tablero responde una pregunta: cifras clave con unidad, periodo y base, un gráfico por pregunta, filtros que cambian todo y conclusiones que no inventan causas.",
       "paraLlevar": {
-        "consigna": "Prepara un tablero de una sola vista para Juan: dos indicadores de octubre, la tendencia mensual de la tasa de cancelados y la distribución de pedidos entregados por producto en octubre, con un texto corto que diga lo que todavía no se puede concluir.",
+        "consigna": "Arma el tablero de Juan en una sola vista: cifras clave, un gráfico para cada pregunta, filtros a un lado y unas conclusiones que digan lo que todavía no se puede concluir.",
         "pasos": [
-          "Escribe la pregunta, para quién es el tablero y qué periodos usa.",
-          "Calcula y rotula dos indicadores de octubre con unidad, periodo y denominador.",
-          "Haz una línea de la tasa de cancelados por mes, con el eje en porcentaje.",
-          "Haz barras de pedidos entregados por producto en octubre, desde cero (cantidades, no tasas).",
-          "Escribe un hallazgo con cifras, una recomendación prudente y una pregunta pendiente, con fuente y una limitación."
+          "Escribe la pregunta, para quién es el tablero y qué periodo cubre.",
+          "Calcula y rotula las cifras clave con unidad, periodo y base.",
+          "Haz un gráfico por pregunta: pedidos por mes, % de cancelados por mes y % de cancelados por barrio.",
+          "Pon filtros de Mes y Barrio, y marca diciembre como incompleto.",
+          "Escribe un hallazgo con cifras, una recomendación prudente y una pregunta pendiente, con una limitación."
         ],
         "lupa": [
           "Dice para quién es y qué periodo cubre.",
-          "Se responde con indicadores que tienen unidad y denominador.",
-          "Separa cantidades de tasas.",
+          "Las cifras clave tienen unidad y base.",
+          "Separa cantidades de porcentajes.",
           "Dice qué no se puede concluir todavía."
         ]
       },
       "enClase": [
         {
           "tipo": "texto",
-          "texto": "En clase usamos los **185 pedidos** de Juan, uno por fila. Con esa tabla agosto da **16 %** (8 de 50); aquí da 15 %. Septiembre (10 %) y octubre (12 %) dan igual en las dos. Lo que se repite: de agosto a octubre los cancelados **suben** y la tasa **baja**. Cantidad y tasa no son lo mismo."
+          "texto": "En clase usamos la tabla grande: **446 pedidos**, uno por fila, con fecha, producto, barrio, medio de pago y tiempo de entrega. Las cifras de esta misión son **las mismas** de la clase: aquí solo vienen resumidas por mes. Armamos el tablero en **Excel** (tablas dinámicas, gráficos dinámicos y segmentadores) y en **Power BI** (Power Query, medidas y visuales)."
         },
         {
           "tipo": "tabla",
-          "titulo": "Resumen de la tabla grande de la clase (185 pedidos)",
+          "titulo": "Las cifras clave de la clase (sin filtros)",
           "columnas": [
-            "Mes",
-            "Pedidos",
-            "Cancelados",
-            "Tasa de cancelados"
+            "Cifra",
+            "Valor"
           ],
           "filas": [
             [
-              "Agosto",
-              "50",
-              "8",
-              "16 %"
+              "Pedidos",
+              "446"
             ],
             [
-              "Septiembre",
-              "60",
-              "6",
-              "10 %"
+              "Cancelados",
+              "36 (8,1 %)"
             ],
             [
-              "Octubre",
-              "75",
-              "9",
-              "12 %"
+              "Ventas",
+              "$6.754.500"
             ],
             [
-              "3 meses",
-              "185",
-              "23",
-              "12,4 %"
+              "Promedio por pedido",
+              "$16.474 (ventas ÷ 410 entregados)"
             ]
           ]
         }
       ]
     },
     "guia": {
-      "nombre": "Guía oficial: biblioteca, 3 meses",
-      "titulo": "El tablero de la biblioteca",
-      "caso": "Talleres de alfabetización digital de una biblioteca, julio a septiembre de 2026",
-      "historia": "La coordinación de una biblioteca, ficticia, ofrece talleres de alfabetización digital en la mañana y en la tarde. Anotó cuántas personas se inscribieron y cuántas asistieron de julio a septiembre, y aparte, las asistencias de septiembre por tema. Quiere revisar cómo le fue antes de ajustar la convocatoria, y necesita una sola vista que responda una pregunta. Tú le vas a ayudar a armar ese tablero, y a contarlo sin culpar a nadie ni inventar causas.",
+      "nombre": "Reto: las cuentas de Camilo y Valeria",
+      "titulo": "El tablero de Camilo y Valeria",
+      "caso": "Gastos e ingresos de Camilo y Valeria, del 1 de julio al 6 de diciembre de 2026",
+      "historia": "Camilo y Valeria son la pareja de la clase 5, la de las compras del cuaderno. Entre los dos sueldos les entran **$4.500.000 al mes** (Camilo $2.000.000 y Valeria $2.500.000), y siguen anotando cada compra: 303 compras del 1 de julio al 6 de diciembre de 2026. Quieren saber en qué se les va la plata, cuánto les queda cada mes y si les alcanza para el viaje a Santa Marta, que cuesta **$2.400.000**. Tú les vas a armar el tablero, sin culpar a ninguno de los dos.",
       "datos": {
-        "titulo": "Talleres de la biblioteca por mes y jornada (2026)",
+        "titulo": "Las cuentas de Camilo y Valeria por mes (2026)",
         "unidad": [
           "fila",
           "filas"
@@ -1087,69 +1156,76 @@
         "columnas": [
           "Código",
           "Mes",
-          "Jornada",
-          "Inscritos",
-          "Asistentes"
+          "Compras",
+          "No planeadas",
+          "Ingreso",
+          "Gastos"
         ],
         "filas": [
           [
             "01",
             "Jul",
-            "Mañana",
-            "40",
-            "30"
+            "58",
+            "17",
+            "$4.500.000",
+            "$3.688.100"
           ],
           [
             "02",
-            "Jul",
-            "Tarde",
-            "40",
-            "26"
+            "Ago",
+            "62",
+            "24",
+            "$4.500.000",
+            "$4.184.900"
           ],
           [
             "03",
-            "Ago",
-            "Mañana",
-            "50",
-            "42"
+            "Sep",
+            "59",
+            "18",
+            "$4.500.000",
+            "$3.890.000"
           ],
           [
             "04",
-            "Ago",
-            "Tarde",
-            "40",
-            "30"
+            "Oct",
+            "61",
+            "21",
+            "$4.500.000",
+            "$4.206.200"
           ],
           [
             "05",
-            "Sep",
-            "Mañana",
-            "50",
-            "38"
+            "Nov",
+            "51",
+            "9",
+            "$4.500.000",
+            "$3.519.300"
           ],
           [
             "06",
-            "Sep",
-            "Tarde",
-            "50",
-            "32"
+            "Dic (1–6)",
+            "12",
+            "2",
+            "$4.500.000",
+            "$2.432.800"
           ]
         ],
         "definiciones": [
-          "Cada **código** identifica un **resumen**: los talleres de un mes en una jornada. No es una persona ni un taller suelto.",
-          "**Mes**: julio, agosto o septiembre de 2026. **Jornada**: Mañana o Tarde. Todas las filas son del mismo programa de alfabetización digital.",
-          "**Inscritos**: personas inscritas ese mes en esa jornada. **Asistentes**: cuántas de ellas asistieron.",
-          "Las cifras **no identifican personas**: no se sabe si alguien se inscribió en varios meses.",
-          "Hay una tabla aparte, **solo de septiembre**, con las asistencias por tema (cada asistencia tiene un solo tema). **No hay** inscritos por tema."
+          "Cada **código** identifica un **resumen**: todas las compras de un mes. No es una compra suelta.",
+          "**Mes**: de julio a diciembre de 2026. **Diciembre va solo del 1 al 6**: el mes todavía no ha terminado.",
+          "**Compras**: cuántas compras anotaron. **No planeadas**: las que no tenían pensadas (antojos, salidas de último momento…).",
+          "**Ingreso**: los dos sueldos juntos. **Gastos**: la suma de lo que pagaron ese mes. **Les quedó** = Ingreso − Gastos.",
+          "En clase son dos tablas: **TablaGastos** (una fila por compra) y **TablaIngresos** (una fila por mes), unidas por el **Mes**."
         ],
-        "aviso": "Datos ficticios, solo para practicar. Adaptados de la guía de la sesión 7."
+        "aviso": "Datos ficticios, de una pareja inventada. Solo para practicar."
       },
       "niveles": [
         {
           "numero": 1,
-          "titulo": "La pregunta y los indicadores",
-          "objetivo": "Leer las filas resumen, elegir la pregunta del tablero y calcular dos indicadores de septiembre con unidad y denominador.",
-          "cierre": "Nivel 1 listo: tu tablero ya tiene pregunta y dos indicadores bien rotulados.",
+          "titulo": "La pregunta y las cifras clave",
+          "objetivo": "Leer las filas resumen, elegir la pregunta del tablero y calcular cuánto les quedó en un mes, en pesos y en porcentaje.",
+          "cierre": "Nivel 1 listo: tu tablero ya tiene pregunta y cifras clave bien rotuladas.",
           "actividades": [
             {
               "id": "n1-toca-fila",
@@ -1159,14 +1235,14 @@
               "consigna": "Toca una fila de la tabla y escucha lo que nos cuenta. Lee al menos **2 filas** para continuar.",
               "minimo": 2,
               "lecturas": {
-                "01": "La fila 01 resume los talleres de la mañana en julio: se inscribieron 40 personas y asistieron 30.",
-                "02": "La fila 02 resume los talleres de la tarde en julio: se inscribieron 40 personas y asistieron 26.",
-                "03": "La fila 03 resume los talleres de la mañana en agosto: se inscribieron 50 personas y asistieron 42.",
-                "04": "La fila 04 resume los talleres de la tarde en agosto: se inscribieron 40 personas y asistieron 30.",
-                "05": "La fila 05 resume los talleres de la mañana en septiembre: se inscribieron 50 personas y asistieron 38.",
-                "06": "La fila 06 resume los talleres de la tarde en septiembre: se inscribieron 50 personas y asistieron 32."
+                "01": "La fila 01 resume julio: 58 compras, 17 no planeadas. Les entraron $4.500.000 y gastaron $3.688.100.",
+                "02": "La fila 02 resume agosto: 62 compras, 24 no planeadas. Les entraron $4.500.000 y gastaron $4.184.900.",
+                "03": "La fila 03 resume septiembre: 59 compras, 18 no planeadas. Les entraron $4.500.000 y gastaron $3.890.000.",
+                "04": "La fila 04 resume octubre: 61 compras, 21 no planeadas. Les entraron $4.500.000 y gastaron $4.206.200.",
+                "05": "La fila 05 resume noviembre: 51 compras, 9 no planeadas. Les entraron $4.500.000 y gastaron $3.519.300.",
+                "06": "La fila 06 resume diciembre, pero solo del 1 al 6: 12 compras y $2.432.800 de gastos. El mes todavía no termina."
               },
-              "explicacion": "Cada lectura empieza igual: **«resume los talleres de…»**. Aquí una fila no es una persona: es un **resumen** de un mes en una jornada.",
+              "explicacion": "Cada fila es el **resumen de un mes**. La fila 06 es distinta: diciembre **va solo hasta el día 6**, aunque el ingreso del mes ya entró completo.",
               "tema": "tablero"
             },
             {
@@ -1178,27 +1254,26 @@
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Una persona inscrita",
-                  "feedback": "Cada fila tiene decenas de personas adentro: la fila 05 tiene 50 inscritos. ¿Una fila puede ser una sola persona?"
+                  "texto": "Una compra",
+                  "feedback": "Cada fila tiene decenas de compras adentro: la fila 02 sola tiene 62. ¿Una fila puede ser una sola compra?"
                 },
                 {
-                  "texto": "Un taller de un solo día",
-                  "feedback": "La tabla no tiene fechas de cada taller. Mira qué columnas ubican cada fila: Mes y Jornada."
+                  "texto": "Una persona",
+                  "feedback": "Camilo y Valeria aparecen juntos en cada fila: el ingreso es de los dos. Mira qué columna ubica cada fila."
                 },
                 {
-                  "texto": "Los talleres de un mes en una jornada",
+                  "texto": "Todas las compras y el ingreso de un mes",
                   "correcta": true
                 },
                 {
-                  "texto": "Un tema",
-                  "feedback": "Los temas no aparecen en esta tabla; van en otra, solo de septiembre. Aquí cada fila se ubica por Mes y Jornada."
+                  "texto": "Una categoría de gasto",
+                  "feedback": "Las categorías no aparecen en esta tabla. Aquí cada fila se ubica por el Mes."
                 }
               ],
               "pistas": [
-                "Lee la definición del código, debajo de la tabla.",
-                "Mira las columnas Mes y Jornada: ¿cuántas combinaciones hay?"
+                "Lee la definición del código, debajo de la tabla."
               ],
-              "explicacion": "Cada fila es un **resumen**: los talleres de **un mes** en **una jornada**. Por eso, para saber cuántos asistieron en septiembre, hay que **sumar dos filas** (mañana y tarde).",
+              "explicacion": "Cada fila es un **resumen** de **un mes**: sus compras, su ingreso y sus gastos. En clase, la tabla dinámica arma este resumen desde las 303 compras de TablaGastos.",
               "tema": "tablero"
             },
             {
@@ -1206,30 +1281,26 @@
               "tipo": "seleccion",
               "fase": "entender",
               "titulo": "La pregunta del tablero",
-              "consigna": "Antes de poner gráficos, un tablero necesita **una pregunta**. ¿Cuál le sirve a la coordinación para armar su tablero con estos datos?",
+              "consigna": "¿Cuál pregunta les sirve a Camilo y Valeria para armar su tablero?",
               "opciones": [
                 {
-                  "texto": "¿Funcionan bien los talleres de la biblioteca?",
-                  "feedback": "Es una buena inquietud, pero «bien» no dice qué se mide ni en qué periodo. ¿Bien en inscritos, en asistencia, en aprendizaje?"
+                  "texto": "¿Gastan mucho?",
+                  "feedback": "«Mucho» no dice comparado con qué ni en qué periodo. ¿Mucho frente al ingreso? ¿En qué meses?"
                 },
                 {
-                  "texto": "¿Cómo cambió la asistencia de julio a septiembre de 2026 y qué temas concentraron asistencias en septiembre?",
+                  "texto": "¿En qué se les va la plata, cuánto les queda cada mes y les alcanza para el viaje a Santa Marta ($2.400.000)?",
                   "correcta": true
                 },
                 {
-                  "texto": "¿Qué tanto aprendieron las personas en los talleres?",
-                  "feedback": "Sería muy útil saberlo, pero la tabla no tiene notas ni evaluaciones. Se necesitaría otra fuente."
+                  "texto": "¿Quién de los dos es más derrochador?",
+                  "feedback": "Esa pregunta busca un culpable. Además, la tabla no dice por qué compraron cada cosa."
                 },
                 {
-                  "texto": "¿Cuántos inscritos habrá en diciembre?",
-                  "feedback": "La tabla llega hasta septiembre. Con tres meses no se puede asegurar lo que pasará en diciembre: eso sería adivinar, no leer el tablero."
+                  "texto": "¿Cuánto van a gastar en enero?",
+                  "feedback": "La tabla llega hasta el 6 de diciembre. Lo de enero sería adivinar."
                 }
               ],
-              "pistas": [
-                "Busca la pregunta que dice **qué se mide** y **qué periodo** cubre.",
-                "Revisa que cada parte de la pregunta tenga una columna o una tabla que la responda."
-              ],
-              "explicacion": "La pregunta elegida dice **qué se mide** (asistencia), **qué periodos** (julio a septiembre; temas solo en septiembre) y **se responde** con las dos tablas. El tablero es **para la coordinación**. Con esa pregunta, cada bloque tiene una tarea.",
+              "explicacion": "La pregunta dice **qué se mide** (en qué se va la plata y cuánto queda), **para qué** (el viaje de $2.400.000) y se responde con sus datos. En clase se partió en tres: **¿qué mes les quedó menos?**, **¿cantidad o porcentaje?** y **¿diciembre se puede comparar?**",
               "tema": "tablero"
             },
             {
@@ -1238,242 +1309,222 @@
               "multiple": true,
               "fase": "entender",
               "titulo": "¿Se entiende la cifra?",
-              "consigna": "Un KPI (indicador clave) se debe entender solo. **Marca todas las cifras que están bien rotuladas** para el tablero de la biblioteca.",
+              "consigna": "**Marca todas las cifras que están bien rotuladas** para el tablero de Camilo y Valeria.",
               "opciones": [
                 {
-                  "texto": "70 asistentes en septiembre de 2026",
+                  "texto": "$21.921.300 gastados del 1 de julio al 6 de diciembre de 2026",
                   "correcta": true,
-                  "siFalta": "Mira otra vez «70 asistentes en septiembre de 2026»: dice qué se cuenta, cuántos y cuándo."
+                  "siFalta": "Mira otra vez la de $21.921.300: dice pesos, qué es y de qué periodo."
                 },
                 {
-                  "texto": "70 % de asistencia en septiembre de 2026 (70 de 100 inscritos)",
+                  "texto": "30 % de compras no planeadas (91 de 303), del 1 de julio al 6 de diciembre de 2026",
                   "correcta": true,
-                  "siFalta": "Mira otra vez la del 70 %: tiene unidad, periodo y deja ver su denominador (70 de 100)."
+                  "siFalta": "Mira otra vez la del 30 %: tiene unidad, periodo y su base (91 de 303)."
                 },
                 {
-                  "texto": "100 inscritos en septiembre de 2026",
+                  "texto": "$3.011.500 les quedaron de julio a noviembre de 2026 (13,4 % del ingreso)",
                   "correcta": true,
-                  "siFalta": "Mira otra vez la de los inscritos: dice qué se cuenta y de qué mes."
+                  "siFalta": "Mira otra vez la de lo que les quedó: dice pesos, periodo y porcentaje del ingreso."
                 },
                 {
-                  "texto": "70",
-                  "feedback": "«70» solo, ¿70 qué? ¿Asistentes o porcentaje? ¿De qué mes? Sin unidad ni periodo, la cifra no se entiende."
+                  "texto": "21.921.300",
+                  "feedback": "¿Pesos, compras? ¿De qué periodo? Sin unidad ni periodo, la cifra no se entiende."
                 },
                 {
-                  "texto": "Asistencia: 70",
-                  "feedback": "¿70 asistentes o 70 %? En septiembre las dos dan 70. Por eso hay que escribir la unidad, aunque los números coincidan."
+                  "texto": "No planeadas: 30",
+                  "feedback": "¿30 compras o 30 %? Hay que escribir la unidad, la base y el periodo."
                 }
               ],
-              "explicacion": "Un KPI necesita **unidad**, **periodo** y, si es un porcentaje, **su denominador a la vista**. «Asistencia: 70» es la trampa: en septiembre, 70 asistentes y 70 % coinciden en número, pero son cosas distintas.",
+              "explicacion": "Cada cifra clave lleva **unidad**, **periodo** y, si es porcentaje, su **base**. Fíjate en «les quedaron»: va de **julio a noviembre**, porque diciembre todavía no termina.",
               "tema": "kpi"
             },
             {
-              "id": "n1-asistentes-sep",
+              "id": "n1-quedo-julio",
               "tipo": "seleccion",
               "fase": "aplicar",
-              "titulo": "Primer indicador: asistentes de septiembre",
-              "consigna": "¿Cuántas personas asistieron en **septiembre**?",
+              "titulo": "¿Cuánto les quedó en julio?",
+              "consigna": "Les quedó = ingreso − gastos. ¿Cuánto les quedó en **julio**?",
               "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "38",
-                  "feedback": "38 son solo los asistentes de la mañana (fila 05). Septiembre tiene dos filas: suma también la de la tarde."
-                },
-                {
-                  "texto": "100",
-                  "feedback": "100 son los **inscritos** de septiembre. La pregunta es por los que **asistieron**."
-                },
-                {
-                  "texto": "70",
+                  "texto": "$811.900",
                   "correcta": true
                 },
                 {
-                  "texto": "198",
-                  "feedback": "198 son los asistentes de los tres meses juntos. El indicador es solo de septiembre."
+                  "texto": "$3.688.100",
+                  "feedback": "Esos son los **gastos** de julio. Lo que les quedó es lo que sobra del ingreso: 4.500.000 − 3.688.100."
+                },
+                {
+                  "texto": "$8.188.100",
+                  "feedback": "Sumaste ingreso y gastos. Hay que **restar**: lo que entró menos lo que salió."
+                },
+                {
+                  "texto": "$4.500.000",
+                  "feedback": "Ese es el **ingreso**. Falta restarle los gastos."
                 }
               ],
               "pistas": [
-                "Septiembre está en las filas 05 y 06.",
-                "Suma la columna Asistentes de esas dos filas: 38 + 32."
+                "Fila 01: ingreso $4.500.000 y gastos $3.688.100.",
+                "4.500.000 − 3.688.100."
               ],
-              "explicacion": "**70 asistentes en septiembre de 2026** (38 en la mañana + 32 en la tarde). Fíjate en el rótulo completo: cantidad, unidad y periodo.",
+              "explicacion": "**$811.900 les quedaron en julio de 2026** ($4.500.000 − $3.688.100). En Power BI es una **medida**: Les quedó = ingreso − gastos.",
               "tema": "kpi"
             },
             {
-              "id": "n1-tasa-sep",
+              "id": "n1-pct-julio",
               "tipo": "seleccion",
               "fase": "aplicar",
-              "titulo": "Segundo indicador: tasa de asistencia",
-              "consigna": "En septiembre se inscribieron 50 + 50 = **100** personas y asistieron **70**. ¿Cuál es la **tasa de asistencia** de septiembre?",
-              "usaDatos": true,
+              "titulo": "¿Qué parte del ingreso les quedó?",
+              "consigna": "En julio les quedaron $811.900. ¿Qué **porcentaje del ingreso** les quedó?",
               "opciones": [
                 {
-                  "texto": "70 % (70 de 100)",
+                  "texto": "18 % (811.900 de 4.500.000)",
                   "correcta": true
                 },
                 {
-                  "texto": "143 % (100 ÷ 70)",
-                  "feedback": "Dividiste al revés. Pregúntate: ¿qué parte de los inscritos llegó a asistir? Los inscritos son la base y van abajo: 70 ÷ 100."
+                  "texto": "5,5 (4.500.000 ÷ 811.900)",
+                  "feedback": "Dividiste al revés. La base es el ingreso y va abajo: 811.900 ÷ 4.500.000."
                 },
                 {
-                  "texto": "76 % (38 de 50)",
-                  "feedback": "Esa es solo la jornada de la mañana. El indicador es de todo septiembre: 70 de 100."
+                  "texto": "22 % (811.900 de 3.688.100)",
+                  "feedback": "Usaste los gastos como base. La pregunta es qué parte **del ingreso** les quedó."
                 },
                 {
-                  "texto": "80 %",
-                  "feedback": "80 % fue la tasa de **agosto** (72 de 90). El indicador es de septiembre."
+                  "texto": "82 % (3.688.100 de 4.500.000)",
+                  "feedback": "Ese es el porcentaje que **gastaron**. Lo que les quedó es el resto: 100 % − 82 % = 18 %."
                 }
               ],
               "pistas": [
-                "Tasa = asistentes ÷ inscritos.",
-                "70 ÷ 100 = 0,70. Multiplica por 100."
+                "% que les quedó = les quedó ÷ ingreso.",
+                "811.900 ÷ 4.500.000 ≈ 0,18."
               ],
-              "explicacion": "**70 % de asistencia en septiembre de 2026 (70 de 100 inscritos).** De cada 100 inscritos, asistieron 70. En el tablero, deja ver el **70 de 100** y escribe «asistentes» o «%» al lado de cada 70.",
+              "explicacion": "**18 % del ingreso les quedó en julio** (811.900 ÷ 4.500.000). De cada $100 que les entraron, les quedaron $18.",
               "tema": "kpi"
             }
           ]
         },
         {
           "numero": 2,
-          "titulo": "Cantidad frente a tasa",
-          "objetivo": "Calcular las tasas de los tres meses y distinguir el cambio en asistentes del cambio en puntos porcentuales.",
-          "cierre": "Nivel 2 listo: ya no confundes cuántos con qué parte.",
+          "titulo": "Cantidad frente a porcentaje",
+          "objetivo": "Calcular el porcentaje que les quedó cada mes y distinguir el cambio en pesos del cambio en puntos porcentuales.",
+          "cierre": "Nivel 2 listo: ya no confundes cuántos pesos con qué parte.",
           "actividades": [
             {
-              "id": "n2-conteo-asistentes",
-              "tipo": "conteo",
-              "fase": "aplicar",
-              "titulo": "Asistentes de cada mes",
-              "consigna": "Para la línea del tablero necesitas los totales de cada mes. Cuenta los **asistentes de cada mes**, sumando mañana y tarde.",
-              "usaDatos": true,
-              "categorias": [
-                "Julio",
-                "Agosto",
-                "Septiembre"
-              ],
-              "esperado": {
-                "Julio": 56,
-                "Agosto": 72,
-                "Septiembre": 70
-              },
-              "erroresComunes": [
-                {
-                  "valores": {
-                    "Julio": 30,
-                    "Agosto": 42,
-                    "Septiembre": 38
-                  },
-                  "mensaje": "Esos son solo los asistentes de la mañana. Cada mes tiene dos filas: suma también la de la tarde."
-                },
-                {
-                  "valores": {
-                    "Julio": 26,
-                    "Agosto": 30,
-                    "Septiembre": 32
-                  },
-                  "mensaje": "Esos son solo los asistentes de la tarde. Suma también la fila de la mañana de cada mes."
-                },
-                {
-                  "valores": {
-                    "Julio": 80,
-                    "Agosto": 90,
-                    "Septiembre": 100
-                  },
-                  "mensaje": "Esos son los inscritos. Aquí se cuentan solo los que **asistieron**."
-                }
-              ],
-              "mensajeGeneral": "Vas por buen camino. Revisa {categorias}: suma la columna Asistentes de las dos filas de ese mes.",
-              "pistas": [
-                "Julio: filas 01 y 02. Agosto: 03 y 04. Septiembre: 05 y 06.",
-                "Julio: 30 + 26. Agosto: 42 + 30. Septiembre: 38 + 32."
-              ],
-              "explicacion": "Asistentes: **julio 56 · agosto 72 · septiembre 70**. Y los inscritos: 80, 90 y 100. Con esas dos columnas ya puedes calcular las tasas.",
-              "tema": "cantidad-vs-tasa"
-            },
-            {
-              "id": "n2-tasas-mes",
+              "id": "n2-pct-mes",
               "tipo": "completar",
               "fase": "aplicar",
-              "titulo": "La tasa de cada mes",
-              "consigna": "Con los totales de cada mes, calcula **asistentes ÷ inscritos** y elige la tasa correcta para cada espacio.",
+              "titulo": "El % que les quedó cada mes",
+              "consigna": "Calcula **les quedó ÷ ingreso** de cada mes y elige el porcentaje correcto para cada espacio.",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de mañana y tarde)",
+                "titulo": "Lo que les quedó cada mes (2026)",
                 "columnas": [
-                  "Mes (2026)",
-                  "Inscritos",
-                  "Asistentes"
+                  "Mes",
+                  "Ingreso",
+                  "Gastos",
+                  "Les quedó"
                 ],
                 "filas": [
                   [
                     "Julio",
-                    "80",
-                    "56"
+                    "$4.500.000",
+                    "$3.688.100",
+                    "$811.900"
                   ],
                   [
                     "Agosto",
-                    "90",
-                    "72"
+                    "$4.500.000",
+                    "$4.184.900",
+                    "$315.100"
                   ],
                   [
                     "Septiembre",
-                    "100",
-                    "70"
+                    "$4.500.000",
+                    "$3.890.000",
+                    "$610.000"
+                  ],
+                  [
+                    "Octubre",
+                    "$4.500.000",
+                    "$4.206.200",
+                    "$293.800"
+                  ],
+                  [
+                    "Noviembre",
+                    "$4.500.000",
+                    "$3.519.300",
+                    "$980.700"
                   ]
                 ]
               },
-              "frase": "Tasa de asistencia: julio {0}, agosto {1} y septiembre {2}.",
+              "frase": "% del ingreso que les quedó: agosto {0}, septiembre {1}, octubre {2} y noviembre {3}.",
               "huecos": [
                 {
                   "opciones": [
                     {
-                      "texto": "70 %",
+                      "texto": "7 %",
                       "correcta": true
                     },
                     {
-                      "texto": "56 %",
-                      "feedback": "56 es la cantidad de asistentes de julio. Para la tasa, divide 56 entre 80."
+                      "texto": "93 %",
+                      "feedback": "Ese es el porcentaje que gastaron (4.184.900 ÷ 4.500.000). Lo que les quedó es el resto."
                     },
                     {
-                      "texto": "143 %",
-                      "feedback": "Dividiste al revés (80 ÷ 56). Los inscritos son la base: 56 ÷ 80."
+                      "texto": "7,5 %",
+                      "feedback": "Dividiste entre los gastos. La base es el ingreso: 315.100 ÷ 4.500.000."
                     }
                   ]
                 },
                 {
                   "opciones": [
                     {
-                      "texto": "80 %",
+                      "texto": "13,6 %",
                       "correcta": true
                     },
                     {
-                      "texto": "72 %",
-                      "feedback": "72 es la cantidad de asistentes de agosto. Divide 72 entre 90."
+                      "texto": "86,4 %",
+                      "feedback": "Ese es el porcentaje que gastaron. Divide lo que les quedó (610.000) entre el ingreso."
                     },
                     {
-                      "texto": "125 %",
-                      "feedback": "Dividiste al revés (90 ÷ 72). Una tasa de asistencia no puede pasar de 100 %."
+                      "texto": "15,7 %",
+                      "feedback": "Dividiste entre los gastos. La base es el ingreso."
                     }
                   ]
                 },
                 {
                   "opciones": [
                     {
-                      "texto": "70 %",
+                      "texto": "6,5 %",
                       "correcta": true
                     },
                     {
-                      "texto": "70 asistentes",
-                      "feedback": "Ese es el número de asistentes, una cantidad. La tasa también da 70, pero en %: 70 de cada 100 inscritos."
+                      "texto": "93,5 %",
+                      "feedback": "Ese es el porcentaje que gastaron. Divide 293.800 entre 4.500.000."
                     },
                     {
-                      "texto": "143 %",
-                      "feedback": "Dividiste al revés (100 ÷ 70). La base son los 100 inscritos."
+                      "texto": "7 %",
+                      "feedback": "Dividiste entre los gastos (293.800 ÷ 4.206.200). La base es el ingreso."
+                    }
+                  ]
+                },
+                {
+                  "opciones": [
+                    {
+                      "texto": "21,8 %",
+                      "correcta": true
+                    },
+                    {
+                      "texto": "78,2 %",
+                      "feedback": "Ese es el porcentaje que gastaron. Divide 980.700 entre 4.500.000."
+                    },
+                    {
+                      "texto": "27,9 %",
+                      "feedback": "Dividiste entre los gastos. La base es el ingreso."
                     }
                   ]
                 }
               ],
-              "explicacion": "Julio 56 ÷ 80 = **70 %** · agosto 72 ÷ 90 = **80 %** · septiembre 70 ÷ 100 = **70 %**. Ojo con septiembre: «70 asistentes» y «70 %» coinciden en número solo porque hubo justo 100 inscritos.",
+              "explicacion": "Agosto **7 %** · septiembre **13,6 %** · octubre **6,5 %** · noviembre **21,8 %**. Octubre fue el mes más apretado; noviembre, el más holgado.",
               "tema": "cantidad-vs-tasa"
             },
             {
@@ -1482,97 +1533,100 @@
               "multiple": true,
               "fase": "observar",
               "titulo": "Dos gráficos, dos lecturas",
-              "consigna": "Mira las cantidades y la tasa lado a lado. **Marca todo lo que es cierto.**",
+              "consigna": "Mira los gastos y el porcentaje que les quedó. **Marca todo lo que es cierto.**",
               "apoyo": {
                 "tipo": "comparacion",
                 "items": [
                   {
-                    "etiqueta": "Cantidades",
+                    "etiqueta": "Gastos",
                     "grafico": {
                       "tipo": "grafico",
                       "forma": "barras",
-                      "titulo": "Inscritos y asistentes por mes, 2026",
-                      "unidad": "personas",
+                      "titulo": "Gastos por mes, 2026",
+                      "unidad": "millones de pesos",
                       "etiquetas": [
-                        "Julio",
-                        "Agosto",
-                        "Septiembre"
+                        "Jul",
+                        "Ago",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dic (1–6)"
                       ],
                       "series": [
                         {
-                          "nombre": "Inscritos",
+                          "nombre": "Gastos",
                           "valores": [
-                            80,
-                            90,
-                            100
-                          ]
-                        },
-                        {
-                          "nombre": "Asistentes",
-                          "valores": [
-                            56,
-                            72,
-                            70
-                          ]
-                        }
-                      ],
-                      "nota": "Cantidades: cuántos, no qué parte."
-                    }
-                  },
-                  {
-                    "etiqueta": "Tasa",
-                    "grafico": {
-                      "tipo": "grafico",
-                      "forma": "lineas",
-                      "titulo": "Tasa de asistencia por mes, julio a septiembre de 2026",
-                      "unidad": "%",
-                      "etiquetas": [
-                        "Julio",
-                        "Agosto",
-                        "Septiembre"
-                      ],
-                      "series": [
-                        {
-                          "nombre": "Tasa de asistencia",
-                          "valores": [
-                            70,
-                            80,
-                            70
+                            3.7,
+                            4.2,
+                            3.9,
+                            4.2,
+                            3.5,
+                            2.4
                           ]
                         }
                       ],
                       "ejeDesde": 0,
-                      "nota": "Tasa = asistentes ÷ inscritos. Julio 56 de 80 · agosto 72 de 90 · septiembre 70 de 100."
+                      "nota": "Diciembre va hasta el día 6: todavía faltan gastos del mes."
+                    }
+                  },
+                  {
+                    "etiqueta": "Les quedó",
+                    "grafico": {
+                      "tipo": "grafico",
+                      "forma": "lineas",
+                      "titulo": "% del ingreso que les quedó, julio a noviembre de 2026",
+                      "unidad": "%",
+                      "etiquetas": [
+                        "Jul",
+                        "Ago",
+                        "Sep",
+                        "Oct",
+                        "Nov"
+                      ],
+                      "series": [
+                        {
+                          "nombre": "% que les quedó",
+                          "valores": [
+                            18,
+                            7,
+                            13.6,
+                            6.5,
+                            21.8
+                          ]
+                        }
+                      ],
+                      "ejeDesde": 0,
+                      "nota": "Les quedó ÷ ingreso ($4.500.000 al mes). Diciembre no va: está incompleto."
                     }
                   }
                 ]
               },
               "opciones": [
                 {
-                  "texto": "Los inscritos subieron cada mes (80, 90, 100).",
+                  "texto": "Octubre fue el mes que más gastaron y el que menos les quedó (6,5 %).",
                   "correcta": true,
-                  "siFalta": "Mira las barras de inscritos: ¿qué pasa de un mes a otro?"
+                  "siFalta": "Mira octubre en los dos gráficos."
                 },
                 {
-                  "texto": "Julio y septiembre tienen la misma tasa (70 %), aunque tuvieron distinto número de asistentes (56 y 70).",
-                  "correcta": true,
-                  "siFalta": "Compara los puntos de julio y septiembre en la línea, y sus barras de asistentes."
-                },
-                {
-                  "texto": "Agosto tuvo la tasa de asistencia más alta de los tres meses.",
+                  "texto": "Noviembre fue el mes en que más les quedó: 21,8 % del ingreso.",
                   "correcta": true,
                   "siFalta": "Busca el punto más alto de la línea."
                 },
                 {
-                  "texto": "Como crecieron las inscripciones, mejoró la asistencia.",
-                  "feedback": "Los inscritos sí crecieron cada mes, pero la tasa subió y luego bajó (70 % → 80 % → 70 %). Más inscritos no garantiza mejor asistencia."
+                  "texto": "Agosto y octubre quedaron parecidos: 7 % y 6,5 %.",
+                  "correcta": true,
+                  "siFalta": "Compara agosto y octubre en la línea."
                 },
                 {
-                  "texto": "Septiembre fue el mes con menos asistentes.",
-                  "feedback": "En cantidad, el mes con menos asistentes fue julio (56). Septiembre tuvo 70: lo que bajó en septiembre fue la **tasa**."
+                  "texto": "Diciembre es el mes en que menos gastaron: ya aprendieron a ahorrar.",
+                  "feedback": "Diciembre va **solo hasta el día 6**: todavía faltan casi todos sus gastos."
+                },
+                {
+                  "texto": "En noviembre gastaron menos porque dejaron de salir con amigos.",
+                  "feedback": "Los gráficos no dicen **por qué** gastaron menos. Esa es una causa supuesta: una hipótesis."
                 }
               ],
-              "explicacion": "Cantidad y tasa cuentan cosas distintas: julio y septiembre tienen **la misma tasa** (70 %) con **cantidades distintas** (56 y 70). Y de agosto a septiembre hubo **más inscritos** pero **una parte menor** asistió.",
+              "explicacion": "Las barras muestran **cuántos pesos** gastaron; la línea, **qué parte del ingreso** les quedó. Diciembre no se compara: el mes no ha terminado.",
               "tema": "cantidad-vs-tasa"
             },
             {
@@ -1580,30 +1634,25 @@
               "tipo": "tarjetas",
               "fase": "entender",
               "titulo": "¿Cierto o no?",
-              "consigna": "Para cada frase sobre el tablero de la biblioteca, decide si es cierta.",
+              "consigna": "Para cada frase sobre el tablero de Camilo y Valeria, decide si es cierta.",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de mañana y tarde)",
+                "titulo": "Compras por quién pagó · 1 de julio al 6 de diciembre de 2026",
                 "columnas": [
-                  "Mes (2026)",
-                  "Inscritos",
-                  "Asistentes"
+                  "Quién pagó",
+                  "Compras",
+                  "No planeadas"
                 ],
                 "filas": [
                   [
-                    "Julio",
-                    "80",
-                    "56"
+                    "Camilo",
+                    "184",
+                    "50"
                   ],
                   [
-                    "Agosto",
-                    "90",
-                    "72"
-                  ],
-                  [
-                    "Septiembre",
-                    "100",
-                    "70"
+                    "Valeria",
+                    "119",
+                    "41"
                   ]
                 ]
               },
@@ -1613,32 +1662,32 @@
               },
               "tarjetas": [
                 {
-                  "texto": "De agosto a septiembre, la tasa de asistencia bajó **10 puntos porcentuales** (de 80 % a 70 %).",
+                  "texto": "De septiembre a octubre, el % que les quedó bajó **7,1 puntos porcentuales** (13,6 % → 6,5 %).",
                   "respuesta": "si",
-                  "explicacion": "80 − 70 = 10. Entre dos tasas, la diferencia se dice en puntos porcentuales."
+                  "explicacion": "13,6 − 6,5 = 7,1. Entre dos porcentajes, la diferencia se dice en puntos porcentuales."
                 },
                 {
-                  "texto": "De agosto a septiembre asistieron **10 personas menos**.",
+                  "texto": "De septiembre a octubre les quedaron **$7.100 menos**.",
                   "respuesta": "no",
-                  "explicacion": "Fueron **2** asistentes menos (de 72 a 70). El 10 es el cambio de la tasa, en puntos porcentuales, no en personas."
+                  "explicacion": "Les quedaron **$316.200 menos** ($610.000 → $293.800). El 7,1 es el cambio del porcentaje, en puntos porcentuales, no en pesos."
                 },
                 {
-                  "texto": "En septiembre, «70 asistentes» y «70 % de asistencia» son la misma cifra.",
+                  "texto": "Camilo tiene más compras no planeadas que Valeria (50 frente a 41), así que compra más sin planear.",
                   "respuesta": "no",
-                  "explicacion": "Coinciden en número solo porque septiembre tuvo justo 100 inscritos. Una es una cantidad y la otra una tasa; en agosto no coinciden (72 y 80 %)."
+                  "explicacion": "En **cantidad** sí, pero Camilo hizo muchas más compras (184). En **porcentaje**: Camilo 50 de 184 = 27,2 %; Valeria 41 de 119 = **34,5 %**."
                 },
                 {
-                  "texto": "Julio tuvo menos asistentes que septiembre, así que en julio asistió una parte menor de los inscritos.",
-                  "respuesta": "no",
-                  "explicacion": "Julio tuvo menos asistentes (56 frente a 70), pero también menos inscritos (80). 56 de 80 es 70 %: la **misma** parte que en septiembre."
-                },
-                {
-                  "texto": "Para comparar meses con distinto número de inscritos, la tasa es más justa que la cantidad de asistentes.",
+                  "texto": "Para comparar a dos personas con distinto número de compras, el porcentaje es más justo.",
                   "respuesta": "si",
-                  "explicacion": "La tasa pone a todos los meses sobre la misma base: de cada 100 inscritos, cuántos asistieron."
+                  "explicacion": "El porcentaje pone a los dos sobre la misma base: de cada 100 compras, cuántas no estaban planeadas."
+                },
+                {
+                  "texto": "Si guardaron lo que les quedó de julio a noviembre ($3.011.500), les alcanza para el viaje de $2.400.000.",
+                  "respuesta": "si",
+                  "explicacion": "3.011.500 − 2.400.000 = $611.500 de margen. Alcanza, pero con poco margen, y solo si esa plata está guardada."
                 }
               ],
-              "explicacion": "**Cantidad** responde «¿cuántos?»; **tasa** responde «¿qué parte?». Y el cambio entre dos tasas se dice en **puntos porcentuales**, aparte del cambio en asistentes.",
+              "explicacion": "**Cantidad** responde «¿cuántos?»; **porcentaje** responde «¿qué parte?». Y el cambio entre dos porcentajes se dice en **puntos porcentuales**, aparte del cambio en pesos.",
               "tema": "puntos-porcentuales"
             },
             {
@@ -1646,55 +1695,68 @@
               "tipo": "seleccion",
               "fase": "aplicar",
               "titulo": "Dilo bien en el tablero",
-              "consigna": "La coordinación quiere una frase que compare agosto con septiembre. ¿Cuál es la más precisa?",
+              "consigna": "Quieren una frase que compare septiembre con octubre. ¿Cuál es la más precisa?",
               "apoyo": {
                 "tipo": "tabla",
-                "titulo": "Totales por mes (suma de mañana y tarde)",
+                "titulo": "Lo que les quedó cada mes (2026)",
                 "columnas": [
-                  "Mes (2026)",
-                  "Inscritos",
-                  "Asistentes"
+                  "Mes",
+                  "Ingreso",
+                  "Gastos",
+                  "Les quedó"
                 ],
                 "filas": [
                   [
                     "Julio",
-                    "80",
-                    "56"
+                    "$4.500.000",
+                    "$3.688.100",
+                    "$811.900"
                   ],
                   [
                     "Agosto",
-                    "90",
-                    "72"
+                    "$4.500.000",
+                    "$4.184.900",
+                    "$315.100"
                   ],
                   [
                     "Septiembre",
-                    "100",
-                    "70"
+                    "$4.500.000",
+                    "$3.890.000",
+                    "$610.000"
+                  ],
+                  [
+                    "Octubre",
+                    "$4.500.000",
+                    "$4.206.200",
+                    "$293.800"
+                  ],
+                  [
+                    "Noviembre",
+                    "$4.500.000",
+                    "$3.519.300",
+                    "$980.700"
                   ]
                 ]
               },
               "opciones": [
                 {
-                  "texto": "De agosto a septiembre la asistencia bajó diez personas.",
-                  "feedback": "Vuelve a las columnas: los asistentes pasaron de 72 a 70, son 2 menos. Lo que bajó 10 fue la tasa, en puntos porcentuales."
+                  "texto": "De septiembre a octubre lo que les quedó bajó 7,1 %.",
+                  "feedback": "Casi. Entre dos porcentajes la diferencia se dice en **puntos porcentuales**. Y falta decir cuántos pesos cambiaron."
                 },
                 {
-                  "texto": "De agosto a septiembre hubo 2 asistentes menos (72 → 70) y la tasa bajó 10 puntos porcentuales (80 % → 70 %).",
+                  "texto": "De septiembre a octubre les quedaron $316.200 menos ($610.000 → $293.800): bajó 7,1 puntos porcentuales del ingreso (13,6 % → 6,5 %).",
                   "correcta": true
                 },
                 {
-                  "texto": "De agosto a septiembre la asistencia bajó 10 %.",
-                  "feedback": "Casi. Entre dos tasas la diferencia se dice en **puntos porcentuales**: «10 %» se puede confundir con el 10 % de algo. Y falta decir cuántos asistentes cambiaron."
+                  "texto": "De septiembre a octubre les quedaron 7,1 pesos menos.",
+                  "feedback": "Los 7,1 son puntos porcentuales, no pesos. En pesos fueron $316.200 menos."
                 },
                 {
-                  "texto": "La campaña de septiembre falló.",
-                  "feedback": "La tabla no dice nada de una campaña ni de por qué cambió la asistencia. Esa es una causa supuesta, no un hallazgo. Además, septiembre tuvo más inscritos que nunca."
+                  "texto": "En octubre les quedó menos porque Valeria gastó en antojos.",
+                  "feedback": "La tabla no dice por qué. Esa frase culpa a alguien sin evidencia: es una hipótesis, no un hallazgo."
                 }
               ],
-              "pistas": [
-                "Busca la frase que dice **por separado** el cambio en asistentes y el cambio en la tasa."
-              ],
-              "explicacion": "La frase precisa dice **dos cosas por separado**: el cambio en **cantidad** (2 asistentes menos) y el cambio en **tasa** (10 puntos porcentuales menos). Así nadie confunde una con otra.",
+              "explicacion": "La frase precisa dice **dos cosas por separado**: el cambio en **pesos** (−$316.200) y el cambio en **porcentaje** (−7,1 puntos porcentuales).",
               "tema": "puntos-porcentuales"
             }
           ]
@@ -1702,190 +1764,224 @@
         {
           "numero": 3,
           "titulo": "Armar el tablero y contarlo",
-          "objetivo": "Decidir qué entra y qué no, reconocer cuándo no hay tasa posible y escribir un relato que separe hallazgo de hipótesis.",
+          "objetivo": "Leer un mes incompleto, comparar con la base, decidir qué entra al tablero, saber qué hace cada herramienta y escribir conclusiones sin culpar a nadie.",
           "cierre": "Nivel 3 listo: armaste un tablero que responde una pregunta y dice lo que todavía no sabe.",
           "actividades": [
             {
-              "id": "n3-sin-denominador",
+              "id": "n3-diciembre",
               "tipo": "seleccion",
               "fase": "entender",
-              "titulo": "¿Qué tema tiene mejor asistencia?",
-              "consigna": "La biblioteca tiene otra tabla, solo de **septiembre**: las asistencias registradas por tema. La coordinación pregunta: «¿Qué tema tiene la mejor **tasa** de asistencia?». ¿Se puede responder?",
-              "apoyo": [
-                {
-                  "tipo": "tabla",
-                  "titulo": "Septiembre de 2026 · asistencias registradas por tema",
-                  "columnas": [
-                    "Tema",
-                    "Asistencias registradas"
-                  ],
-                  "filas": [
-                    [
-                      "Datos",
-                      "30"
-                    ],
-                    [
-                      "Seguridad",
-                      "25"
-                    ],
-                    [
-                      "Programación",
-                      "15"
-                    ],
-                    [
-                      "Total",
-                      "70"
-                    ]
-                  ]
-                },
-                {
-                  "tipo": "grafico",
-                  "forma": "barras",
-                  "titulo": "Asistencias registradas en septiembre de 2026, por tema",
-                  "unidad": "asistencias",
-                  "etiquetas": [
-                    "Datos",
-                    "Seguridad",
-                    "Programación"
-                  ],
-                  "series": [
-                    {
-                      "nombre": "Asistencias",
-                      "valores": [
-                        30,
-                        25,
-                        15
-                      ]
-                    }
-                  ],
-                  "nota": "Solo septiembre. 30 + 25 + 15 = 70 asistencias. Son cantidades, no tasas."
-                }
-              ],
+              "titulo": "¿Diciembre se puede comparar?",
+              "consigna": "En diciembre les quedó $2.067.200: el **45,9 %** del ingreso. Camilo dice: «¡Diciembre es nuestro mejor mes!». ¿Qué le dices?",
+              "usaDatos": true,
               "opciones": [
                 {
-                  "texto": "Sí: Datos, con 30 de 100 = 30 %.",
-                  "feedback": "Usaste los 100 inscritos de todo septiembre como si fueran los inscritos de Datos. Ese denominador no está desglosado por tema."
+                  "texto": "Tiene razón: 45,9 % es el porcentaje más alto.",
+                  "feedback": "Mira el periodo: el ingreso de diciembre ya entró completo, pero los gastos van solo hasta el día 6."
                 },
                 {
-                  "texto": "Sí: Datos, con 30 de 70 = 43 %.",
-                  "feedback": "30 de 70 dice qué parte de las asistencias fue de Datos. Sirve para describir, pero no es una tasa de asistencia: para eso faltan los inscritos de Datos."
-                },
-                {
-                  "texto": "Sí: Programación, porque tiene menos asistencias y es más exigente.",
-                  "feedback": "La tabla no dice nada de qué tan exigente es un tema. Y tener menos asistencias no dice qué parte de sus inscritos asistió."
-                },
-                {
-                  "texto": "No: no hay inscritos por tema, así que no hay tasa por tema.",
+                  "texto": "Diciembre va hasta el día 6: el ingreso ya entró, pero faltan casi todos los gastos. No se compara; se marca como incompleto.",
                   "correcta": true
+                },
+                {
+                  "texto": "Hay que borrar diciembre del tablero.",
+                  "feedback": "No hace falta: son compras reales. Basta con decir que va hasta el día 6 y no compararlo."
+                },
+                {
+                  "texto": "Hay que restar los gastos de diciembre del viaje.",
+                  "feedback": "Eso mezcla dos cosas. Lo que les quedó para el viaje se cuenta de julio a noviembre, con meses completos."
+                }
+              ],
+              "explicacion": "Un **periodo incompleto** engaña: aquí el ingreso está completo y los gastos no, así que «les quedó» sale inflado. En el tablero, diciembre se marca como incompleto y la cifra de lo que les quedó va **de julio a noviembre**.",
+              "tema": "periodo-incompleto"
+            },
+            {
+              "id": "n3-quien",
+              "tipo": "seleccion",
+              "fase": "aplicar",
+              "titulo": "¿Quién compra más sin planear?",
+              "consigna": "Con esta tabla, ¿qué respondes a «¿quién compra más sin planear?»",
+              "apoyo": {
+                "tipo": "tabla",
+                "titulo": "Compras por quién pagó · 1 de julio al 6 de diciembre de 2026",
+                "columnas": [
+                  "Quién pagó",
+                  "Compras",
+                  "No planeadas"
+                ],
+                "filas": [
+                  [
+                    "Camilo",
+                    "184",
+                    "50"
+                  ],
+                  [
+                    "Valeria",
+                    "119",
+                    "41"
+                  ]
+                ]
+              },
+              "opciones": [
+                {
+                  "texto": "Camilo, porque tiene 50 compras no planeadas.",
+                  "feedback": "Camilo tiene más en **cantidad**, pero también hizo muchas más compras (184). Calcula el porcentaje de cada uno."
+                },
+                {
+                  "texto": "Depende de cómo se mire: Camilo tiene más en cantidad (50), pero Valeria en porcentaje (41 de 119 = 34,5 %).",
+                  "correcta": true
+                },
+                {
+                  "texto": "Valeria, porque tiene menos compras.",
+                  "feedback": "Tener menos compras no dice nada solo. Lo que cuenta es la parte: 41 de 119."
+                },
+                {
+                  "texto": "Los dos igual: 30 % cada uno.",
+                  "feedback": "El 30 % es de los dos juntos (91 de 303). Por separado: Camilo 27,2 % y Valeria 34,5 %."
                 }
               ],
               "pistas": [
-                "Para la tasa de asistencia de Datos necesitas dos cosas: asistentes de Datos e inscritos de Datos.",
-                "Lee la última definición debajo de la tabla principal."
+                "Divide no planeadas ÷ compras de cada uno.",
+                "Camilo 50 ÷ 184 · Valeria 41 ÷ 119."
               ],
-              "explicacion": "**Sin denominador no hay tasa.** Las barras por tema muestran **cantidades** de septiembre (30, 25 y 15, que suman 70) y así hay que decirlo en una nota. Para comparar tasas por tema harían falta los inscritos de cada tema.",
-              "tema": "sin-denominador"
+              "explicacion": "**Cantidad o porcentaje**, la segunda pregunta del reto: Camilo **50** no planeadas (27,2 %) y Valeria **41** (34,5 %). En el tablero va el **% de no planeadas por quién pagó**, y sin culpar a nadie: la tabla no dice por qué compraron.",
+              "tema": "cantidad-vs-tasa"
             },
             {
               "id": "n3-que-incluir",
               "tipo": "tarjetas",
               "fase": "aplicar",
               "titulo": "¿Entra o no entra?",
-              "consigna": "La pregunta del tablero es: «¿Cómo cambió la asistencia de julio a septiembre de 2026 y qué temas concentraron asistencias en septiembre?». Para cada bloque, decide si lo incluyes.",
+              "consigna": "La pregunta del tablero es: «¿En qué se les va la plata, cuánto les queda cada mes y les alcanza para el viaje?». Para cada bloque, decide si lo incluyes.",
               "botones": {
                 "si": "Lo incluyo",
                 "no": "Lo dejo por fuera"
               },
               "tarjetas": [
                 {
-                  "texto": "Dos indicadores de septiembre: **70 asistentes** y **70 % de asistencia (70 de 100)**.",
+                  "texto": "Cifras clave: **$21.921.300 gastados**, **30 % no planeadas (91 de 303)** y **$3.011.500 les quedaron de julio a noviembre**.",
                   "respuesta": "si",
-                  "explicacion": "Responden cómo le fue a septiembre, con unidad, periodo y denominador."
+                  "explicacion": "El resumen del periodo, con unidad y base. La última responde lo del viaje."
                 },
                 {
-                  "texto": "Una línea con la **tasa de asistencia** de julio, agosto y septiembre.",
+                  "texto": "Un gráfico del **% del ingreso que les quedó** cada mes.",
                   "respuesta": "si",
-                  "explicacion": "Muestra cómo cambió la asistencia mes a mes, con el eje en porcentaje."
+                  "explicacion": "Responde «¿qué mes les quedó menos?» en la misma base para todos los meses."
                 },
                 {
-                  "texto": "Barras de **asistencias por tema** en septiembre, desde cero.",
+                  "texto": "Un gráfico de **gasto por categoría**.",
                   "respuesta": "si",
-                  "explicacion": "Responde «qué temas concentraron asistencias en septiembre». El título debe decir que es solo septiembre."
+                  "explicacion": "Responde «¿en qué se les va la plata?». Vivienda es la más grande."
                 },
                 {
-                  "texto": "Barras de «**tasa de asistencia por tema**» usando los 100 inscritos.",
-                  "respuesta": "no",
-                  "explicacion": "No hay inscritos por tema: ese número no tiene sentido. Si lo pones, engañas al lector."
+                  "texto": "Un gráfico del **% de compras no planeadas por quién pagó**.",
+                  "respuesta": "si",
+                  "explicacion": "Compara a los dos con su base, sin culpar a nadie."
                 },
                 {
-                  "texto": "La lista de asistentes con nombre y número de documento.",
+                  "texto": "La lista de las 303 compras, con el detalle de cada una.",
                   "respuesta": "no",
-                  "explicacion": "No responde la pregunta y expone datos personales. Usar datos con responsabilidad también es saber qué **no** mostrar."
+                  "explicacion": "Un tablero resume. El detalle se queda en TablaGastos."
                 },
                 {
-                  "texto": "El número de libros prestados en septiembre.",
+                  "texto": "Una cifra de «gastos de diciembre» calculada como si el mes ya hubiera terminado.",
                   "respuesta": "no",
-                  "explicacion": "Puede interesarle a la biblioteca, pero no responde esta pregunta (y no está en estas tablas). Cada bloque responde una parte de la pregunta; si no, sobra."
+                  "explicacion": "Eso sería una estimación presentada como dato. Diciembre solo se marca como incompleto."
                 }
               ],
-              "explicacion": "Un tablero no es «todo lo que tengo»: son **pocas piezas** que responden **una pregunta**. Lo que no ayuda a responderla, o lo que expone a personas, se queda por fuera.",
+              "explicacion": "El tablero del reto es más corto que el de Juan: **3 cifras clave, 4 gráficos y conclusiones**. Lo que no responde la pregunta se queda por fuera.",
               "tema": "tablero"
+            },
+            {
+              "id": "n3-herramientas",
+              "tipo": "emparejar",
+              "fase": "entender",
+              "titulo": "¿Excel, Power Query o Power BI?",
+              "consigna": "El tablero del reto también se puede armar en Power BI. Para cada tarea, toca **dónde se hace**.",
+              "tipos": [
+                {
+                  "id": "excel",
+                  "texto": "Excel",
+                  "ayuda": "la hoja de cálculo: celdas, fórmulas, limpiar a mano"
+                },
+                {
+                  "id": "powerquery",
+                  "texto": "Power Query",
+                  "ayuda": "el ETL: traer los datos y dejarlos listos"
+                },
+                {
+                  "id": "powerbi",
+                  "texto": "Power BI",
+                  "ayuda": "el modelo y el tablero: relaciones, medidas y visuales"
+                }
+              ],
+              "pares": [
+                {
+                  "item": "Sumar los gastos de julio con =SUMA() en una celda.",
+                  "correcto": "excel",
+                  "feedback": "Fórmulas en celdas: Excel."
+                },
+                {
+                  "item": "Corregir a mano un monto mal escrito, como en la clase 2.",
+                  "correcto": "excel",
+                  "feedback": "Limpiar a mano, celda por celda, es trabajo de Excel."
+                },
+                {
+                  "item": "Traer TablaGastos y TablaIngresos del Excel y revisar que «Monto» sea número.",
+                  "correcto": "powerquery",
+                  "feedback": "Extraer y revisar tipos es el ETL: Power Query."
+                },
+                {
+                  "item": "Unir TablaIngresos y TablaGastos por el «Mes».",
+                  "correcto": "powerbi",
+                  "feedback": "Las relaciones entre tablas se hacen en el modelo de Power BI."
+                },
+                {
+                  "item": "Crear la medida «Les quedó» = ingreso − gastos.",
+                  "correcto": "powerbi",
+                  "feedback": "Las medidas son de Power BI."
+                }
+              ],
+              "explicacion": "**Excel** es la hoja de cálculo. **Power Query** hace el **ETL**: extrae, transforma y carga los datos. **Power BI** une las tablas, calcula medidas y dibuja el tablero.",
+              "tema": "power-query-etl"
             },
             {
               "id": "n3-relato",
               "tipo": "emparejar",
               "fase": "entender",
               "titulo": "Hallazgo, hipótesis o pregunta",
-              "consigna": "Este es el tablero de la biblioteca. Para cada frase que alguien propuso para el texto, toca qué tipo de frase es.",
+              "consigna": "Este es el tablero de Camilo y Valeria. Para cada frase propuesta para las conclusiones, toca qué tipo de frase es.",
               "apoyo": [
                 {
                   "tipo": "texto",
-                  "texto": "**Tablero de los talleres de alfabetización digital · julio a septiembre de 2026.** Indicadores de septiembre: **70 asistentes** · **70 % de asistencia** (70 de 100 inscritos)."
+                  "texto": "**Las cuentas de Camilo y Valeria · 1 de julio al 6 de diciembre de 2026.** Gastado **$21.921.300** · **30 % no planeadas** (91 de 303) · les quedaron **$3.011.500** de julio a noviembre."
                 },
                 {
                   "tipo": "grafico",
                   "forma": "lineas",
-                  "titulo": "Tasa de asistencia por mes, julio a septiembre de 2026",
+                  "titulo": "% del ingreso que les quedó, julio a noviembre de 2026",
                   "unidad": "%",
                   "etiquetas": [
-                    "Julio",
-                    "Agosto",
-                    "Septiembre"
+                    "Jul",
+                    "Ago",
+                    "Sep",
+                    "Oct",
+                    "Nov"
                   ],
                   "series": [
                     {
-                      "nombre": "Tasa de asistencia",
+                      "nombre": "% que les quedó",
                       "valores": [
-                        70,
-                        80,
-                        70
+                        18,
+                        7,
+                        13.6,
+                        6.5,
+                        21.8
                       ]
                     }
                   ],
                   "ejeDesde": 0,
-                  "nota": "Tasa = asistentes ÷ inscritos. Julio 56 de 80 · agosto 72 de 90 · septiembre 70 de 100."
-                },
-                {
-                  "tipo": "grafico",
-                  "forma": "barras",
-                  "titulo": "Asistencias registradas en septiembre de 2026, por tema",
-                  "unidad": "asistencias",
-                  "etiquetas": [
-                    "Datos",
-                    "Seguridad",
-                    "Programación"
-                  ],
-                  "series": [
-                    {
-                      "nombre": "Asistencias",
-                      "valores": [
-                        30,
-                        25,
-                        15
-                      ]
-                    }
-                  ],
-                  "nota": "Solo septiembre. 30 + 25 + 15 = 70 asistencias. Son cantidades, no tasas."
+                  "nota": "Les quedó ÷ ingreso ($4.500.000 al mes). Diciembre no va: está incompleto."
                 }
               ],
               "tipos": [
@@ -1912,95 +2008,96 @@
               ],
               "pares": [
                 {
-                  "item": "«En septiembre asistió el 70 % de los inscritos (70 de 100), 10 puntos porcentuales menos que en agosto.»",
+                  "item": "«En octubre les quedó $293.800, el 6,5 % del ingreso: el mes más apretado.»",
                   "correcto": "hallazgo",
-                  "feedback": "Dice lo que muestran las tablas, con cifras que se pueden comprobar: es un hallazgo."
+                  "feedback": "Sale de los datos, con cifras: es un hallazgo."
                 },
                 {
-                  "item": "«La campaña de septiembre falló.»",
+                  "item": "«En octubre gastaron más porque hubo muchos cumpleaños.»",
                   "correcto": "hipotesis",
-                  "feedback": "La tabla no dice nada de una campaña. Puede ser una explicación, pero todavía es una suposición: una hipótesis."
+                  "feedback": "La tabla no dice por qué. Es una posible causa sin comprobar."
                 },
                 {
-                  "item": "«Revisar con el equipo qué pudo cambiar entre agosto y septiembre antes de ajustar la convocatoria.»",
+                  "item": "«Antes del viaje, revisar juntos las compras no planeadas de los meses apretados.»",
                   "correcto": "recomendacion",
-                  "feedback": "Propone qué revisar, sin culpar a nadie ni dar una causa por segura: es una recomendación prudente."
+                  "feedback": "Propone qué revisar, sin culpar a nadie: es una recomendación prudente."
                 },
                 {
-                  "item": "«¿Cambiaron los horarios o la forma de convocar? Faltan datos para saberlo.»",
+                  "item": "«¿Cómo va a cerrar diciembre? Hay que esperar a que termine el mes.»",
                   "correcto": "pendiente",
-                  "feedback": "Pide datos que la tabla no tiene: es una pregunta pendiente."
+                  "feedback": "Necesita datos que todavía no existen: es una pregunta pendiente."
                 },
                 {
-                  "item": "«Datos fue el tema con más asistencias en septiembre: 30 de 70.»",
+                  "item": "«Valeria tiene el porcentaje más alto de compras no planeadas: 41 de 119 (34,5 %).»",
                   "correcto": "hallazgo",
-                  "feedback": "Sale directo de la tabla por tema de septiembre, con cifras: es un hallazgo."
+                  "feedback": "Es una cifra que se puede comprobar, dicha sin culpar: es un hallazgo."
                 }
               ],
               "pistas": [
-                "Pregúntate: ¿esta frase se puede comprobar con las tablas?",
+                "¿Se puede comprobar con las tablas?",
                 "Si da una causa que la tabla no muestra, es una hipótesis."
               ],
-              "explicacion": "Un buen texto de tablero tiene un **hallazgo** con cifras, una **recomendación prudente** y una **pregunta pendiente**. Las hipótesis no se esconden: se convierten en preguntas para investigar.",
+              "explicacion": "Unas buenas conclusiones tienen un **hallazgo** con cifras, una **recomendación prudente** y una **pregunta pendiente**, sin culpar a ninguno de los dos.",
               "tema": "hallazgo-hipotesis-limite"
             },
             {
               "id": "n3-reto",
               "tipo": "constructor",
               "fase": "aplicar",
-              "titulo": "El reto: el tablero de la biblioteca",
-              "consigna": "Prepara un tablero de una sola vista para la coordinación de la biblioteca. Debe mostrar **dos indicadores de septiembre**, la **tendencia mensual de tasas** y la **distribución de asistencias por tema**. Añade un texto corto que ayude a interpretarlo y haga visible lo que todavía no puede concluirse.",
+              "titulo": "El reto: el tablero de Camilo y Valeria",
+              "consigna": "Arma el tablero de Camilo y Valeria: **3 cifras clave**, **4 gráficos** (gasto por mes, % del ingreso que les quedó, gasto por categoría y % de no planeadas por quién pagó) y unas **conclusiones** que respondan las tres preguntas.",
               "pasos": [
                 {
                   "clave": "pregunta",
-                  "titulo": "1 · Mi pregunta, para quién es y qué periodos usa",
-                  "ayuda": "Escribe la pregunta, para quién es el tablero y qué meses cubre cada bloque.",
+                  "titulo": "1 · Mi pregunta y el periodo",
+                  "ayuda": "Escribe la pregunta, para quién es y qué periodo cubre.",
                   "pistas": [
-                    "El tablero es para la coordinación de la biblioteca.",
-                    "La línea usa julio a septiembre de 2026; los indicadores y las barras, solo septiembre."
+                    "El tablero es para Camilo y Valeria.",
+                    "Periodo: 1 de julio al 6 de diciembre de 2026; lo que les quedó, de julio a noviembre."
                   ]
                 },
                 {
                   "clave": "indicadores",
-                  "titulo": "2 · Mis dos indicadores",
-                  "ayuda": "Cada uno con **unidad**, **periodo** y, si es porcentaje, su **denominador** a la vista. Puedes marcar las filas que usaste.",
+                  "titulo": "2 · Mis 3 cifras clave",
+                  "ayuda": "Con **unidad**, **periodo** y **base**. Puedes marcar las filas que usaste.",
                   "pistas": [
-                    "Septiembre está en las filas 05 y 06.",
-                    "Asistentes: 38 + 32. Inscritos: 50 + 50.",
-                    "Tasa: 70 ÷ 100 = 0,70 → 70 %. Escribe «70 de 100» al lado, y «asistentes» o «%» junto a cada 70."
+                    "Gastado: suma la columna Gastos ($21.921.300).",
+                    "No planeadas: 91 de 303 → 30 %.",
+                    "Les quedó de julio a noviembre: $3.011.500 (13,4 % del ingreso)."
                   ],
                   "permiteFilas": true
                 },
                 {
                   "clave": "graficos",
-                  "titulo": "3 · Mis dos gráficos",
-                  "ayuda": "Describe cada gráfico: tipo, título con periodo, qué va en cada eje y desde dónde arranca.",
+                  "titulo": "3 · Mis 4 gráficos",
+                  "ayuda": "Tipo, título con periodo y qué va en cada eje.",
                   "pistas": [
-                    "Línea: tasa de asistencia por mes (70 %, 80 %, 70 %), con el eje en porcentaje y los meses en orden.",
-                    "Barras: asistencias por tema en septiembre (30, 25, 15), desde cero. Son cantidades, no tasas."
+                    "Gasto por mes (columnas), con diciembre marcado como incompleto.",
+                    "% del ingreso que les quedó (línea, jul–nov).",
+                    "Gasto por categoría (barras, de mayor a menor).",
+                    "% de no planeadas por quién pagó (barras desde cero)."
                   ]
                 },
                 {
                   "clave": "relato",
-                  "titulo": "4 · Hallazgo, recomendación y pregunta pendiente",
-                  "ayuda": "Tres frases cortas. Agrega la fuente (ficticia) y una limitación.",
+                  "titulo": "4 · Mis conclusiones",
+                  "ayuda": "Responde las tres preguntas: ¿qué mes les quedó menos?, ¿cantidad o porcentaje?, ¿diciembre se puede comparar?",
                   "pistas": [
-                    "Hallazgo: una frase con cifras que se pueda comprobar en las tablas.",
-                    "Recomendación: qué revisar con el equipo, sin culpar a una campaña.",
-                    "Pregunta pendiente: algo que necesita datos nuevos, como los horarios o la convocatoria."
+                    "Octubre: 6,5 % del ingreso.",
+                    "Camilo más en cantidad, Valeria más en porcentaje.",
+                    "Diciembre va hasta el día 6: no se compara."
                   ]
                 }
               ],
               "verificacion": [
-                "Mi pregunta dice para quién es el tablero y qué periodos usa.",
-                "Cada indicador tiene unidad, periodo y, si es tasa, su denominador.",
-                "La línea muestra tasas (%) y las barras muestran cantidades desde cero.",
-                "No calculé una tasa por tema.",
-                "Mi texto separa hallazgo, recomendación y pregunta pendiente, sin culpar a nadie.",
-                "Texto y gráficos hablan del mismo periodo, y anoté la fuente y una limitación."
+                "Mi pregunta dice para quién es y qué periodo cubre.",
+                "Cada cifra clave tiene unidad, periodo y, si es porcentaje, su base.",
+                "Lo que les quedó va de julio a noviembre, sin diciembre.",
+                "Comparé a Camilo y Valeria con su porcentaje, no solo con la cantidad.",
+                "Mis conclusiones no culpan a ninguno de los dos."
               ],
-              "ejemplo": "«Pregunta: ¿cómo cambió la asistencia de julio a septiembre de 2026 y qué temas concentraron asistencias en septiembre? Tablero para la coordinación de la biblioteca. Indicadores de septiembre (filas 05 y 06): **70 asistentes** y **70 % de asistencia (70 de 100 inscritos)**. Gráfico 1: línea «Tasa de asistencia por mes, julio a septiembre de 2026», con 70 %, 80 % y 70 %. Gráfico 2: barras desde cero «Asistencias registradas en septiembre de 2026, por tema»: Datos 30, Seguridad 25, Programación 15 (total 70). Hallazgo: los inscritos crecieron de 80 a 100; la tasa subió a 80 % en agosto y en septiembre volvió a 70 %: 2 asistentes menos y 10 puntos porcentuales menos que en agosto. Recomendación: revisar con el equipo qué pudo cambiar entre agosto y septiembre antes de ajustar la convocatoria. Pregunta pendiente: ¿cambiaron los horarios o la forma de convocar? Fuente: registro ficticio de la biblioteca. Limitación: no hay inscritos por tema, así que las barras no dicen qué tema tiene mejor asistencia.»",
-              "explicacion": "No se busca un tablero bonito: se busca uno que **otra persona pueda leer y comprobar** desde las tablas.",
+              "ejemplo": "«Pregunta: ¿en qué se les va la plata, cuánto les queda cada mes y les alcanza para el viaje? Tablero para Camilo y Valeria, del 1 de julio al 6 de diciembre de 2026. Cifras clave: **$21.921.300 gastados**, **30 % de compras no planeadas (91 de 303)** y **$3.011.500 les quedaron de julio a noviembre (13,4 % del ingreso)**. Gráficos: gasto por mes (dic va hasta el día 6), % del ingreso que les quedó (18 %, 7 %, 13,6 %, 6,5 %, 21,8 %), gasto por categoría (vivienda primero) y % de no planeadas por quién pagó (Camilo 27,2 %, Valeria 34,5 %). Conclusiones: octubre fue el mes que menos les quedó (6,5 %). Camilo tiene más compras no planeadas en cantidad (50) y Valeria en porcentaje (34,5 %). Diciembre no se compara: va hasta el día 6. Si guardaron lo de julio a noviembre, el viaje de $2.400.000 alcanza, con poco margen.»",
+              "explicacion": "Un tablero que **otra persona puede leer y comprobar**, y que no culpa a nadie.",
               "tema": "hallazgo-hipotesis-limite"
             },
             {
@@ -2012,14 +2109,14 @@
               "frases": [
                 {
                   "clave": "cierre-ayuda",
-                  "inicio": "Mi tablero ayuda a saber…"
+                  "inicio": "Mi tablero les ayuda a Camilo y Valeria a saber…"
                 },
                 {
                   "clave": "cierre-falta",
                   "inicio": "Todavía necesitamos averiguar…"
                 }
               ],
-              "explicacion": "El procedimiento en una línea: **pregunta y periodo → indicadores con unidad y denominador → cantidad y tasa por separado → gráficos que responden → relato con límites.**"
+              "explicacion": "El procedimiento en una línea: **pregunta y periodo → cifras clave con unidad y base → cantidad y porcentaje por separado → un gráfico por pregunta → conclusiones con límites.**"
             }
           ]
         }
@@ -2027,66 +2124,98 @@
       "conceptos": [
         {
           "termino": "Tablero",
-          "definicion": "Una sola vista con pocos indicadores, gráficos y un texto corto que responden **una pregunta**.",
-          "ejemplo": "El tablero de la biblioteca: dos indicadores de septiembre, una línea de tasas y barras por tema."
+          "definicion": "Una sola vista con cifras clave, gráficos, filtros y conclusiones que responden **una pregunta**.",
+          "ejemplo": "El tablero de Camilo y Valeria: 3 cifras clave y 4 gráficos."
         },
         {
-          "termino": "Indicador clave (KPI)",
-          "definicion": "Una cifra importante para la pregunta, con unidad, periodo y, si es porcentaje, su denominador.",
-          "ejemplo": "«70 % de asistencia en septiembre de 2026 (70 de 100 inscritos)»."
+          "termino": "Cifra clave (KPI)",
+          "definicion": "Una cifra importante para la pregunta, con unidad, periodo y, si es porcentaje, su base.",
+          "ejemplo": "«$3.011.500 les quedaron de julio a noviembre de 2026 (13,4 % del ingreso)»."
         },
         {
           "termino": "Cantidad",
           "definicion": "Cuántos hubo. Responde «¿cuántos?».",
-          "ejemplo": "70 asistentes en septiembre."
+          "ejemplo": "50 compras no planeadas de Camilo."
         },
         {
-          "termino": "Tasa",
-          "definicion": "Qué parte del total: la parte ÷ la base. Responde «¿de cada 100, cuántos?».",
-          "ejemplo": "70 ÷ 100 = 70 % de asistencia."
-        },
-        {
-          "termino": "Denominador",
-          "definicion": "La base de una tasa: va abajo en la división.",
-          "ejemplo": "Para la asistencia, la base son los inscritos: 70 ÷ 100, no 100 ÷ 70."
+          "termino": "Porcentaje",
+          "definicion": "Qué parte del total: la parte ÷ la base.",
+          "ejemplo": "Valeria: 41 ÷ 119 = 34,5 % de compras no planeadas."
         },
         {
           "termino": "Puntos porcentuales",
-          "definicion": "La diferencia entre dos tasas.",
-          "ejemplo": "De 80 % a 70 % hay 10 puntos porcentuales, aunque fueron solo 2 asistentes menos."
+          "definicion": "La diferencia entre dos porcentajes.",
+          "ejemplo": "De 13,6 % a 6,5 % hay 7,1 puntos porcentuales, que fueron $316.200 menos."
         },
         {
-          "termino": "Sin denominador no hay tasa",
-          "definicion": "Si no tienes la base de una categoría, solo puedes mostrar cantidades.",
-          "ejemplo": "No hay inscritos por tema: las barras por tema son cantidades."
+          "termino": "Periodo incompleto",
+          "definicion": "Un periodo que todavía no termina: no se compara con uno completo.",
+          "ejemplo": "Diciembre va hasta el día 6: el ingreso ya entró, pero faltan los gastos."
         },
         {
-          "termino": "Hallazgo e hipótesis",
-          "definicion": "El hallazgo es lo que muestran los datos; la hipótesis, una posible causa aún sin comprobar.",
-          "ejemplo": "Hallazgo: «la tasa bajó 10 puntos». Hipótesis: «la campaña falló»."
+          "termino": "Relación entre tablas",
+          "definicion": "Une dos tablas por una columna que comparten.",
+          "ejemplo": "TablaIngresos y TablaGastos se unen por el Mes."
+        },
+        {
+          "termino": "Power Query (ETL)",
+          "definicion": "Extrae los datos, los transforma (limpia) y los carga listos, y repite los pasos con «Actualizar».",
+          "ejemplo": "Trae TablaGastos y TablaIngresos del Excel a Power BI."
         }
       ],
-      "fraseClave": "Un tablero responde una pregunta: cada cifra con su unidad, su periodo y su denominador, y un texto que no inventa causas.",
+      "fraseClave": "Un tablero responde una pregunta: cifras clave con unidad, periodo y base, un gráfico por pregunta y conclusiones que no culpan a nadie.",
       "paraLlevar": {
-        "consigna": "Prepara un tablero de una sola vista para la coordinación de la biblioteca: dos indicadores de septiembre, la tendencia mensual de tasas y la distribución de asistencias por tema, con un texto corto que haga visible lo que todavía no puede concluirse.",
+        "consigna": "Arma el tablero de Camilo y Valeria: 3 cifras clave, 4 gráficos y unas conclusiones que respondan las tres preguntas del reto.",
         "pasos": [
-          "Escribe la pregunta, para quién es el tablero y qué periodos usa.",
-          "Calcula y rotula dos indicadores de septiembre con unidad, periodo y denominador.",
-          "Haz una línea de la tasa de asistencia por mes, con el eje en porcentaje.",
-          "Haz barras de asistencias por tema en septiembre, desde cero (cantidades, no tasas).",
-          "Escribe un hallazgo con cifras, una recomendación prudente y una pregunta pendiente, con fuente y una limitación."
+          "Escribe la pregunta, para quién es y qué periodo cubre.",
+          "Calcula las 3 cifras clave: gastado, % de no planeadas y lo que les quedó de julio a noviembre.",
+          "Haz los 4 gráficos: gasto por mes, % del ingreso que les quedó, gasto por categoría y % de no planeadas por quién pagó.",
+          "Marca diciembre como incompleto.",
+          "Escribe las conclusiones: qué mes les quedó menos, cantidad o porcentaje, y si diciembre se puede comparar."
         ],
         "lupa": [
           "Dice para quién es y qué periodo cubre.",
-          "Se responde con indicadores que tienen unidad y denominador.",
-          "Separa cantidades de tasas.",
-          "Dice qué no se puede concluir todavía."
+          "Las cifras clave tienen unidad y base.",
+          "Separa cantidades de porcentajes.",
+          "No culpa a nadie."
         ]
-      }
+      },
+      "enClase": [
+        {
+          "tipo": "texto",
+          "texto": "En clase el reto usa dos tablas: **TablaGastos**, con las 303 compras (septiembre y octubre son las mismas 120 compras de la clase 5), y **TablaIngresos**, con una fila por mes. Las cifras de esta misión son **las mismas** de la clase."
+        },
+        {
+          "tipo": "tabla",
+          "titulo": "Las cifras clave del reto (sin filtros)",
+          "columnas": [
+            "Cifra",
+            "Valor"
+          ],
+          "filas": [
+            [
+              "Gastado",
+              "$21.921.300"
+            ],
+            [
+              "Compras no planeadas",
+              "91 de 303 (30 %)"
+            ],
+            [
+              "Les quedó de julio a noviembre",
+              "$3.011.500 (13,4 % del ingreso)"
+            ],
+            [
+              "Viaje a Santa Marta",
+              "$2.400.000"
+            ]
+          ]
+        }
+      ]
     }
   },
   "teoria": {
-    "intro": "Un tablero junta en una sola vista las cifras y gráficos que responden una pregunta, con un texto corto que ayuda a leerlos. Es como el resumen del partido: el marcador, un par de datos clave y una frase que cuenta qué pasó, sin inventar lo que no se vio.",
+    "intro": "Un tablero junta en una sola vista las cifras clave, los gráficos y los filtros que responden una pregunta, con unas conclusiones cortas que ayudan a leerlos. Es como el resumen del partido: el marcador, un par de datos clave y una frase que cuenta qué pasó, sin inventar lo que no se vio. Se puede armar en Excel o en Power BI.",
     "platzi": [
       {
         "curso": "Data1 · Fundamentos del análisis de datos",
@@ -2140,92 +2269,119 @@
       }
     ],
     "ampliacion": [
-      "Periodos, cantidades, tasas y puntos porcentuales en una misma vista",
-      "Qué hacer cuando no hay denominador por categoría (no se puede calcular una tasa por tema)"
+      "Cifras clave, cantidades, porcentajes y puntos porcentuales en una misma vista",
+      "Excel, Power Query (ETL) y Power BI: qué hace cada uno"
     ],
     "temas": [
       {
         "id": "tablero",
         "titulo": "Tablero: una vista para una pregunta",
         "idea": "Un tablero reúne pocas piezas que, juntas, responden una pregunta.",
-        "explicacion": "Un **tablero** (o dashboard) es una sola vista con indicadores, gráficos y un texto corto. Antes de decorar, define **para quién** es, **qué pregunta** responde y **qué periodo** cubre. Cada bloque debe ayudar a responder una parte de esa pregunta; si un bloque no aporta, sobra.",
+        "explicacion": "Un **tablero** (o dashboard) es una sola vista con **cifras clave** arriba, **gráficos** (uno por pregunta), **filtros** a un lado y **conclusiones** abajo. Antes de decorar, define **para quién** es, **qué pregunta** responde y **qué periodo** cubre. Si un bloque no ayuda a responder, sobra.",
         "cotidiano": "El tablero del carro muestra velocidad y gasolina: lo justo para manejar, no todo lo que pasa en el motor.",
-        "ejemplo": "Datos ficticios de un club de lectura: pregunta «¿Cómo cambió la asistencia de abril a junio y qué actividades concentraron asistencias en junio?». Bloques: dos indicadores de junio, una línea mensual y unas barras por actividad.",
-        "enElReto": "Escribe la pregunta y los periodos antes de ubicar los bloques. Mantén separadas la tabla mensual y la tabla por tema."
+        "ejemplo": "Los pedidos de Juan: tres cifras clave (pedidos, % cancelados, ventas), un gráfico para cada pregunta y filtros de Mes y Barrio.",
+        "enElReto": "Escribe la pregunta y el periodo antes de ubicar los bloques. El tablero del reto lleva 3 cifras clave y 4 gráficos."
       },
       {
         "id": "kpi",
-        "titulo": "Indicador clave (KPI)",
-        "idea": "Un KPI es una cifra importante para la pregunta, con su unidad y su periodo.",
-        "explicacion": "**KPI** viene del inglés y significa **indicador clave**: una cifra que resume algo importante para la decisión. Un KPI sin unidad ni periodo no se entiende: «39» no dice nada; «39 asistentes en junio» sí. Si muestras un porcentaje, deja ver de dónde sale su denominador.",
-        "cotidiano": "En el recibo de servicios, el consumo del mes en kWh es un indicador clave: te dice cuánto gastaste ese mes.",
-        "ejemplo": "Club de lectura ficticio, junio: «39 asistentes» y «65 % de asistencia (39 de 60 inscritos)».",
-        "enElReto": "Calcula y rotula los dos indicadores del mes que pide el reto, con unidad, periodo y denominador visible."
+        "titulo": "Cifra clave (KPI)",
+        "idea": "Una cifra clave es importante para la pregunta y lleva su unidad, su periodo y su base.",
+        "explicacion": "**KPI** viene del inglés y significa **indicador clave**. Una cifra clave sin unidad ni periodo no se entiende: «446» no dice nada; «446 pedidos del 1 de agosto al 6 de diciembre» sí. Si es un porcentaje, deja ver su base: «8,1 % (36 de 446)».",
+        "cotidiano": "En el recibo de servicios, el consumo del mes en kWh es una cifra clave: dice cuánto gastaste y en qué mes.",
+        "ejemplo": "Juan: «446 pedidos», «8,1 % cancelados (36 de 446)» y «$6.754.500 en ventas», todo del 1 de agosto al 6 de diciembre de 2026.",
+        "enElReto": "Rotula tus 3 cifras clave con unidad, periodo y base. Lo que les quedó va de julio a noviembre."
+      },
+      {
+        "id": "filtros",
+        "titulo": "Filtros que cambian todo",
+        "idea": "Un filtro (segmentador) cambia todas las cifras y gráficos del tablero a la vez.",
+        "explicacion": "En Excel, los **segmentadores** se conectan a todas las tablas dinámicas (clic derecho > Conexiones de informe). En Power BI, un clic en un filtro o en una barra filtra todo lo demás. Así, el mismo tablero responde preguntas más pequeñas: «¿y solo en noviembre?», «¿y solo en Manrique?».",
+        "cotidiano": "En una tienda en línea, al marcar «talla M», todas las prendas que ves cambian a la vez.",
+        "ejemplo": "Juan toca «Noviembre» y las cifras clave pasan a 120 pedidos y 5 % de cancelados.",
+        "enElReto": "Si te sobra tiempo, agrega filtros de Mes y de Quién pagó."
       },
       {
         "id": "cantidad-vs-tasa",
-        "titulo": "Cantidad frente a tasa",
-        "idea": "Que vayan más personas no significa que haya ido una mayor proporción de los inscritos.",
-        "explicacion": "La **cantidad** dice cuántos asistieron. La **tasa de asistencia** dice cuántos asistieron **de cada 100 inscritos** (asistentes ÷ inscritos). Pueden moverse en direcciones distintas: si crecen mucho los inscritos, puede haber más asistentes y aun así menor tasa. Aunque una cantidad y un porcentaje coincidan en número, son cosas diferentes.",
+        "titulo": "Cantidad frente a porcentaje",
+        "idea": "Tener más no significa tener una parte mayor: depende de la base.",
+        "explicacion": "La **cantidad** dice cuántos hubo. El **porcentaje** dice cuántos **de cada 100** (la parte ÷ la base). Pueden contar cosas distintas: un grupo grande puede tener más casos y, aun así, una parte menor. Para comparar grupos de distinto tamaño, el porcentaje es más justo.",
         "cotidiano": "Si invitas a más gente a tu cumpleaños, pueden llegar más personas y aun así faltar una mayor parte de los invitados.",
-        "ejemplo": "Club ficticio: abril 34 de 40 (85 %), mayo 38 de 50 (76 %), junio 39 de 60 (65 %). Los asistentes suben y la tasa baja.",
-        "enElReto": "Calcula la tasa de cada mes dividiendo asistentes entre inscritos y compara cómo se mueven las cantidades y las tasas."
+        "ejemplo": "Juan: Belén tiene más cancelados (11), pero Manrique el porcentaje más alto (9 de 75 = 12 %).",
+        "enElReto": "Compara a Camilo y Valeria con el % de compras no planeadas, no solo con la cantidad."
       },
       {
         "id": "puntos-porcentuales",
         "titulo": "Puntos porcentuales",
-        "idea": "La diferencia entre dos tasas se dice en puntos porcentuales, no en personas.",
-        "explicacion": "Si una tasa pasa de 76 % a 65 %, bajó **11 puntos porcentuales**. Eso no quiere decir que fueron 11 personas menos: hay que mirar la columna de asistentes para saber cuántas personas cambiaron. En un tablero conviene decir las dos cosas por separado.",
+        "idea": "La diferencia entre dos porcentajes se dice en puntos porcentuales.",
+        "explicacion": "Si un porcentaje pasa de 8 % a 10 %, subió **2 puntos porcentuales**. Eso no quiere decir que fueron 2 casos más: hay que mirar la cantidad para saber cuántos cambiaron. En un tablero conviene decir las dos cosas por separado.",
         "cotidiano": "Si tu equipo ganaba el 60 % de los partidos y ahora gana el 55 %, bajó 5 puntos porcentuales, sin importar cuántos partidos jugó.",
-        "ejemplo": "Club ficticio: de mayo a junio hay 1 asistente más (38 → 39), pero la tasa bajó 11 puntos porcentuales (76 % → 65 %).",
-        "enElReto": "Al comparar dos meses, escribe por un lado el cambio en asistentes y por otro el cambio en puntos porcentuales."
+        "ejemplo": "Juan: de septiembre a octubre hubo 3 cancelados más (8 → 11) y el porcentaje subió 2 puntos porcentuales (8 % → 10 %).",
+        "enElReto": "Al comparar dos meses, di por un lado el cambio en pesos y por otro el cambio en puntos porcentuales."
       },
       {
-        "id": "sin-denominador",
-        "titulo": "Sin denominador no hay tasa",
-        "idea": "Para calcular una tasa por categoría necesitas la base de esa categoría.",
-        "explicacion": "Si tienes asistencias por tema, pero no tienes inscritos por tema, **no puedes** calcular una tasa por tema. Usar el total de inscritos como si fuera de un solo tema da un número sin sentido. En ese caso, las barras muestran **cantidades** y lo dices claramente.",
-        "cotidiano": "Sabes cuántos goles hizo cada jugador, pero no cuántos tiros hizo cada uno: no puedes decir quién tiene mejor puntería.",
-        "ejemplo": "Club ficticio, junio: cocina 20, inglés 12, música 7 asistencias (suman 39). No hay inscritos por actividad, así que solo se grafican cantidades.",
-        "enElReto": "Para la distribución por tema, grafica cantidades y explica por qué no hay tasa por tema."
+        "id": "periodo-incompleto",
+        "titulo": "¿Diciembre se puede comparar?",
+        "idea": "Un periodo que todavía no termina no se compara con uno completo.",
+        "explicacion": "Si diciembre va hasta el día 6, sus pedidos, ventas o gastos van a parecer bajísimos, y no es porque el mes haya sido malo: es que **faltan días**. En el tablero se deja, pero **marcado como incompleto** («dic va hasta el día 6»). Si quieres estimar el mes completo, dilo como **estimación**, aparte de las cifras reales.",
+        "cotidiano": "No dices que un partido terminó 0 a 0 si apenas van 10 minutos.",
+        "ejemplo": "Juan: diciembre tiene 26 pedidos en 6 días; noviembre tuvo 120 en 30 días. No se comparan.",
+        "enElReto": "Lo que les quedó se cuenta de julio a noviembre. Diciembre se marca como incompleto."
+      },
+      {
+        "id": "excel-y-powerbi",
+        "titulo": "Excel y Power BI",
+        "idea": "Excel es una hoja de cálculo; Power BI está hecho para mostrar tableros.",
+        "explicacion": "En **Excel** guardamos datos, hacemos cuentas con fórmulas, limpiamos y armamos tablas y gráficos dinámicos. **Sí se puede armar un tablero en Excel**: lo hicimos en clase. **Power BI** existe porque, cuando los datos crecen o llegan cada mes, armar y mantener el tablero allá es más fácil: un clic filtra todo, aguanta muchos más datos y con «Actualizar» trae los datos nuevos. Power BI Desktop es gratis.",
+        "cotidiano": "Puedes hacer la lista del mercado en un cuaderno o en una app: los dos sirven, pero la app suma sola y la compartes fácil.",
+        "ejemplo": "El mismo tablero de Juan, en Excel con tablas dinámicas y segmentadores, y en Power BI con medidas y visuales.",
+        "enElReto": "Arma el reto en Excel. Si te animas, repítelo en Power BI con las mismas dos tablas."
+      },
+      {
+        "id": "power-query-etl",
+        "titulo": "Power Query y el ETL",
+        "idea": "Power Query hace ETL: extrae, transforma y carga los datos, y repite los pasos solo.",
+        "explicacion": "**ETL** son tres pasos: **E**xtraer (traer los datos de un Excel, un CSV, una carpeta o la web), **T**ransformar (limpiarlos: tipos de dato, filas vacías, textos, columnas nuevas) y **cargar** (en inglés, *Load*: dejarlos listos en Excel o en Power BI). En la clase 2 hicimos la «T» a mano. **Power Query** hace esa misma limpieza, pero **la graba**: si el otro mes llegan datos nuevos, se da «Actualizar» y listo. Está en Excel (Datos > Obtener datos) y en Power BI (Transformar datos).",
+        "cotidiano": "Es como una receta escrita: la primera vez te demoras; después, con los ingredientes nuevos, repites los mismos pasos sin pensar.",
+        "ejemplo": "Juan: Power Query trae TablaPedidos del Excel, revisa que «Fecha» sea fecha y crea «N.º mes» para ordenar los meses. Cuando llegan los pedidos del resto de diciembre, «Actualizar» y el tablero cambia solo.",
+        "enElReto": "En Power BI, carga TablaGastos y TablaIngresos con Power Query y únelas por el Mes."
       },
       {
         "id": "hallazgo-hipotesis-limite",
         "titulo": "Hallazgo, recomendación y pregunta pendiente",
-        "idea": "Una narrativa responsable separa lo que muestran los datos de lo que todavía suponemos.",
-        "explicacion": "El texto del tablero puede tener tres frases: un **hallazgo** con cifras (lo que se ve), una **recomendación prudente** (qué revisar) y una **pregunta pendiente** (qué datos faltan). Una **hipótesis** es una posible explicación que aún no está comprobada. Usar los datos con responsabilidad es no culpar a nadie sin evidencia.",
+        "idea": "Unas conclusiones responsables separan lo que muestran los datos de lo que todavía suponemos.",
+        "explicacion": "Las conclusiones del tablero pueden tener tres frases: un **hallazgo** con cifras (lo que se ve), una **recomendación prudente** (qué revisar) y una **pregunta pendiente** (qué datos faltan). Una **hipótesis** es una posible explicación que aún no está comprobada. Usar los datos con responsabilidad es no culpar a nadie sin evidencia.",
         "cotidiano": "Si tu planta se marchita, el hallazgo es «tiene hojas secas»; la hipótesis es «le falta agua»; lo prudente es revisar la tierra antes de echarle un balde.",
-        "ejemplo": "Club ficticio: «En junio asistió el 65 % de los inscritos, 11 puntos porcentuales menos que en mayo. Recomendamos revisar con el equipo qué cambió en la convocatoria. Pregunta pendiente: ¿cambiaron los horarios?».",
-        "enElReto": "Redacta las tres frases, añade la fuente ficticia y una limitación, y revisa que el texto y los gráficos hablen del mismo periodo."
+        "ejemplo": "Juan: «En noviembre se cancelaron 6 de 120 pedidos (5 %). Recomendamos revisar diciembre completo antes de decir que la mejora se mantiene. Pregunta pendiente: ¿por qué se cancelan? Haría falta anotar el motivo».",
+        "enElReto": "Responde las tres preguntas del reto sin culpar a Camilo ni a Valeria."
       }
     ],
     "pasos": [
-      "Escribe la pregunta del tablero, para quién es y qué periodos usa.",
-      "Calcula y rotula los dos indicadores con unidad y denominador.",
-      "Construye la línea de tasas mensuales con porcentajes en el eje.",
-      "Construye las barras por tema desde cero y aclara el mes.",
-      "Redacta hallazgo, recomendación prudente y pregunta pendiente, con fuente y una limitación."
+      "Escribe la pregunta del tablero, para quién es y qué periodo cubre.",
+      "Calcula y rotula las cifras clave con unidad, periodo y base.",
+      "Haz un gráfico por pregunta, separando cantidades de porcentajes.",
+      "Pon filtros que cambien todo el tablero y marca los periodos incompletos.",
+      "Escribe las conclusiones: hallazgo, recomendación prudente y pregunta pendiente."
     ],
     "errores": [
       {
-        "error": "Dividir al revés (inscritos ÷ asistentes).",
-        "consejo": "Pregúntate qué parte de los inscritos llegó a asistir: los inscritos son la base y van abajo."
+        "error": "Dividir al revés (pedidos ÷ cancelados).",
+        "consejo": "Pregúntate qué parte de los pedidos se canceló: los pedidos son la base y van abajo."
       },
       {
-        "error": "Mostrar un número sin unidad y confundir cantidad con porcentaje aunque coincidan.",
-        "consejo": "Escribe siempre «asistentes» o «%» y el periodo al lado de cada cifra."
+        "error": "Sacar «% cancelados = 36» en la tabla dinámica.",
+        "consejo": "Usaste Suma. Cambia a **Promedio** en Configuración de campo de valor y dale formato de porcentaje."
       },
       {
-        "error": "Calcular una tasa por tema usando el total de inscritos.",
-        "consejo": "Ese denominador no está desglosado por tema. Grafica cantidades y explícalo en una nota."
+        "error": "Decir «subió 2 %» cuando lo que subió fue el porcentaje.",
+        "consejo": "De 8 % a 10 % son **2 puntos porcentuales**. Di aparte cuántos casos cambiaron."
       },
       {
-        "error": "Decir que «bajó tantas personas» cuando lo que bajó fue la tasa en puntos porcentuales.",
-        "consejo": "Vuelve a las columnas: una cosa es el cambio en asistentes y otra el cambio de la tasa."
+        "error": "Comparar diciembre (hasta el día 6) con un mes completo.",
+        "consejo": "Márcalo como incompleto y no lo compares en cantidades."
       },
       {
-        "error": "Culpar a una campaña o dar por hecha una causa en el texto del tablero.",
-        "consejo": "Convierte esa causa en una pregunta pendiente y di qué evidencia faltaría para comprobarla."
+        "error": "Escribir una causa en las conclusiones como si fuera un hecho.",
+        "consejo": "Conviértela en una pregunta pendiente y di qué dato faltaría para comprobarla."
       }
     ]
   }

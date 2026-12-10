@@ -25,6 +25,6 @@ export default {
   4: { abierta: true, caso: 'ambos' }, // Tasas con denominador · abrir el 25 nov
   5: { abierta: true, caso: 'ambos' }, // Filtros y agrupar · abrir el 30 nov
   6: { abierta: true, caso: 'ambos' }, // Gráficos · abrir el 2 dic
-  7: { abierta: false, caso: 'ambos' }, // Tablero · abrir el 7 dic
+  7: { abierta: true, caso: 'ambos' }, // Tablero · abrir el 7 dic
   8: { abierta: false, caso: 'ambos' }, // Caso integral · abrir el 9 dic
 }
